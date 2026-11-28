@@ -5124,5 +5124,217 @@
         "text"
       ]
     }
+  },
+  {
+    "class_name": "InHospitalMortality48hMIMIC3",
+    "display_name": "In Hospital Mortality48h MIMIC3",
+    "display_class": null,
+    "task_name": "InHospitalMortality48hMIMIC3",
+    "description": "48h summary-statistic in-hospital mortality task for MIMIC-III.",
+    "datasets": [],
+    "input_schema": {
+      "features": "tensor"
+    },
+    "output_schema": {
+      "mortality": "binary"
+    },
+    "output_type": "binary",
+    "modality": [
+      "ehr"
+    ],
+    "source_file": "pyhealth/tasks/in_hospital_mortality_48h_mimic3.py",
+    "dataset_classes": [
+      "MIMIC3Dataset"
+    ],
+    "colab_url": null,
+    "docs_url": null,
+    "example_url": null,
+    "inferred": {
+      "output_type": "binary",
+      "modality": [
+        "ehr"
+      ]
+    }
+  },
+  {
+    "class_name": "MultiEventSurvivalRotterdam",
+    "display_name": "Multi Event Survival Rotterdam",
+    "display_class": null,
+    "task_name": "MultiEventSurvivalRotterdam",
+    "description": "Baseline features with recurrence and death times and indicators.",
+    "datasets": [],
+    "input_schema": {
+      "features": "tensor"
+    },
+    "output_schema": {
+      "event_times": "tensor",
+      "event_indicators": "tensor"
+    },
+    "output_type": null,
+    "modality": [],
+    "source_file": "pyhealth/tasks/multi_event_survival_rotterdam.py",
+    "dataset_classes": [
+      "RotterdamDataset"
+    ],
+    "colab_url": null,
+    "docs_url": null,
+    "example_url": null,
+    "inferred": {
+      "output_type": null,
+      "modality": []
+    }
+  },
+  {
+    "class_name": "PTBXLForecasting",
+    "display_name": "PTBXL Forecasting",
+    "display_class": null,
+    "task_name": "PTBXLForecasting",
+    "description": "Forecast the next samples of each PTB-XL ECG lead.",
+    "datasets": [],
+    "input_schema": {
+      "x": "tensor",
+      "x_time": "tensor",
+      "y_time": "tensor"
+    },
+    "output_schema": {
+      "y": "tensor"
+    },
+    "output_type": null,
+    "modality": [
+      "signal"
+    ],
+    "source_file": "pyhealth/tasks/signal_forecasting.py",
+    "dataset_classes": [
+      "PTBXLDataset"
+    ],
+    "colab_url": null,
+    "docs_url": null,
+    "example_url": null,
+    "inferred": {
+      "output_type": null,
+      "modality": [
+        "signal"
+      ]
+    }
+  },
+  {
+    "class_name": "PTBXLLabelGroupClassification",
+    "display_name": "PTBXL Label Group Classification",
+    "display_class": null,
+    "task_name": "PTBXLLabelGroupClassification",
+    "description": "Multi-label PTB-XL ECG classification under a configurable label grouping.",
+    "datasets": [],
+    "input_schema": {
+      "signal": "tensor"
+    },
+    "output_schema": {
+      "labels": "multilabel"
+    },
+    "output_type": "multilabel",
+    "modality": [
+      "signal"
+    ],
+    "source_file": "pyhealth/tasks/ptbxl_label_group_classification.py",
+    "dataset_classes": [
+      "PTBXLDataset"
+    ],
+    "colab_url": null,
+    "docs_url": null,
+    "example_url": null,
+    "inferred": {
+      "output_type": "multilabel",
+      "modality": [
+        "signal"
+      ]
+    }
+  },
+  {
+    "class_name": "PolypDetection",
+    "display_name": "Polyp Detection",
+    "display_class": null,
+    "task_name": "PolypDetection",
+    "description": "Find every polyp in a colonoscopy frame, as a bounding box.",
+    "datasets": [],
+    "input_schema": {
+      "image": "raw"
+    },
+    "output_schema": {
+      "boxes": "raw"
+    },
+    "output_type": null,
+    "modality": [],
+    "source_file": "pyhealth/tasks/polyp_detection.py",
+    "dataset_classes": [],
+    "colab_url": null,
+    "docs_url": null,
+    "example_url": null,
+    "inferred": {
+      "output_type": null,
+      "modality": []
+    }
+  },
+  {
+    "class_name": "PriorExamPreferenceTask",
+    "display_name": "Prior Exam Preference Task",
+    "display_class": null,
+    "task_name": "PriorExamPreferenceTask",
+    "description": "Predicts whether ReXPref-Prior edited a MIMIC-CXR report sentence.",
+    "datasets": [],
+    "input_schema": {
+      "text": "text"
+    },
+    "output_schema": {
+      "needs_edit": "binary"
+    },
+    "output_type": "binary",
+    "modality": [
+      "text"
+    ],
+    "source_file": "pyhealth/tasks/prior_exam_preference.py",
+    "dataset_classes": [
+      "MIMIC4CXRDataset"
+    ],
+    "colab_url": null,
+    "docs_url": null,
+    "example_url": null,
+    "inferred": {
+      "output_type": "binary",
+      "modality": [
+        "text"
+      ]
+    }
+  },
+  {
+    "class_name": "SleepEDFForecasting",
+    "display_name": "Sleep EDF Forecasting",
+    "display_class": null,
+    "task_name": "SleepEDFForecasting",
+    "description": "Forecast the next samples of Sleep-EDF EEG channels.",
+    "datasets": [],
+    "input_schema": {
+      "x": "tensor",
+      "x_time": "tensor",
+      "y_time": "tensor"
+    },
+    "output_schema": {
+      "y": "tensor"
+    },
+    "output_type": null,
+    "modality": [
+      "signal"
+    ],
+    "source_file": "pyhealth/tasks/signal_forecasting.py",
+    "dataset_classes": [
+      "SleepEDFDataset"
+    ],
+    "colab_url": null,
+    "docs_url": null,
+    "example_url": null,
+    "inferred": {
+      "output_type": null,
+      "modality": [
+        "signal"
+      ]
+    }
   }
 ]

@@ -1,9 +1,9 @@
 {
   "board_url": "https://github.com/sunlabuiuc/PyHealth/issues/1489",
   "counts": {
-    "open": 35,
+    "open": 33,
     "claimed": 6,
-    "completed": 41,
+    "completed": 43,
     "partial": 0,
     "contributors": 22
   },
@@ -76,15 +76,6 @@
       "category": "model",
       "priority": 1,
       "description": "Implement FLAME for fine-grained list-wise LLM medication recommendation on PyHealth's MIMIC-III/IV and eICU drug-recommendation tasks alongside SafeDrug, GAMENet, MICRON, and MoleRec. [code](https://github.com/cxfann/Flame), [paper](https://arxiv.org/abs/2505.20218)",
-      "claimed_by": [],
-      "prs": []
-    },
-    {
-      "id": 37,
-      "title": "MIRA Medical Time-Series Foundation Model (NeurIPS 2025)",
-      "category": "model",
-      "priority": 1,
-      "description": "Integrate MIRA as a medical time-series foundation encoder for PyHealth ICU and biosignal tasks across MIMIC-III/IV, PhysioNet 2012, PTB-XL, and Sleep-EDF. [code](https://github.com/microsoft/MIRA), [paper](https://arxiv.org/abs/2506.07584)",
       "claimed_by": [],
       "prs": []
     },
@@ -272,15 +263,6 @@
       ]
     },
     {
-      "id": 63,
-      "title": "MIU-VL Medical Image VLMs (ICLR 2023)",
-      "category": "model",
-      "priority": 2,
-      "description": "Add prompt-based pretrained vision-language model baselines for medical image detection in PyHealth. [code](https://github.com/MembrAI/MIU-VL)",
-      "claimed_by": [],
-      "prs": []
-    },
-    {
       "id": 67,
       "title": "CEHR-GPT (arXiv 2024)",
       "category": "model",
@@ -442,6 +424,20 @@
       ]
     },
     {
+      "id": 63,
+      "title": "MIU-VL Medical Image VLMs (ICLR 2023)",
+      "category": "model",
+      "priority": 2,
+      "credit": [
+        {
+          "login": "irvifa",
+          "prs": [
+            1655
+          ]
+        }
+      ]
+    },
+    {
       "id": 57,
       "title": "ProtoECGNet (MLHC 2025)",
       "category": "model",
@@ -554,6 +550,20 @@
             1552,
             1562,
             1578
+          ]
+        }
+      ]
+    },
+    {
+      "id": 37,
+      "title": "MIRA Medical Time-Series Foundation Model (NeurIPS 2025)",
+      "category": "model",
+      "priority": 1,
+      "credit": [
+        {
+          "login": "irvifa",
+          "prs": [
+            1647
           ]
         }
       ]
@@ -918,10 +928,12 @@
       "login": "irvifa",
       "bounties": [
         64,
+        63,
         57,
         49,
         39,
         38,
+        37,
         32,
         26,
         25,

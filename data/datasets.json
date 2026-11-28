@@ -239,6 +239,12 @@
     "access": "open",
     "access_note": "No account, registration or agreement needed"
   },
+  "RotterdamDataset": {
+    "label": "Rotterdam",
+    "modality": "ehr",
+    "description": "Rotterdam breast-cancer cohort with recurrence and death outcomes.",
+    "snippet": "from pyhealth.datasets import RotterdamDataset\ndataset = RotterdamDataset(\n    root=\"data/rotterdam/\",\n)"
+  },
   "CardiologyDataset": {
     "label": "Cardiology",
     "access": "open",
@@ -654,5 +660,11 @@
     "source_url": "https://www.fc.up.pt/addi/ph2%20database.html",
     "access": "restricted",
     "access_note": "the archive is released for research and educational use; the authors ask users to cite the paper below. Download it from the page above (the page may ask for a short form) and unpack it."
+  },
+  "PolypDataset": {
+    "label": "Polyp",
+    "modality": "other",
+    "description": "Polyp bounding boxes on colonoscopy frames (PraNet benchmark).",
+    "snippet": "from pyhealth.datasets import PolypDataset\ndataset = PolypDataset(\n    root=\"data/polyp/\",\n)"
   }
 }
