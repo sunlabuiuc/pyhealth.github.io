@@ -430,6 +430,12 @@
     "access": "open",
     "access_note": "Creative Commons Attribution 4.0 license"
   },
+  "MITBIHDataset": {
+    "label": "MITBIH",
+    "modality": "signal",
+    "description": "MIT-BIH Arrhythmia Database (48 two-lead, 30-minute ECG recordings).",
+    "snippet": "from pyhealth.datasets import MITBIHDataset\ndataset = MITBIHDataset(\n    root=\"data/mitbih/\",\n)"
+  },
   "COVID19CXRDataset": {
     "label": "COVID19-CXR",
     "access": "open",
@@ -666,5 +672,23 @@
     "modality": "other",
     "description": "Polyp bounding boxes on colonoscopy frames (PraNet benchmark).",
     "snippet": "from pyhealth.datasets import PolypDataset\ndataset = PolypDataset(\n    root=\"data/polyp/\",\n)"
+  },
+  "NHANESDataset": {
+    "label": "NHANES",
+    "modality": "other",
+    "description": "NHANES 2003-2006 physical activity monitor data with linked mortality.",
+    "snippet": "from pyhealth.datasets import NHANESDataset\ndataset = NHANESDataset(\n    root=\"data/nhanes/\",\n)"
+  },
+  "PMDataDataset": {
+    "label": "PMData",
+    "modality": "other",
+    "description": "PMData: a sports logging dataset with Fitbit data and daily surveys.",
+    "snippet": "from pyhealth.datasets import PMDataDataset\ndataset = PMDataDataset(\n    root=\"data/pmdata/\",\n)"
+  },
+  "WESADDataset": {
+    "label": "WESAD",
+    "modality": "other",
+    "description": "Index one ``eda`` event per participant in ``WESAD.zip``.",
+    "snippet": "from pyhealth.datasets import WESADDataset\ndataset = WESADDataset(\n    root=\"data/wesad/\",\n)"
   }
 }

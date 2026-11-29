@@ -1,11 +1,11 @@
 {
   "board_url": "https://github.com/sunlabuiuc/PyHealth/issues/1489",
   "counts": {
-    "open": 33,
-    "claimed": 6,
-    "completed": 43,
+    "open": 32,
+    "claimed": 5,
+    "completed": 44,
     "partial": 0,
-    "contributors": 22
+    "contributors": 23
   },
   "open": [
     {
@@ -299,21 +299,6 @@
       "prs": []
     },
     {
-      "id": 72,
-      "title": "Temporal Pointwise Convolution / TPC (CHIL 2021)",
-      "category": "model",
-      "priority": 4,
-      "description": "Implement the Temporal Pointwise Convolution (TPC) model for ICU length-of-stay and mortality prediction on eICU and MIMIC-IV. [code](https://github.com/EmmaRocheteau/TPC-LoS-prediction)",
-      "claimed_by": [
-        "SubbuM123",
-        "tkumar007"
-      ],
-      "prs": [
-        1412,
-        1428
-      ]
-    },
-    {
       "id": 73,
       "title": "ICU Readmission Architecture Benchmark (Scientific Reports 2020)",
       "category": "task",
@@ -357,6 +342,20 @@
           "login": "Alhibb",
           "prs": [
             1517
+          ]
+        }
+      ]
+    },
+    {
+      "id": 72,
+      "title": "Temporal Pointwise Convolution / TPC (CHIL 2021)",
+      "category": "model",
+      "priority": 4,
+      "credit": [
+        {
+          "login": "SubbuM123",
+          "prs": [
+            1412
           ]
         }
       ]
@@ -1101,6 +1100,13 @@
       "login": "samehaisaa",
       "bounties": [
         64
+      ],
+      "partial": []
+    },
+    {
+      "login": "SubbuM123",
+      "bounties": [
+        72
       ],
       "partial": []
     }

@@ -5171,7 +5171,9 @@
       "event_indicators": "tensor"
     },
     "output_type": null,
-    "modality": [],
+    "modality": [
+      "ehr"
+    ],
     "source_file": "pyhealth/tasks/multi_event_survival_rotterdam.py",
     "dataset_classes": [
       "RotterdamDataset"
@@ -5181,7 +5183,9 @@
     "example_url": null,
     "inferred": {
       "output_type": null,
-      "modality": []
+      "modality": [
+        "ehr"
+      ]
     }
   },
   {
@@ -5335,6 +5339,423 @@
       "modality": [
         "signal"
       ]
+    }
+  },
+  {
+    "class_name": "ClinicalPresenceMortalityMIMIC3",
+    "display_name": "Clinical Presence Mortality MIMIC3",
+    "display_class": null,
+    "task_name": "ClinicalPresenceMortalityMIMIC3",
+    "description": "Predicts 8-day mortality from first-day labs imputed at the cohort level.",
+    "datasets": [],
+    "input_schema": {
+      "labs": "tensor"
+    },
+    "output_schema": {
+      "mortality": "binary"
+    },
+    "output_type": "binary",
+    "modality": [],
+    "source_file": "pyhealth/tasks/clinical_presence_mortality_mimic3.py",
+    "dataset_classes": [],
+    "colab_url": null,
+    "docs_url": null,
+    "example_url": null,
+    "inferred": {
+      "output_type": "binary",
+      "modality": []
+    }
+  },
+  {
+    "class_name": "LabEventTimeMIMIC3",
+    "display_name": "Lab Event Time MIMIC3",
+    "display_class": null,
+    "task_name": "LabEventTimeMIMIC3",
+    "description": "Time to the first target lab record after 24 hospital hours.",
+    "datasets": [],
+    "input_schema": {
+      "features": "tensor"
+    },
+    "output_schema": {
+      "duration": "tensor",
+      "event": "tensor"
+    },
+    "output_type": null,
+    "modality": [
+      "ehr"
+    ],
+    "source_file": "pyhealth/tasks/lab_event_time_mimic3.py",
+    "dataset_classes": [
+      "MIMIC3Dataset"
+    ],
+    "colab_url": null,
+    "docs_url": null,
+    "example_url": null,
+    "inferred": {
+      "output_type": null,
+      "modality": [
+        "ehr"
+      ]
+    }
+  },
+  {
+    "class_name": "MIMIC3ICD9CategoryClassification",
+    "display_name": "MIMIC3 ICD9 Category Classification",
+    "display_class": null,
+    "task_name": "mimic3_icd9_category_classification",
+    "description": "Classify MIMIC-III discharge summaries into top-level ICD-9 categories.",
+    "datasets": [],
+    "input_schema": {
+      "text": "text"
+    },
+    "output_schema": {
+      "categories": "multilabel"
+    },
+    "output_type": "multilabel",
+    "modality": [
+      "text"
+    ],
+    "source_file": "pyhealth/tasks/mimic3_icd9_category_classification.py",
+    "dataset_classes": [
+      "MIMIC3Dataset"
+    ],
+    "colab_url": null,
+    "docs_url": null,
+    "example_url": null,
+    "inferred": {
+      "output_type": "multilabel",
+      "modality": [
+        "text"
+      ]
+    }
+  },
+  {
+    "class_name": "MIMICCXRStudyClassification",
+    "display_name": "MIMICCXR Study Classification",
+    "display_class": null,
+    "task_name": "mimic_cxr_study_classification",
+    "description": "Groups MIMIC-CXR images by study and labels each study with CheXpert.",
+    "datasets": [],
+    "input_schema": {
+      "images": "time_image",
+      "views": "tensor"
+    },
+    "output_schema": {
+      "labels": "multilabel"
+    },
+    "output_type": "multilabel",
+    "modality": [
+      "image"
+    ],
+    "source_file": "pyhealth/tasks/mimic_cxr_study_classification.py",
+    "dataset_classes": [
+      "MIMIC4CXRDataset"
+    ],
+    "colab_url": null,
+    "docs_url": null,
+    "example_url": null,
+    "inferred": {
+      "output_type": "multilabel",
+      "modality": [
+        "image"
+      ]
+    }
+  },
+  {
+    "class_name": "NHANESMortalityPrediction",
+    "display_name": "NHANES Mortality Prediction",
+    "display_class": null,
+    "task_name": "NHANESMortalityPrediction",
+    "description": "Predicts death within ``followup_months`` from a window of activity.",
+    "datasets": [],
+    "input_schema": {
+      "intensity": "tensor",
+      "hour": "tensor",
+      "day": "tensor",
+      "wear_mask": "tensor",
+      "covariates": "tensor",
+      "covariate_codes": "tensor"
+    },
+    "output_schema": {
+      "mortality": "binary"
+    },
+    "output_type": "binary",
+    "modality": [],
+    "source_file": "pyhealth/tasks/nhanes_mortality_prediction.py",
+    "dataset_classes": [
+      "NHANESDataset"
+    ],
+    "colab_url": null,
+    "docs_url": null,
+    "example_url": null,
+    "inferred": {
+      "output_type": "binary",
+      "modality": []
+    }
+  },
+  {
+    "class_name": "PMDataStressDetection",
+    "display_name": "PM Data Stress Detection",
+    "display_class": null,
+    "task_name": "PMDataStressDetection",
+    "description": "Binary daily stress detection on PMData, as in Yang et al. (CHIL 2025).",
+    "datasets": [],
+    "input_schema": {
+      "wearable": "tensor",
+      "survey": "tensor"
+    },
+    "output_schema": {
+      "stress": "binary"
+    },
+    "output_type": "binary",
+    "modality": [],
+    "source_file": "pyhealth/tasks/pmdata_stress_detection.py",
+    "dataset_classes": [],
+    "colab_url": null,
+    "docs_url": null,
+    "example_url": null,
+    "inferred": {
+      "output_type": "binary",
+      "modality": []
+    }
+  },
+  {
+    "class_name": "PatientSummarizationMIMIC4",
+    "display_name": "Patient Summarization MIMIC4",
+    "display_class": null,
+    "task_name": "patient_summarization_mimic4",
+    "description": "Patient summarization from MIMIC-IV-Note discharge notes.",
+    "datasets": [],
+    "input_schema": {
+      "context": "text"
+    },
+    "output_schema": {
+      "summary": "text"
+    },
+    "output_type": null,
+    "modality": [
+      "text"
+    ],
+    "source_file": "pyhealth/tasks/patient_summarization_mimic4.py",
+    "dataset_classes": [
+      "MIMIC4Dataset",
+      "MIMIC4NoteDataset"
+    ],
+    "colab_url": null,
+    "docs_url": null,
+    "example_url": null,
+    "inferred": {
+      "output_type": null,
+      "modality": [
+        "text"
+      ]
+    }
+  },
+  {
+    "class_name": "ShortTermSurvivalMIMIC3",
+    "display_name": "Short Term Survival MIMIC3",
+    "display_class": null,
+    "task_name": "ShortTermSurvivalMIMIC3",
+    "description": "Predict short-term mortality using laboratory measurements.",
+    "datasets": [],
+    "input_schema": {
+      "lab_values": "raw",
+      "missing_mask": "raw"
+    },
+    "output_schema": {
+      "label": "binary"
+    },
+    "output_type": "binary",
+    "modality": [],
+    "source_file": "pyhealth/tasks/short_term_survival.py",
+    "dataset_classes": [],
+    "colab_url": null,
+    "docs_url": null,
+    "example_url": null,
+    "inferred": {
+      "output_type": "binary",
+      "modality": []
+    }
+  },
+  {
+    "class_name": "SleepStagingDREAMT",
+    "display_name": "Sleep Staging DREAMT",
+    "display_class": null,
+    "task_name": "SleepStagingDREAMT",
+    "description": "Per-epoch Wake / NREM / REM staging from DREAMT wrist IBI.",
+    "datasets": [],
+    "input_schema": {
+      "ibi": "tensor"
+    },
+    "output_schema": {
+      "label": "tensor"
+    },
+    "output_type": null,
+    "modality": [
+      "signal"
+    ],
+    "source_file": "pyhealth/tasks/sleep_staging_dreamt.py",
+    "dataset_classes": [
+      "DREAMTDataset"
+    ],
+    "colab_url": null,
+    "docs_url": null,
+    "example_url": null,
+    "inferred": {
+      "output_type": null,
+      "modality": [
+        "signal"
+      ]
+    }
+  },
+  {
+    "class_name": "TPCDayOne",
+    "display_name": "TPC Day One",
+    "display_class": null,
+    "task_name": "TPCDayOne",
+    "description": "Predicts remaining ICU days after observing the first 24 hours.",
+    "datasets": [],
+    "input_schema": {
+      "time_series": "tensor",
+      "observed": "tensor",
+      "static": "tensor"
+    },
+    "output_schema": {
+      "los": "regression"
+    },
+    "output_type": "regression",
+    "modality": [],
+    "source_file": "pyhealth/tasks/tpc_day_one.py",
+    "dataset_classes": [],
+    "colab_url": null,
+    "docs_url": null,
+    "example_url": null,
+    "inferred": {
+      "output_type": "regression",
+      "modality": []
+    }
+  },
+  {
+    "class_name": "TPCLengthOfStayEICU",
+    "display_name": "TPC Length Of Stay EICU",
+    "display_class": null,
+    "task_name": "TPCLengthOfStayEICU",
+    "description": "Generate hourly remaining-LOS labels for eICU stays.",
+    "datasets": [],
+    "input_schema": {
+      "dynamic": "sequence_v2",
+      "static": "sequence_v2"
+    },
+    "output_schema": {
+      "los": "timeseries_regression"
+    },
+    "output_type": "regression",
+    "modality": [
+      "ehr"
+    ],
+    "source_file": "pyhealth/tasks/tpc_eicu.py",
+    "dataset_classes": [],
+    "colab_url": null,
+    "docs_url": null,
+    "example_url": null,
+    "inferred": {
+      "output_type": "regression",
+      "modality": [
+        "ehr"
+      ]
+    }
+  },
+  {
+    "class_name": "VasopressorOnsetMIMIC3",
+    "display_name": "Vasopressor Onset MIMIC3",
+    "display_class": null,
+    "task_name": "VasopressorOnsetMIMIC3",
+    "description": "Vasopressor-onset prediction from the first 6 ICU hours (MIMIC-III).",
+    "datasets": [],
+    "input_schema": {
+      "values": "tensor",
+      "indicators": "tensor",
+      "statics": "tensor"
+    },
+    "output_schema": {
+      "vasopressor_onset": "binary"
+    },
+    "output_type": "binary",
+    "modality": [
+      "ehr"
+    ],
+    "source_file": "pyhealth/tasks/vasopressor_onset_mimic3.py",
+    "dataset_classes": [
+      "MIMIC3Dataset"
+    ],
+    "colab_url": null,
+    "docs_url": null,
+    "example_url": null,
+    "inferred": {
+      "output_type": "binary",
+      "modality": [
+        "ehr"
+      ]
+    }
+  },
+  {
+    "class_name": "VasopressorOnsetMIMIC4",
+    "display_name": "Vasopressor Onset MIMIC4",
+    "display_class": null,
+    "task_name": "VasopressorOnsetMIMIC4",
+    "description": "Vasopressor-onset prediction from the first 6 ICU hours (MIMIC-IV).",
+    "datasets": [],
+    "input_schema": {
+      "values": "tensor",
+      "indicators": "tensor",
+      "statics": "tensor"
+    },
+    "output_schema": {
+      "vasopressor_onset": "binary"
+    },
+    "output_type": "binary",
+    "modality": [
+      "ehr"
+    ],
+    "source_file": "pyhealth/tasks/vasopressor_onset_mimic4.py",
+    "dataset_classes": [
+      "MIMIC4EHRDataset"
+    ],
+    "colab_url": null,
+    "docs_url": null,
+    "example_url": null,
+    "inferred": {
+      "output_type": "binary",
+      "modality": [
+        "ehr"
+      ]
+    }
+  },
+  {
+    "class_name": "WESADStressClassification",
+    "display_name": "WESAD Stress Classification",
+    "display_class": null,
+    "task_name": "WESAD_stress_classification",
+    "description": "Classify full, non-overlapping wrist EDA windows as baseline or stress.",
+    "datasets": [],
+    "input_schema": {
+      "signal": "tensor"
+    },
+    "output_schema": {
+      "label": "multiclass"
+    },
+    "output_type": "multiclass",
+    "modality": [],
+    "source_file": "pyhealth/tasks/wesad.py",
+    "dataset_classes": [
+      "WESADDataset"
+    ],
+    "colab_url": null,
+    "docs_url": null,
+    "example_url": null,
+    "inferred": {
+      "output_type": "multiclass",
+      "modality": []
     }
   }
 ]
