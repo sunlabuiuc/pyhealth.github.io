@@ -1,11 +1,11 @@
 {
   "board_url": "https://github.com/sunlabuiuc/PyHealth/issues/1489",
   "counts": {
-    "open": 32,
+    "open": 31,
     "claimed": 5,
-    "completed": 44,
+    "completed": 45,
     "partial": 0,
-    "contributors": 23
+    "contributors": 24
   },
   "open": [
     {
@@ -42,15 +42,6 @@
       "prs": [
         1502
       ]
-    },
-    {
-      "id": 30,
-      "title": "LLM Code-Embedding Transfer (npj Digital Medicine 2026)",
-      "category": "model",
-      "priority": 1,
-      "description": "Add LLM-embedding transfer of EHR predictors across coding systems (such as OMOP/ICD to other vocabularies) for cross-coding-system clinical prediction. [code](https://github.com/mkirchler/grasp), [paper](https://doi.org/10.1038/s41746-026-02363-5)",
-      "claimed_by": [],
-      "prs": []
     },
     {
       "id": 31,
@@ -256,10 +247,12 @@
       "priority": 2,
       "description": "Add MEDFAIR's group fairness metrics, model-selection criteria, and debiasing baselines for PyHealth's medical imaging tasks. [code](https://github.com/ys-zong/MEDFAIR)",
       "claimed_by": [
-        "sanniheruwala"
+        "sanniheruwala",
+        "irvifa"
       ],
       "prs": [
-        1560
+        1560,
+        1761
       ]
     },
     {
@@ -357,6 +350,12 @@
           "prs": [
             1412
           ]
+        },
+        {
+          "login": "tkumar007",
+          "prs": [
+            1699
+          ]
         }
       ]
     },
@@ -417,7 +416,8 @@
         {
           "login": "irvifa",
           "prs": [
-            1518
+            1518,
+            1739
           ]
         }
       ]
@@ -605,6 +605,20 @@
           "login": "irvifa",
           "prs": [
             1617
+          ]
+        }
+      ]
+    },
+    {
+      "id": 30,
+      "title": "LLM Code-Embedding Transfer (npj Digital Medicine 2026)",
+      "category": "model",
+      "priority": 1,
+      "credit": [
+        {
+          "login": "tkumar007",
+          "prs": [
+            1754
           ]
         }
       ]
@@ -1009,6 +1023,14 @@
       "bounties": [
         44,
         28
+      ],
+      "partial": []
+    },
+    {
+      "login": "tkumar007",
+      "bounties": [
+        72,
+        30
       ],
       "partial": []
     },

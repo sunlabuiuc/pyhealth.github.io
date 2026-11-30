@@ -245,6 +245,18 @@
     "description": "Rotterdam breast-cancer cohort with recurrence and death outcomes.",
     "snippet": "from pyhealth.datasets import RotterdamDataset\ndataset = RotterdamDataset(\n    root=\"data/rotterdam/\",\n)"
   },
+  "HIRIDDataset": {
+    "label": "HIRID",
+    "modality": "ehr",
+    "description": "Loads the raw HiRID 1.1.1 tables as PyHealth events. HiRID contains data related to almost 34 thousand patient admissions to the Department of Intensive Care Medicine of the  Bern University Hospital, Switzerland (ICU)",
+    "snippet": "from pyhealth.datasets import HIRIDDataset\ndataset = HIRIDDataset(\n    root=\"data/hirid/\",\n    tables=\"data/hirid/\",\n)"
+  },
+  "SEERDataset": {
+    "label": "SEER",
+    "modality": "ehr",
+    "description": "Represents each tumor as one event grouped by its SEER patient key.",
+    "snippet": "from pyhealth.datasets import SEERDataset\ndataset = SEERDataset(\n    root=\"data/seer/\",\n    cache_dir=\"data/seer/\",\n)"
+  },
   "CardiologyDataset": {
     "label": "Cardiology",
     "access": "open",
@@ -435,6 +447,15 @@
     "modality": "signal",
     "description": "MIT-BIH Arrhythmia Database (48 two-lead, 30-minute ECG recordings).",
     "snippet": "from pyhealth.datasets import MITBIHDataset\ndataset = MITBIHDataset(\n    root=\"data/mitbih/\",\n)"
+  },
+  "HBNEEGDataset": {
+    "label": "HBNEEG",
+    "modality": "signal",
+    "description": "HBN-EEG, 100 Hz releases of the EEG Foundation Challenge 2025.",
+    "snippet": "from pyhealth.datasets import HBNEEGDataset\ndataset = HBNEEGDataset(\n    root=\"data/hbneeg/\",\n)",
+    "source_url": "https://eeg2025.github.io/data/",
+    "access": "open",
+    "access_note": "``dataset_description.json`` of releases 1, 5 and 11 states the CC-BY-SA 4.0 license"
   },
   "COVID19CXRDataset": {
     "label": "COVID19-CXR",

@@ -5757,5 +5757,276 @@
       "output_type": "multiclass",
       "modality": []
     }
+  },
+  {
+    "class_name": "BarttenderChestXray14Classification",
+    "display_name": "Barttender Chest Xray14 Classification",
+    "display_class": null,
+    "task_name": "BarttenderChestXray14Classification",
+    "description": "Predict one chest disease from an X-ray with age and sex bars below it.",
+    "datasets": [],
+    "input_schema": {
+      "barttender": "BarttenderProcessor"
+    },
+    "output_schema": {
+      "label": "binary"
+    },
+    "output_type": "binary",
+    "modality": [],
+    "source_file": "pyhealth/tasks/barttender_chestxray14.py",
+    "dataset_classes": [],
+    "colab_url": null,
+    "docs_url": null,
+    "example_url": null,
+    "inferred": {
+      "output_type": "binary",
+      "modality": []
+    }
+  },
+  {
+    "class_name": "EEGAbnormalTUABReferential",
+    "display_name": "EEG Abnormal TUAB Referential",
+    "display_class": null,
+    "task_name": "EEG_abnormal_referential",
+    "description": "Abnormal EEG detection on TUAB with 23 referential channels.",
+    "datasets": [],
+    "input_schema": {
+      "signal": "tensor",
+      "stft": "tensor"
+    },
+    "output_schema": {
+      "label": "multiclass"
+    },
+    "output_type": "multiclass",
+    "modality": [],
+    "source_file": "pyhealth/tasks/tuh_referential_tasks.py",
+    "dataset_classes": [],
+    "colab_url": null,
+    "docs_url": null,
+    "example_url": null,
+    "inferred": {
+      "output_type": "multiclass",
+      "modality": []
+    }
+  },
+  {
+    "class_name": "EEGEventsTUEVReferential",
+    "display_name": "EEG Events TUEV Referential",
+    "display_class": null,
+    "task_name": "EEG_events_referential",
+    "description": "EEG event classification on TUEV with 23 referential channels.",
+    "datasets": [],
+    "input_schema": {
+      "signal": "tensor",
+      "stft": "tensor"
+    },
+    "output_schema": {
+      "label": "multiclass"
+    },
+    "output_type": "multiclass",
+    "modality": [],
+    "source_file": "pyhealth/tasks/tuh_referential_tasks.py",
+    "dataset_classes": [],
+    "colab_url": null,
+    "docs_url": null,
+    "example_url": null,
+    "inferred": {
+      "output_type": "multiclass",
+      "modality": []
+    }
+  },
+  {
+    "class_name": "HBNPsychopathologyRegression",
+    "display_name": "HBN Psychopathology Regression",
+    "display_class": null,
+    "task_name": "HBNPsychopathologyRegression",
+    "description": "Predict a psychopathology factor from windows of HBN-EEG.",
+    "datasets": [],
+    "input_schema": {
+      "signal": "tensor"
+    },
+    "output_schema": {
+      "score": "regression"
+    },
+    "output_type": "regression",
+    "modality": [],
+    "source_file": "pyhealth/tasks/hbn_psychopathology.py",
+    "dataset_classes": [
+      "HBNEEGDataset"
+    ],
+    "colab_url": null,
+    "docs_url": null,
+    "example_url": null,
+    "inferred": {
+      "output_type": "regression",
+      "modality": []
+    }
+  },
+  {
+    "class_name": "InICUMortalityEMDOTMIMIC4",
+    "display_name": "In ICU Mortality EMDOTMIMIC4",
+    "display_class": null,
+    "task_name": "InICUMortalityEMDOTMIMIC4",
+    "description": "In-ICU mortality 24 h after ICU admission, with an estimated year.",
+    "datasets": [],
+    "input_schema": {
+      "record": "raw"
+    },
+    "output_schema": {
+      "mortality": "binary"
+    },
+    "output_type": "binary",
+    "modality": [
+      "ehr"
+    ],
+    "source_file": "pyhealth/tasks/in_icu_mortality_emdot_mimic4.py",
+    "dataset_classes": [
+      "MIMIC4EHRDataset"
+    ],
+    "colab_url": null,
+    "docs_url": null,
+    "example_url": null,
+    "inferred": {
+      "output_type": "binary",
+      "modality": [
+        "ehr"
+      ]
+    }
+  },
+  {
+    "class_name": "LabTOPHiRIDTask",
+    "display_name": "Lab TOP Hi RID Task",
+    "display_class": null,
+    "task_name": "labtop_hirid",
+    "description": "Build training/validation stays using an already fitted LabTOP processor.",
+    "datasets": [],
+    "input_schema": {
+      "tokens": "raw"
+    },
+    "output_schema": {
+      "types": "raw"
+    },
+    "output_type": null,
+    "modality": [],
+    "source_file": "pyhealth/tasks/labtop.py",
+    "dataset_classes": [],
+    "colab_url": null,
+    "docs_url": null,
+    "example_url": null,
+    "inferred": {
+      "output_type": null,
+      "modality": []
+    }
+  },
+  {
+    "class_name": "PTBXLReducedLeadRhythm",
+    "display_name": "PTBXL Reduced Lead Rhythm",
+    "display_class": null,
+    "task_name": "PTBXLReducedLeadRhythm",
+    "description": "Predict the ProtoECGNet rhythm labels with a fixed set of observed leads.",
+    "datasets": [],
+    "input_schema": {
+      "signal": "tensor"
+    },
+    "output_schema": {
+      "labels": "multilabel"
+    },
+    "output_type": "multilabel",
+    "modality": [],
+    "source_file": "pyhealth/tasks/ptbxl_reduced_lead_rhythm.py",
+    "dataset_classes": [],
+    "colab_url": null,
+    "docs_url": null,
+    "example_url": null,
+    "inferred": {
+      "output_type": "multilabel",
+      "modality": []
+    }
+  },
+  {
+    "class_name": "SEERSurvivalPrediction",
+    "display_name": "SEER Survival Prediction",
+    "display_class": null,
+    "task_name": "SEERSurvivalPrediction",
+    "description": "Build one binary survival sample per eligible tumor.",
+    "datasets": [],
+    "input_schema": {
+      "features": "raw"
+    },
+    "output_schema": {
+      "label": "binary"
+    },
+    "output_type": "binary",
+    "modality": [],
+    "source_file": "pyhealth/tasks/seer_survival.py",
+    "dataset_classes": [],
+    "colab_url": null,
+    "docs_url": null,
+    "example_url": null,
+    "inferred": {
+      "output_type": "binary",
+      "modality": []
+    }
+  },
+  {
+    "class_name": "SHHSMultimodalSleepStaging",
+    "display_name": "SHHS Multimodal Sleep Staging",
+    "display_class": null,
+    "task_name": "SHHSMultimodalSleepStaging",
+    "description": "Build deterministic, mask-aware samples from SHHS recordings.",
+    "datasets": [],
+    "input_schema": {
+      "ecg": "tensor",
+      "abd": "tensor",
+      "thx": "tensor",
+      "availability_mask": "tensor"
+    },
+    "output_schema": {
+      "label": "multiclass"
+    },
+    "output_type": "multiclass",
+    "modality": [],
+    "source_file": "pyhealth/tasks/shhs_multimodal_sleep_staging.py",
+    "dataset_classes": [],
+    "colab_url": null,
+    "docs_url": null,
+    "example_url": null,
+    "inferred": {
+      "output_type": "multiclass",
+      "modality": []
+    }
+  },
+  {
+    "class_name": "StepWiseMortality",
+    "display_name": "Step Wise Mortality",
+    "display_class": null,
+    "task_name": "PhysioNet2012StepWiseMortality",
+    "description": "Mortality inputs for the step-wise model: dense hourly grid, no event stream.",
+    "datasets": [],
+    "input_schema": {
+      "measurements": "tensor",
+      "observed": "tensor",
+      "static": "tensor"
+    },
+    "output_schema": {
+      "mortality": "binary"
+    },
+    "output_type": "binary",
+    "modality": [
+      "ehr"
+    ],
+    "source_file": "pyhealth/tasks/physionet2012_stepwise_mortality.py",
+    "dataset_classes": [
+      "PhysioNet2012Dataset"
+    ],
+    "colab_url": null,
+    "docs_url": null,
+    "example_url": null,
+    "inferred": {
+      "output_type": "binary",
+      "modality": [
+        "ehr"
+      ]
+    }
   }
 ]
