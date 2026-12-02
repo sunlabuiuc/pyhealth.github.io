@@ -1,11 +1,11 @@
 {
   "board_url": "https://github.com/sunlabuiuc/PyHealth/issues/1489",
   "counts": {
-    "open": 31,
-    "claimed": 5,
-    "completed": 45,
+    "open": 27,
+    "claimed": 4,
+    "completed": 49,
     "partial": 0,
-    "contributors": 24
+    "contributors": 26
   },
   "open": [
     {
@@ -15,10 +15,12 @@
       "priority": 1,
       "description": "Move SHHSDataset off the legacy BaseSignalDataset onto the 2.0 BaseDataset (YAML config and processors) and ensure the sleep-staging task runs on it, using TUEV as the reference port. [code1](https://github.com/sunlabuiuc/PyHealth/blob/master/pyhealth/datasets/shhs.py), [code2](https://github.com/sunlabuiuc/PyHealth/blob/master/pyhealth/datasets/tuev.py)",
       "claimed_by": [
-        "ptsoumaki"
+        "ptsoumaki",
+        "kheper1970"
       ],
       "prs": [
-        1500
+        1500,
+        1785
       ]
     },
     {
@@ -29,19 +31,6 @@
       "description": "Port the YAIB (Yet Another ICU Benchmark) cohorts and tasks (mortality, AKI, sepsis, kidney function, and length of stay) so PyHealth models can be scored against YAIB baselines on MIMIC-IV and eICU. [code](https://github.com/rvandewater/yaib)",
       "claimed_by": [],
       "prs": []
-    },
-    {
-      "id": 29,
-      "title": "Awaken the Giant / GiantMed (KDD 2026)",
-      "category": "model",
-      "priority": 1,
-      "description": "Implement Awaken the Giant (GiantMed), a boundary-aware deep-model-guided LLM framework for medication recommendation on MIMIC-III and MIMIC-IV.",
-      "claimed_by": [
-        "dalloliogm"
-      ],
-      "prs": [
-        1502
-      ]
     },
     {
       "id": 31,
@@ -102,15 +91,6 @@
       "prs": []
     },
     {
-      "id": 45,
-      "title": "FedWeight Cross-Site Federated EHR Benchmark (npj Digital Medicine 2025)",
-      "category": "task",
-      "priority": 1,
-      "description": "Add the FedWeight patient density-ratio re-weighting federated learning benchmark across hospital sites on eICU and MIMIC-III. [code](https://github.com/li-lab-mcgill/FedWeight), [paper](https://doi.org/10.1038/s41746-025-01661-8)",
-      "claimed_by": [],
-      "prs": []
-    },
-    {
       "id": 47,
       "title": "II-KEA (EMNLP 2025)",
       "category": "model",
@@ -125,8 +105,12 @@
       "category": "task",
       "priority": 1,
       "description": "Add the ICU underfeeding prediction task for ventilated patients on MIMIC-IV and AmsterdamUMCdb along with the NutriSighT transformer baseline. [code](https://github.com/mjangda3/NutriSighT), [paper](https://doi.org/10.1038/s41467-025-66200-1)",
-      "claimed_by": [],
-      "prs": []
+      "claimed_by": [
+        "kshptl"
+      ],
+      "prs": [
+        1784
+      ]
     },
     {
       "id": 51,
@@ -241,30 +225,6 @@
       "prs": []
     },
     {
-      "id": 62,
-      "title": "MEDFAIR Imaging Fairness Benchmark (ICLR 2023)",
-      "category": "task",
-      "priority": 2,
-      "description": "Add MEDFAIR's group fairness metrics, model-selection criteria, and debiasing baselines for PyHealth's medical imaging tasks. [code](https://github.com/ys-zong/MEDFAIR)",
-      "claimed_by": [
-        "sanniheruwala",
-        "irvifa"
-      ],
-      "prs": [
-        1560,
-        1761
-      ]
-    },
-    {
-      "id": 67,
-      "title": "CEHR-GPT (arXiv 2024)",
-      "category": "model",
-      "priority": 3,
-      "description": "Implement the CEHR-GPT generative OMOP foundation model for synthetic patient timelines, building on PyHealth's existing CEHR embeddings and processor. [code](https://github.com/knatarajan-lab/cehrgpt), [paper](https://arxiv.org/abs/2402.04400)",
-      "claimed_by": [],
-      "prs": []
-    },
-    {
       "id": 69,
       "title": "HiCu Curriculum ICD Coding (MLHC 2022)",
       "category": "model",
@@ -374,6 +334,20 @@
       ]
     },
     {
+      "id": 67,
+      "title": "CEHR-GPT (arXiv 2024)",
+      "category": "model",
+      "priority": 3,
+      "credit": [
+        {
+          "login": "sanniheruwala",
+          "prs": [
+            1782
+          ]
+        }
+      ]
+    },
+    {
       "id": 66,
       "title": "Fair Conformal Predictors for Medical Imaging (AAAI 2022)",
       "category": "calibration",
@@ -437,6 +411,20 @@
       ]
     },
     {
+      "id": 62,
+      "title": "MEDFAIR Imaging Fairness Benchmark (ICLR 2023)",
+      "category": "task",
+      "priority": 2,
+      "credit": [
+        {
+          "login": "sanniheruwala",
+          "prs": [
+            1560
+          ]
+        }
+      ]
+    },
+    {
       "id": 57,
       "title": "ProtoECGNet (MLHC 2025)",
       "category": "model",
@@ -489,6 +477,20 @@
           "login": "Alhibb",
           "prs": [
             1582
+          ]
+        }
+      ]
+    },
+    {
+      "id": 45,
+      "title": "FedWeight Cross-Site Federated EHR Benchmark (npj Digital Medicine 2025)",
+      "category": "task",
+      "priority": 1,
+      "credit": [
+        {
+          "login": "sanniheruwala",
+          "prs": [
+            1783
           ]
         }
       ]
@@ -619,6 +621,20 @@
           "login": "tkumar007",
           "prs": [
             1754
+          ]
+        }
+      ]
+    },
+    {
+      "id": 29,
+      "title": "Awaken the Giant / GiantMed (KDD 2026)",
+      "category": "model",
+      "priority": 1,
+      "credit": [
+        {
+          "login": "dalloliogm",
+          "prs": [
+            1502
           ]
         }
       ]
@@ -995,6 +1011,15 @@
       "partial": []
     },
     {
+      "login": "sanniheruwala",
+      "bounties": [
+        67,
+        62,
+        45
+      ],
+      "partial": []
+    },
+    {
       "login": "EricSchrock",
       "bounties": [
         19,
@@ -1059,6 +1084,13 @@
       "login": "christyanamarie",
       "bounties": [
         13
+      ],
+      "partial": []
+    },
+    {
+      "login": "dalloliogm",
+      "bounties": [
+        29
       ],
       "partial": []
     },

@@ -5849,7 +5849,9 @@
       "score": "regression"
     },
     "output_type": "regression",
-    "modality": [],
+    "modality": [
+      "signal"
+    ],
     "source_file": "pyhealth/tasks/hbn_psychopathology.py",
     "dataset_classes": [
       "HBNEEGDataset"
@@ -5859,7 +5861,9 @@
     "example_url": null,
     "inferred": {
       "output_type": "regression",
-      "modality": []
+      "modality": [
+        "signal"
+      ]
     }
   },
   {
@@ -6027,6 +6031,179 @@
       "modality": [
         "ehr"
       ]
+    }
+  },
+  {
+    "class_name": "CEHRGPTTimelineOMOP",
+    "display_name": "CEHRGPT Timeline OMOP",
+    "display_class": null,
+    "task_name": "CEHRGPTTimelineOMOP",
+    "description": "One CEHR-GPT timeline per patient, for training CEHR-GPT.",
+    "datasets": [],
+    "input_schema": {
+      "concept_ids": "cehr"
+    },
+    "output_schema": {},
+    "output_type": null,
+    "modality": [
+      "ehr"
+    ],
+    "source_file": "pyhealth/tasks/cehrgpt_omop.py",
+    "dataset_classes": [
+      "OMOPDataset"
+    ],
+    "colab_url": null,
+    "docs_url": null,
+    "example_url": null,
+    "inferred": {
+      "output_type": null,
+      "modality": [
+        "ehr"
+      ]
+    }
+  },
+  {
+    "class_name": "FedWeightMortalityEICU",
+    "display_name": "Fed Weight Mortality EICU",
+    "display_class": null,
+    "task_name": "FedWeightMortalityEICU",
+    "description": "Mortality after 48 hours in the ICU, with FedWeight's features.",
+    "datasets": [],
+    "input_schema": {
+      "codes": "multi_hot",
+      "labs": "tensor"
+    },
+    "output_schema": {
+      "mortality": "binary"
+    },
+    "output_type": "binary",
+    "modality": [
+      "ehr"
+    ],
+    "source_file": "pyhealth/tasks/fedweight_eicu.py",
+    "dataset_classes": [
+      "eICUDataset"
+    ],
+    "colab_url": null,
+    "docs_url": null,
+    "example_url": null,
+    "inferred": {
+      "output_type": "binary",
+      "modality": [
+        "ehr"
+      ]
+    }
+  },
+  {
+    "class_name": "HAM10000MalignancyClassification",
+    "display_name": "HAM10000 Malignancy Classification",
+    "display_class": null,
+    "task_name": "HAM10000MalignancyClassification",
+    "description": "Binary malignancy classification of HAM10000 images, with subgroups.",
+    "datasets": [],
+    "input_schema": {
+      "image": "image"
+    },
+    "output_schema": {
+      "malignant": "binary"
+    },
+    "output_type": "binary",
+    "modality": [
+      "image"
+    ],
+    "source_file": "pyhealth/tasks/ham10000_malignancy.py",
+    "dataset_classes": [
+      "HAM10000Dataset"
+    ],
+    "colab_url": null,
+    "docs_url": null,
+    "example_url": null,
+    "inferred": {
+      "output_type": "binary",
+      "modality": [
+        "image"
+      ]
+    }
+  },
+  {
+    "class_name": "HBNResponseTimeRegression",
+    "display_name": "HBN Response Time Regression",
+    "display_class": null,
+    "task_name": "HBNResponseTimeRegression",
+    "description": "Predict the response time of a contrast change detection trial.",
+    "datasets": [],
+    "input_schema": {
+      "signal": "tensor"
+    },
+    "output_schema": {
+      "response_time": "regression"
+    },
+    "output_type": "regression",
+    "modality": [
+      "signal"
+    ],
+    "source_file": "pyhealth/tasks/hbn_response_time.py",
+    "dataset_classes": [
+      "HBNEEGDataset"
+    ],
+    "colab_url": null,
+    "docs_url": null,
+    "example_url": null,
+    "inferred": {
+      "output_type": "regression",
+      "modality": [
+        "signal"
+      ]
+    }
+  },
+  {
+    "class_name": "PhenotypeImputation",
+    "display_name": "Phenotype Imputation",
+    "display_class": null,
+    "task_name": "PhenotypeImputation",
+    "description": "Biomarkers -> target phenotype (a regression task).",
+    "datasets": [],
+    "input_schema": {
+      "biomarkers": "tensor"
+    },
+    "output_schema": {
+      "phenotype": "regression"
+    },
+    "output_type": "regression",
+    "modality": [],
+    "source_file": "pyhealth/tasks/phenotype_imputation.py",
+    "dataset_classes": [
+      "GWASProxySimDataset"
+    ],
+    "colab_url": null,
+    "docs_url": null,
+    "example_url": null,
+    "inferred": {
+      "output_type": "regression",
+      "modality": []
+    }
+  },
+  {
+    "class_name": "TemporalClinicalOutcomePredictionMIMIC4",
+    "display_name": "Temporal Clinical Outcome Prediction MIMIC4",
+    "display_class": null,
+    "task_name": "TemporalClinicalOutcomePredictionMIMIC4",
+    "description": "Predict a future ICD diagnosis from a patient's recent clinical history.",
+    "datasets": [],
+    "input_schema": null,
+    "output_schema": {
+      "label": "binary"
+    },
+    "output_type": "binary",
+    "modality": [],
+    "source_file": "pyhealth/tasks/temporal_outcome_prediction_mimic4.py",
+    "dataset_classes": [],
+    "colab_url": null,
+    "docs_url": null,
+    "example_url": null,
+    "inferred": {
+      "output_type": "binary",
+      "modality": []
     }
   }
 ]

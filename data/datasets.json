@@ -257,6 +257,12 @@
     "description": "Represents each tumor as one event grouped by its SEER patient key.",
     "snippet": "from pyhealth.datasets import SEERDataset\ndataset = SEERDataset(\n    root=\"data/seer/\",\n    cache_dir=\"data/seer/\",\n)"
   },
+  "GWASProxySimDataset": {
+    "label": "GWASProxySim",
+    "modality": "ehr",
+    "description": "Simulated cohort for studying GWAS on a model-imputed phenotype.",
+    "snippet": "from pyhealth.datasets import GWASProxySimDataset\ndataset = GWASProxySimDataset(\n    root=\"data/gwasproxysim/\",\n)"
+  },
   "CardiologyDataset": {
     "label": "Cardiology",
     "access": "open",
