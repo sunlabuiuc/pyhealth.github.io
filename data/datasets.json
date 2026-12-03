@@ -263,6 +263,15 @@
     "description": "Simulated cohort for studying GWAS on a model-imputed phenotype.",
     "snippet": "from pyhealth.datasets import GWASProxySimDataset\ndataset = GWASProxySimDataset(\n    root=\"data/gwasproxysim/\",\n)"
   },
+  "PhysioNet2019Dataset": {
+    "label": "PhysioNet2019",
+    "modality": "ehr",
+    "description": "The PhysioNet/CinC Challenge 2019 ICU sepsis dataset.",
+    "snippet": "from pyhealth.datasets import PhysioNet2019Dataset\ndataset = PhysioNet2019Dataset(\n    root=\"data/physionet2019/\",\n)",
+    "source_url": "https://physionet.org/content/challenge-2019/1.0.0/",
+    "access": "open",
+    "access_note": "Access (CC BY 4.0), no credentials required"
+  },
   "CardiologyDataset": {
     "label": "Cardiology",
     "access": "open",

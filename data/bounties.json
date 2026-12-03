@@ -5,7 +5,7 @@
     "claimed": 4,
     "completed": 49,
     "partial": 0,
-    "contributors": 26
+    "contributors": 27
   },
   "open": [
     {
@@ -491,6 +491,13 @@
           "login": "sanniheruwala",
           "prs": [
             1783
+          ]
+        },
+        {
+          "login": "mysteryyoi",
+          "prs": [
+            1794,
+            1795
           ]
         }
       ]
@@ -1126,6 +1133,13 @@
       "login": "lookman-olowo",
       "bounties": [
         13
+      ],
+      "partial": []
+    },
+    {
+      "login": "mysteryyoi",
+      "bounties": [
+        45
       ],
       "partial": []
     },

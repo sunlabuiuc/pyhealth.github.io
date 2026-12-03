@@ -6170,7 +6170,9 @@
       "phenotype": "regression"
     },
     "output_type": "regression",
-    "modality": [],
+    "modality": [
+      "ehr"
+    ],
     "source_file": "pyhealth/tasks/phenotype_imputation.py",
     "dataset_classes": [
       "GWASProxySimDataset"
@@ -6180,7 +6182,9 @@
     "example_url": null,
     "inferred": {
       "output_type": "regression",
-      "modality": []
+      "modality": [
+        "ehr"
+      ]
     }
   },
   {
@@ -6204,6 +6208,38 @@
     "inferred": {
       "output_type": "binary",
       "modality": []
+    }
+  },
+  {
+    "class_name": "FedWeightMortalityMIMIC3",
+    "display_name": "Fed Weight Mortality MIMIC3",
+    "display_class": null,
+    "task_name": "FedWeightMortalityMIMIC3",
+    "description": "ICU mortality after 48 hours on MIMIC-III, with the eICU task's features.",
+    "datasets": [],
+    "input_schema": {
+      "codes": "multi_hot",
+      "labs": "tensor"
+    },
+    "output_schema": {
+      "mortality": "binary"
+    },
+    "output_type": "binary",
+    "modality": [
+      "ehr"
+    ],
+    "source_file": "pyhealth/tasks/fedweight_mimic3.py",
+    "dataset_classes": [
+      "MIMIC3Dataset"
+    ],
+    "colab_url": null,
+    "docs_url": null,
+    "example_url": null,
+    "inferred": {
+      "output_type": "binary",
+      "modality": [
+        "ehr"
+      ]
     }
   }
 ]
