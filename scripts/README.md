@@ -4,8 +4,9 @@
 
 `.github/workflows/sync-pyhealth.yml` runs every night at 09:00 UTC; to run it
 now, go to Actions > Sync from PyHealth > Run workflow. It installs PyHealth
-master, runs `extract_metadata.py` and `extract_datasets.py`, and checks the
-result with `check_site_consistency.py`. If `data/tasks.json` or
+master, runs `extract_metadata.py` and `extract_datasets.py`, refreshes the
+homepage counts with `update_home_stats.py`, and checks the result with
+`check_site_consistency.py`. If `data/tasks.json` or
 `data/datasets.json` changed, it opens a PR, or updates the one already open,
 on the branch `bot/sync-pyhealth`. The PR body lists the new cards and
 anything that needs a person to look at it.
@@ -34,6 +35,29 @@ python scripts/check_site_consistency.py --pyhealth ../PyHealth
 ```
 
 Both generators take `--summary FILE` to append a Markdown report.
+
+---
+
+## update_home_stats.py
+
+Sets the dataset, task and model counts on the homepage (the stat cards and
+the matching numbers in the text below them). Each count is the number the
+site lists minus one, with a plus: 81 datasets show as `80+`. The plus keeps
+the claim true as PyHealth grows, so nobody edits these numbers by hand.
+
+- datasets: entries in `data/datasets.json` without an `anchor`
+- tasks: entries in `data/tasks.json`
+- models: `model-card` elements in `models.html`
+
+`index.html` marks each number with `data-stat="datasets|tasks|models"`; to
+show a count somewhere new, wrap it in an element with that attribute. The
+nightly sync runs the script, so new datasets and tasks from PyHealth, and
+model cards merged into `models.html`, reach the homepage on the next run.
+
+```bash
+python scripts/update_home_stats.py          # rewrite index.html
+python scripts/update_home_stats.py --check  # exit 1 if the counts are stale
+```
 
 ---
 
