@@ -7,7 +7,9 @@
 # to main.
 #
 # New classes arrive as stub cards written from their docstrings; existing
-# hand-written text is never overwritten. See scripts/README.md.
+# hand-written text is never overwritten. The homepage dataset, task and model
+# counts are recomputed from the same files (scripts/update_home_stats.py), so
+# they never need editing by hand. See scripts/README.md.
 #
 # Needs Settings > Actions > General > "Allow GitHub Actions to create and
 # approve pull requests" turned on.
@@ -52,7 +54,7 @@ jobs:
       - name: Install PyHealth
         run: pip install --extra-index-url https://download.pytorch.org/whl/cpu ./PyHealth
 
-      - name: Regenerate tasks.json, datasets.json and bounties.json
+      - name: Regenerate tasks.json, datasets.json, bounties.json and homepage counts
         working-directory: site
         env:
           GITHUB_TOKEN: ${{ github.token }}  # reads PyHealth's public PRs
@@ -65,6 +67,7 @@ jobs:
           python scripts/extract_metadata.py --summary "$body"
           python scripts/extract_datasets.py --summary "$body"
           python scripts/extract_bounties.py --summary "$body"
+          python scripts/update_home_stats.py
           cat >> "$body" <<'EOF'
           To review: check out this branch and run `python -m http.server`, then
           read the new cards on `tasks.html` and `datasets.html`. Merge, then
@@ -99,7 +102,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          git add data/tasks.json data/datasets.json data/bounties.json
+          git add data/tasks.json data/datasets.json data/bounties.json index.html
           if git diff --cached --quiet; then
             echo "No changes from PyHealth $PYHEALTH_SHA."
           else
@@ -125,6 +128,7 @@ jobs:
             data/tasks.json
             data/datasets.json
             data/bounties.json
+            index.html
           branch: bot/sync-pyhealth
           delete-branch: true
           commit-message: "Sync tasks and datasets from PyHealth ${{ env.PYHEALTH_SHA }}"
