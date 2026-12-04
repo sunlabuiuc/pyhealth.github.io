@@ -6241,5 +6241,101 @@
         "ehr"
       ]
     }
+  },
+  {
+    "class_name": "DiffmvLengthOfStayEICU",
+    "display_name": "Diffmv Length Of Stay EICU",
+    "display_class": null,
+    "task_name": "DiffmvLengthOfStayEICU",
+    "description": "Length of stay of an ICU stay from it and the patient's earlier stays.",
+    "datasets": [],
+    "input_schema": {
+      "conditions": "nested_sequence",
+      "procedures": "nested_sequence",
+      "drugs": "nested_sequence"
+    },
+    "output_schema": {
+      "los": "multiclass"
+    },
+    "output_type": "multiclass",
+    "modality": [
+      "ehr"
+    ],
+    "source_file": "pyhealth/tasks/diffmv_eicu.py",
+    "dataset_classes": [
+      "eICUDataset"
+    ],
+    "colab_url": null,
+    "docs_url": null,
+    "example_url": null,
+    "inferred": {
+      "output_type": "multiclass",
+      "modality": [
+        "ehr"
+      ]
+    }
+  },
+  {
+    "class_name": "MultiSignalSleepStaging",
+    "display_name": "Multi Signal Sleep Staging",
+    "display_class": null,
+    "task_name": "MultiSignalSleepStaging",
+    "description": "Sleep staging of whole nights from cardio-respiratory signals.",
+    "datasets": [],
+    "input_schema": {
+      "ecg": "tensor",
+      "ppg": "tensor",
+      "abd": "tensor",
+      "thx": "tensor"
+    },
+    "output_schema": {
+      "label": "tensor"
+    },
+    "output_type": null,
+    "modality": [
+      "signal"
+    ],
+    "source_file": "pyhealth/tasks/multi_signal_sleep_staging.py",
+    "dataset_classes": [
+      "NSRRSleepDataset"
+    ],
+    "colab_url": null,
+    "docs_url": null,
+    "example_url": null,
+    "inferred": {
+      "output_type": null,
+      "modality": [
+        "signal"
+      ]
+    }
+  },
+  {
+    "class_name": "RiskProgressionPrediction",
+    "display_name": "Risk Progression Prediction",
+    "display_class": null,
+    "task_name": "RiskProgressionPrediction",
+    "description": "Predict a patient's outcome, or latent state, from observed visits.",
+    "datasets": [],
+    "input_schema": {
+      "trajectory": "tensor",
+      "times": "tensor",
+      "length": "tensor"
+    },
+    "output_schema": {
+      "outcome": "binary"
+    },
+    "output_type": "binary",
+    "modality": [],
+    "source_file": "pyhealth/tasks/risk_progression_prediction.py",
+    "dataset_classes": [
+      "RiskProgressionSimDataset"
+    ],
+    "colab_url": null,
+    "docs_url": null,
+    "example_url": null,
+    "inferred": {
+      "output_type": "binary",
+      "modality": []
+    }
   }
 ]

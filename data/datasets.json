@@ -726,5 +726,11 @@
     "modality": "other",
     "description": "Index one ``eda`` event per participant in ``WESAD.zip``.",
     "snippet": "from pyhealth.datasets import WESADDataset\ndataset = WESADDataset(\n    root=\"data/wesad/\",\n)"
+  },
+  "RiskProgressionSimDataset": {
+    "label": "RiskProgressionSim",
+    "modality": "other",
+    "description": "Simulated risk-progression trajectories with ten known latent states.",
+    "snippet": "from pyhealth.datasets import RiskProgressionSimDataset\ndataset = RiskProgressionSimDataset(\n    root=\"data/riskprogressionsim/\",\n)"
   }
 }

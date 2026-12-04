@@ -1,11 +1,11 @@
 {
   "board_url": "https://github.com/sunlabuiuc/PyHealth/issues/1489",
   "counts": {
-    "open": 27,
-    "claimed": 4,
-    "completed": 49,
+    "open": 25,
+    "claimed": 3,
+    "completed": 51,
     "partial": 0,
-    "contributors": 27
+    "contributors": 28
   },
   "open": [
     {
@@ -96,28 +96,6 @@
       "category": "model",
       "priority": 1,
       "description": "Implement II-KEA, a knowledge-enhanced agentic causal-discovery diagnosis predictor, for PyHealth's MIMIC-III and MIMIC-IV tasks. [code](https://github.com/hanxiaoxue114/II-KEA_HealthcareAgent), [paper](https://arxiv.org/abs/2505.16288)",
-      "claimed_by": [],
-      "prs": []
-    },
-    {
-      "id": 48,
-      "title": "NutriSighT Underfeeding Prediction Task (Nature Communications 2025)",
-      "category": "task",
-      "priority": 1,
-      "description": "Add the ICU underfeeding prediction task for ventilated patients on MIMIC-IV and AmsterdamUMCdb along with the NutriSighT transformer baseline. [code](https://github.com/mjangda3/NutriSighT), [paper](https://doi.org/10.1038/s41467-025-66200-1)",
-      "claimed_by": [
-        "kshptl"
-      ],
-      "prs": [
-        1784
-      ]
-    },
-    {
-      "id": 51,
-      "title": "Diffmv Missing-View Diffusion (KDD 2025)",
-      "category": "model",
-      "priority": 1,
-      "description": "Implement Diffmv, a unified diffusion framework for multimodal EHR prediction with random missing views and view laziness on MIMIC-III/IV and eICU. [code](https://github.com/xmed-lab/MMHealth), [paper](https://arxiv.org/abs/2501.16373)",
       "claimed_by": [],
       "prs": []
     },
@@ -440,6 +418,20 @@
       ]
     },
     {
+      "id": 51,
+      "title": "Diffmv Missing-View Diffusion (KDD 2025)",
+      "category": "model",
+      "priority": 1,
+      "credit": [
+        {
+          "login": "sanniheruwala",
+          "prs": [
+            1799
+          ]
+        }
+      ]
+    },
+    {
       "id": 50,
       "title": "UDC Rare-Disease Prediction (WWW 2025)",
       "category": "model",
@@ -463,6 +455,20 @@
           "login": "irvifa",
           "prs": [
             1605
+          ]
+        }
+      ]
+    },
+    {
+      "id": 48,
+      "title": "NutriSighT Underfeeding Prediction Task (Nature Communications 2025)",
+      "category": "task",
+      "priority": 1,
+      "credit": [
+        {
+          "login": "kshptl",
+          "prs": [
+            1784
           ]
         }
       ]
@@ -991,6 +997,16 @@
       "partial": []
     },
     {
+      "login": "sanniheruwala",
+      "bounties": [
+        67,
+        62,
+        51,
+        45
+      ],
+      "partial": []
+    },
+    {
       "login": "joshuasteier",
       "bounties": [
         10,
@@ -1014,15 +1030,6 @@
         3,
         2,
         1
-      ],
-      "partial": []
-    },
-    {
-      "login": "sanniheruwala",
-      "bounties": [
-        67,
-        62,
-        45
       ],
       "partial": []
     },
@@ -1126,6 +1133,13 @@
       "login": "joshuxchn",
       "bounties": [
         16
+      ],
+      "partial": []
+    },
+    {
+      "login": "kshptl",
+      "bounties": [
+        48
       ],
       "partial": []
     },
