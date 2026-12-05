@@ -2,7 +2,7 @@
   "board_url": "https://github.com/sunlabuiuc/PyHealth/issues/1489",
   "counts": {
     "open": 25,
-    "claimed": 3,
+    "claimed": 4,
     "completed": 51,
     "partial": 0,
     "contributors": 28
@@ -235,8 +235,12 @@
       "category": "task",
       "priority": 4,
       "description": "Add the time-aware attention and sequence model baselines together with the ICU readmission benchmark on MIMIC-III. [code](https://github.com/sebbarb/time_aware_attention)",
-      "claimed_by": [],
-      "prs": []
+      "claimed_by": [
+        "naimNB"
+      ],
+      "prs": [
+        1812
+      ]
     },
     {
       "id": 76,
