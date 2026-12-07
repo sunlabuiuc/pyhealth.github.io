@@ -1,11 +1,11 @@
 {
   "board_url": "https://github.com/sunlabuiuc/PyHealth/issues/1489",
   "counts": {
-    "open": 25,
-    "claimed": 4,
-    "completed": 51,
+    "open": 24,
+    "claimed": 3,
+    "completed": 52,
     "partial": 0,
-    "contributors": 28
+    "contributors": 29
   },
   "open": [
     {
@@ -230,20 +230,6 @@
       "prs": []
     },
     {
-      "id": 73,
-      "title": "ICU Readmission Architecture Benchmark (Scientific Reports 2020)",
-      "category": "task",
-      "priority": 4,
-      "description": "Add the time-aware attention and sequence model baselines together with the ICU readmission benchmark on MIMIC-III. [code](https://github.com/sebbarb/time_aware_attention)",
-      "claimed_by": [
-        "naimNB"
-      ],
-      "prs": [
-        1812,
-        1813
-      ]
-    },
-    {
       "id": 76,
       "title": "Clinical Fusion Structured + Notes Baselines (BMC MIDM 2020)",
       "category": "model",
@@ -278,6 +264,20 @@
           "login": "Alhibb",
           "prs": [
             1517
+          ]
+        }
+      ]
+    },
+    {
+      "id": 73,
+      "title": "ICU Readmission Architecture Benchmark (Scientific Reports 2020)",
+      "category": "task",
+      "priority": 4,
+      "credit": [
+        {
+          "login": "naimNB",
+          "prs": [
+            1812
           ]
         }
       ]
@@ -1159,6 +1159,13 @@
       "login": "mysteryyoi",
       "bounties": [
         45
+      ],
+      "partial": []
+    },
+    {
+      "login": "naimNB",
+      "bounties": [
+        73
       ],
       "partial": []
     },

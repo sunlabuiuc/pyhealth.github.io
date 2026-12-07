@@ -6337,5 +6337,128 @@
       "output_type": "binary",
       "modality": []
     }
+  },
+  {
+    "class_name": "DiscreteTimeSurvivalSupport2",
+    "display_name": "Discrete Time Survival Support2",
+    "display_class": null,
+    "task_name": "DiscreteTimeSurvivalSupport2",
+    "description": "Discrete-time death prediction for SUPPORT2 with configurable time bins.",
+    "datasets": [],
+    "input_schema": {
+      "features": "tensor"
+    },
+    "output_schema": {
+      "time_bin": "tensor",
+      "event": "tensor",
+      "duration": "tensor"
+    },
+    "output_type": null,
+    "modality": [
+      "ehr"
+    ],
+    "source_file": "pyhealth/tasks/discrete_time_survival_support2.py",
+    "dataset_classes": [
+      "Support2Dataset"
+    ],
+    "colab_url": null,
+    "docs_url": null,
+    "example_url": null,
+    "inferred": {
+      "output_type": null,
+      "modality": [
+        "ehr"
+      ]
+    }
+  },
+  {
+    "class_name": "ICUReadmissionMIMIC3",
+    "display_name": "ICU Readmission MIMIC3",
+    "display_class": null,
+    "task_name": "ICUReadmissionMIMIC3",
+    "description": "30-day ICU readmission prediction task for MIMIC-III.",
+    "datasets": [],
+    "input_schema": {
+      "dp": "stagenet",
+      "cp": "stagenet",
+      "stat": "tensor"
+    },
+    "output_schema": {
+      "readmission": "binary"
+    },
+    "output_type": "binary",
+    "modality": [
+      "ehr"
+    ],
+    "source_file": "pyhealth/tasks/icu_readmission.py",
+    "dataset_classes": [
+      "MIMIC3Dataset"
+    ],
+    "colab_url": null,
+    "docs_url": null,
+    "example_url": null,
+    "inferred": {
+      "output_type": "binary",
+      "modality": [
+        "ehr"
+      ]
+    }
+  },
+  {
+    "class_name": "PhysioNet2019Sepsis",
+    "display_name": "Physio Net2019 Sepsis",
+    "display_class": null,
+    "task_name": "PhysioNet2019Sepsis",
+    "description": "Early sepsis prediction from hourly PhysioNet 2019 ICU time series.",
+    "datasets": [],
+    "input_schema": {
+      "x": "tensor",
+      "x_time": "tensor"
+    },
+    "output_schema": {
+      "sepsis": "binary"
+    },
+    "output_type": "binary",
+    "modality": [
+      "ehr"
+    ],
+    "source_file": "pyhealth/tasks/physionet2019_sepsis.py",
+    "dataset_classes": [
+      "PhysioNet2019Dataset"
+    ],
+    "colab_url": null,
+    "docs_url": null,
+    "example_url": null,
+    "inferred": {
+      "output_type": "binary",
+      "modality": [
+        "ehr"
+      ]
+    }
+  },
+  {
+    "class_name": "SEERTemporalSurvivalPrediction",
+    "display_name": "SEER Temporal Survival Prediction",
+    "display_class": null,
+    "task_name": "SEERTemporalSurvivalPrediction",
+    "description": "Predict fixed-horizon survival for patients diagnosed after training.",
+    "datasets": [],
+    "input_schema": {
+      "features": "raw"
+    },
+    "output_schema": {
+      "label": "binary"
+    },
+    "output_type": "binary",
+    "modality": [],
+    "source_file": "pyhealth/tasks/seer_temporal_survival.py",
+    "dataset_classes": [],
+    "colab_url": null,
+    "docs_url": null,
+    "example_url": null,
+    "inferred": {
+      "output_type": "binary",
+      "modality": []
+    }
   }
 ]
