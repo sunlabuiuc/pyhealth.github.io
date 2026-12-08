@@ -6460,5 +6460,33 @@
       "output_type": "binary",
       "modality": []
     }
+  },
+  {
+    "class_name": "SPESSOZLocalization",
+    "display_name": "SPESSOZ Localization",
+    "display_class": null,
+    "task_name": "SPESSOZLocalization",
+    "description": "Seizure onset zone localization from single-pulse stimulation responses.",
+    "datasets": [],
+    "input_schema": {
+      "signal": "tensor",
+      "channel_mask": "tensor"
+    },
+    "output_schema": {
+      "label": "binary"
+    },
+    "output_type": "binary",
+    "modality": [],
+    "source_file": "pyhealth/tasks/spes_soz_localization.py",
+    "dataset_classes": [
+      "CCEPECoGDataset"
+    ],
+    "colab_url": null,
+    "docs_url": null,
+    "example_url": null,
+    "inferred": {
+      "output_type": "binary",
+      "modality": []
+    }
   }
 ]

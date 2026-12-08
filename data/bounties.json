@@ -2,7 +2,7 @@
   "board_url": "https://github.com/sunlabuiuc/PyHealth/issues/1489",
   "counts": {
     "open": 24,
-    "claimed": 3,
+    "claimed": 4,
     "completed": 52,
     "partial": 0,
     "contributors": 29
@@ -199,8 +199,12 @@
       "category": "model",
       "priority": 2,
       "description": "Add the irregular multimodal EHR model (time attention over irregularly sampled vitals/labs fused with clinical notes) for MIMIC-III in-hospital mortality and phenotyping. [code](https://github.com/XZhang97666/MultimodalMIMIC)",
-      "claimed_by": [],
-      "prs": []
+      "claimed_by": [
+        "irvifa"
+      ],
+      "prs": [
+        1832
+      ]
     },
     {
       "id": 69,

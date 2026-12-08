@@ -732,5 +732,14 @@
     "modality": "other",
     "description": "Simulated risk-progression trajectories with ten known latent states.",
     "snippet": "from pyhealth.datasets import RiskProgressionSimDataset\ndataset = RiskProgressionSimDataset(\n    root=\"data/riskprogressionsim/\",\n)"
+  },
+  "CCEPECoGDataset": {
+    "label": "CCEPECoG",
+    "modality": "other",
+    "description": "CCEP ECoG dataset across age 4-51 (OpenNeuro ds004080).",
+    "snippet": "from pyhealth.datasets import CCEPECoGDataset\ndataset = CCEPECoGDataset(\n    root=\"data/ccepecog/\",\n)",
+    "source_url": "https://openneuro.org/datasets/ds004080",
+    "access": "open",
+    "access_note": "CC0 license"
   }
 }
