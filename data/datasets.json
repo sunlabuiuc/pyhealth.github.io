@@ -272,6 +272,12 @@
     "access": "open",
     "access_note": "Access (CC BY 4.0), no credentials required"
   },
+  "TMED2Dataset": {
+    "label": "TMED2",
+    "modality": "ehr",
+    "description": "Group deidentified TMED-2 PNG frames by study and patient.",
+    "snippet": "from pyhealth.datasets import TMED2Dataset\ndataset = TMED2Dataset(\n    root=\"data/tmed2/\",\n    metadata_dir=\"data/tmed2/\",\n    cache_dir=\"data/tmed2/\",\n)"
+  },
   "CardiologyDataset": {
     "label": "Cardiology",
     "access": "open",
