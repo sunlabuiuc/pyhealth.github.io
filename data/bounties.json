@@ -1,9 +1,9 @@
 {
   "board_url": "https://github.com/sunlabuiuc/PyHealth/issues/1489",
   "counts": {
-    "open": 24,
-    "claimed": 4,
-    "completed": 52,
+    "open": 23,
+    "claimed": 5,
+    "completed": 53,
     "partial": 0,
     "contributors": 29
   },
@@ -114,8 +114,12 @@
       "category": "model",
       "priority": 1,
       "description": "Implement the KnowRare domain-adaptation model and rare-condition ICU outcome tasks across MIMIC-III, MIMIC-IV, and eICU. [code](https://github.com/JasonZuu/KnowRare), [paper](https://arxiv.org/abs/2507.06432)",
-      "claimed_by": [],
-      "prs": []
+      "claimed_by": [
+        "Jyx0208"
+      ],
+      "prs": [
+        1849
+      ]
     },
     {
       "id": 54,
@@ -181,8 +185,12 @@
       "category": "model",
       "priority": 2,
       "description": "Implement MedPatch confidence-guided multimodal fusion (EHR time series, CXR, and notes) on MIMIC-IV and MIMIC-CXR alongside MedFuse. [code](https://github.com/nyuad-cai/MedPatch), [paper](https://arxiv.org/abs/2508.09182)",
-      "claimed_by": [],
-      "prs": []
+      "claimed_by": [
+        "irvifa"
+      ],
+      "prs": [
+        1847
+      ]
     },
     {
       "id": 60,
@@ -192,19 +200,6 @@
       "description": "Implement the TrajSurv continuous-trajectory survival model and survival prediction tasks on MIMIC-III and eICU. [code](https://github.com/zengsihang/TrajSurv), [paper](https://arxiv.org/abs/2508.00657)",
       "claimed_by": [],
       "prs": []
-    },
-    {
-      "id": 61,
-      "title": "MultimodalMIMIC (ICML 2023)",
-      "category": "model",
-      "priority": 2,
-      "description": "Add the irregular multimodal EHR model (time attention over irregularly sampled vitals/labs fused with clinical notes) for MIMIC-III in-hospital mortality and phenotyping. [code](https://github.com/XZhang97666/MultimodalMIMIC)",
-      "claimed_by": [
-        "irvifa"
-      ],
-      "prs": [
-        1832
-      ]
     },
     {
       "id": 69,
@@ -407,6 +402,20 @@
           "login": "sanniheruwala",
           "prs": [
             1560
+          ]
+        }
+      ]
+    },
+    {
+      "id": 61,
+      "title": "MultimodalMIMIC (ICML 2023)",
+      "category": "model",
+      "priority": 2,
+      "credit": [
+        {
+          "login": "irvifa",
+          "prs": [
+            1832
           ]
         }
       ]
@@ -980,6 +989,7 @@
       "bounties": [
         64,
         63,
+        61,
         57,
         49,
         39,

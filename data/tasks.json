@@ -6488,5 +6488,30 @@
       "output_type": "binary",
       "modality": []
     }
+  },
+  {
+    "class_name": "TMED2AorticStenosis",
+    "display_name": "TMED2 Aortic Stenosis",
+    "display_class": null,
+    "task_name": "tmed2_aortic_stenosis",
+    "description": "Predict no AS, early AS or significant AS for each TMED-2 study.",
+    "datasets": [],
+    "input_schema": {
+      "image_bag": "TMED2ImageBagProcessor"
+    },
+    "output_schema": {
+      "severity": "multiclass"
+    },
+    "output_type": "multiclass",
+    "modality": [],
+    "source_file": "pyhealth/tasks/tmed2_as.py",
+    "dataset_classes": [],
+    "colab_url": null,
+    "docs_url": null,
+    "example_url": null,
+    "inferred": {
+      "output_type": "multiclass",
+      "modality": []
+    }
   }
 ]
