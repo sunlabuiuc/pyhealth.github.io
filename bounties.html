@@ -280,7 +280,7 @@
           <tbody id="open"></tbody>
         </table>
       </div>
-      <p class="b-note">This page is rebuilt every night from PyHealth's <a href="https://github.com/sunlabuiuc/PyHealth/blob/master/bounty.yaml" target="_blank" rel="noopener">bounty.yaml</a> and the pull requests that claim bounties.</p>
+      <p class="b-note">This page updates within minutes of a change to PyHealth's <a href="https://github.com/sunlabuiuc/PyHealth/blob/master/bounty.yaml" target="_blank" rel="noopener">bounty.yaml</a> or a pull request that claims a bounty.</p>
     </section>
 
   </main>
@@ -381,7 +381,7 @@
       data.open.filter(b => b.category !== 'research').forEach(b => {
         const status = el('td', {class: 'b-claim' + (b.claimed_by.length ? '' : ' free')});
         if (b.claimed_by.length) {
-          status.append('claimed by ');
+          status.append(b.awaiting_status ? 'merged, awaiting sign-off: ' : 'claimed by ');
           b.claimed_by.forEach((login, i) => { if (i) status.append(', '); status.append(ghLink(login)); });
         } else {
           status.append(b.partial ? 'rest open to claim' : 'open to claim');

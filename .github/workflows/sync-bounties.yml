@@ -1,0 +1,69 @@
+# Keeps data/bounties.json (bounties.html, the homepage bounty section and the
+# Research Initiative page) in step with PyHealth's bounty.yaml and the PRs that
+# claim bounties.
+#
+# PyHealth's Bounty Board workflow sends a "pyhealth-bounties" repository
+# dispatch whenever it rebuilds the board (a merged change to bounty.yaml, or a
+# bounty PR opening, merging or closing); the hourly run catches anything
+# missed. Changes go straight to main without a review: bounty.yaml changes are
+# already approved by a maintainer in PyHealth, and the rest is public PR state.
+name: Sync bounties
+
+on:
+  repository_dispatch:
+    types: [pyhealth-bounties]
+  schedule:
+    - cron: "41 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-bounties
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: site
+
+      # bounty.yaml is all the script reads from PyHealth
+      - uses: actions/checkout@v4
+        with:
+          repository: sunlabuiuc/PyHealth
+          ref: master
+          path: PyHealth
+          sparse-checkout: bounty.yaml
+          sparse-checkout-cone-mode: false
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Regenerate data/bounties.json
+        working-directory: site
+        env:
+          GITHUB_TOKEN: ${{ github.token }}  # reads PyHealth's public PRs
+        run: |
+          pip install -q 'pyyaml~=6.0'
+          python scripts/extract_bounties.py --pyhealth ../PyHealth
+
+      - name: Commit to main
+        working-directory: site
+        run: |
+          git add data/bounties.json
+          if git diff --cached --quiet; then
+            echo "No bounty changes."
+            exit 0
+          fi
+          sha=$(git -C ../PyHealth rev-parse --short HEAD)
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -q -m "Sync bounties from PyHealth $sha"
+          # the nightly sync may have pushed meanwhile
+          git pull -q --rebase origin main
+          git push origin HEAD:main

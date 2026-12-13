@@ -151,8 +151,13 @@ def build(bounties, prs):
         elif b.get("complete"):
             completed.append({**item, "credit": parse_credit(b["complete"])})
         elif merged:
-            completed.append({**item, "credit": [
-                {"login": a, "prs": n} for a, n in merged.items()]})
+            # merged, but a maintainer hasn't recorded complete or partial in
+            # bounty.yaml yet (PyHealth's Bounty Status PR): still claimed,
+            # as on the bounty board
+            authors = list(dict.fromkeys(p["author"] for p in claims[bid]))
+            open_.append({**item, "description": b["description"].strip(),
+                          "claimed_by": authors, "awaiting_status": True,
+                          "prs": [p["number"] for p in claims[bid]]})
             to_record.append(bid)
         else:
             authors = list(dict.fromkeys(p["author"] for p in claims[bid]))
@@ -265,8 +270,8 @@ def main():
     lines = [f"**Bounties:** {c['open']} open ({c['claimed']} claimed), "
              f"{c['completed']} completed by {c['contributors']} contributors."]
     if to_record:
-        lines.append("Completed by a merged PR, credit not yet in PyHealth's "
-                     "bounty.yaml: " + ", ".join(f"BTY-{b}" for b in to_record) + ".")
+        lines.append("Merged, status not yet recorded in PyHealth's bounty.yaml: "
+                     + ", ".join(f"BTY-{b}" for b in to_record) + ".")
     print("\n".join(lines))
     if args.summary:
         with open(args.summary, "a", encoding="utf-8") as f:
