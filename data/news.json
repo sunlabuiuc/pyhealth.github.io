@@ -8,7 +8,7 @@
     "points": [
       "Each question has a lead track of weeks-sized steps and a set of sub-bounties. Authorship is decided by the question's owner on the quality of the work: first author for whoever delivers the lead track and stays through writing, co-author for sub-bounties and partial work.",
       "Teams can claim a bounty together and share the credit.",
-      "A bounty is done when its pull request merges and you present the work to the question's owner: what you built, how to run it, your results and what is left.",
+      "A bounty is done when its pull request merges and you post a short write-up on Discord tagging the question's owner: what you built, how to run it, your results and what is left. No slides needed.",
       "A bounty delivers code plus your own aggregate results; running the full experiments on your own compute counts toward author order.",
       "Anyone can join, and anyone who has completed a PyHealth bounty is already qualified. Claims lapse after 21 days with no activity on the pull request.",
       "Paper-port bounties continue as contribution bounties, credited on pyhealth.dev."
