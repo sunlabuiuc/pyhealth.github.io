@@ -126,6 +126,13 @@ def build(bounties, prs):
         item = {"id": bid, "title": b["title"].strip(), "category": b["category"],
                 "priority": b.get("priority")}
         text, partial = split_partial(b["description"].strip())
+        remaining = [r.strip() for r in b.get("remaining") or [] if str(r).strip()]
+        if remaining and not b.get("complete"):
+            # bounty.yaml's `remaining` list: partly delivered by the merged PRs
+            partial = {"prs": sorted(n for ns in merged.values() for n in ns),
+                       "done": "", "remaining": remaining}
+        elif partial:
+            partial["remaining"] = [partial["remaining"]]
         if partial and not b.get("complete"):
             # credit the merged part: tagged merged PRs, plus any untagged PR the
             # note names whose author is known from the claims

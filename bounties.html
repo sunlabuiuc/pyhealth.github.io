@@ -174,6 +174,7 @@
       border-left: 2px solid var(--accent);
     }
     .b-partial a { color: var(--accent); }
+    .b-remaining { margin: 0.2rem 0 0; padding-left: 1.1rem; color: var(--muted); }
     .b-why { max-width: 620px; margin: 0.9rem 0 0; font-size: 0.98rem; }
     .b-tracks { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; margin-top: 1rem; }
     .b-track { border: 1px solid var(--line); border-radius: 12px; padding: 1.1rem 1.2rem; background: var(--paper); }
@@ -223,6 +224,7 @@
       <div class="b-stat"><strong data-count="open">–</strong><span>open bounties</span></div>
       <div class="b-stat"><strong data-count="claimed">–</strong><span>being worked on</span></div>
       <div class="b-stat"><strong data-count="completed">–</strong><span>completed</span></div>
+      <div class="b-stat"><strong data-count="partial">–</strong><span>partly done</span></div>
       <div class="b-stat"><strong data-count="contributors">–</strong><span>contributors thanked</span></div>
     </div>
 
@@ -386,8 +388,7 @@
         }
         const what = el('td', {}, el('strong', {}, b.title), description(b.description));
         if (b.partial) {
-          // "Merged so far by @a (#1), @b (#2): <done> Remaining: <left>", or
-          // "Merged so far in #1: ..." when the PR's author isn't known
+          // "Merged so far by @a (#1), @b (#2)." then the remaining work as a list
           const note = el('div', {class: 'b-partial'}, 'Merged so far ');
           if (b.partial.credit.length) {
             note.append('by ');
@@ -401,7 +402,10 @@
             note.append('in ');
             b.partial.prs.forEach((n, j) => { if (j) note.append(', '); note.append(prLink(n)); });
           }
-          note.append(': ', b.partial.done, ' Remaining: ', b.partial.remaining);
+          note.append(b.partial.done ? `: ${b.partial.done}` : '.');
+          const left = el('ul', {class: 'b-remaining'});
+          b.partial.remaining.forEach(r => left.append(el('li', {}, r)));
+          note.append(el('div', {}, 'Still needed:'), left);
           what.append(note);
         }
         open.append(el('tr', {}, el('td', {class: 'b-id'}, `BTY-${b.id}`), what,

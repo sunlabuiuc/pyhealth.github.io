@@ -444,10 +444,10 @@
     }
   ],
   "counts": {
-    "open": 54,
-    "claimed": 3,
-    "completed": 55,
-    "partial": 0,
+    "open": 74,
+    "claimed": 6,
+    "completed": 35,
+    "partial": 20,
     "contributors": 32
   },
   "open": [
@@ -476,11 +476,71 @@
       "prs": []
     },
     {
+      "id": 30,
+      "title": "LLM Code-Embedding Transfer (npj Digital Medicine 2026)",
+      "category": "model",
+      "priority": 1,
+      "description": "Add LLM-embedding transfer of EHR predictors across coding systems (such as OMOP/ICD to other vocabularies) for cross-coding-system clinical prediction. [code](https://github.com/mkirchler/grasp), [paper](https://doi.org/10.1038/s41746-026-02363-5)",
+      "partial": {
+        "prs": [
+          1754
+        ],
+        "done": "",
+        "remaining": [
+          "Example on a real dataset (e.g. train on MIMIC-III ICD-9, evaluate zero-shot on MIMIC-IV ICD-10, or OMOP) with the paper's hyperparameters",
+          "Time-to-event task with a multi-endpoint Cox PH loss and C-index evaluation",
+          "Downstream Cox step combining the risk score with age and sex",
+          "Notes on deviations from the paper (classification objective, no fixed-size token sampling) in the model docstring and docs page",
+          "Published paper title in the module header and example"
+        ],
+        "credit": [
+          {
+            "login": "tkumar007",
+            "prs": [
+              1754
+            ]
+          }
+        ]
+      },
+      "claimed_by": [],
+      "prs": []
+    },
+    {
       "id": 31,
       "title": "RePrompT (ACL 2026)",
       "category": "model",
       "priority": 1,
       "description": "Implement RePrompT (recurrent prompt tuning integrating structured EHR encoders with LLMs), along with RASPER and ARCI baselines, on MIMIC-III and MIMIC-IV. [code](https://github.com/KU-AI4H/RePrompT), [paper](https://arxiv.org/abs/2604.17725)",
+      "claimed_by": [],
+      "prs": []
+    },
+    {
+      "id": 32,
+      "title": "CLIMB Multimodal Task Suite (ICML 2025)",
+      "category": "task",
+      "priority": 1,
+      "description": "Integrate the CLIMB multimodal benchmark task suite and shared loaders with PyHealth across datasets such as MIMIC-III/IV, MIMIC-CXR, PTB-XL, TUAB, and TUEV. [code](https://github.com/DDVD233/CLIMB), [paper](https://arxiv.org/abs/2503.07667)",
+      "partial": {
+        "prs": [
+          1617
+        ],
+        "done": "",
+        "remaining": [
+          "CLIMB EEG tasks on TUAB (normal/abnormal) and TUEV (6-class events) with CLIMB's splits, plus a benchmark script",
+          "CLIMB MIMIC-CXR 14-class task and benchmark script",
+          "MIMIC-IV 48-hour in-hospital mortality task with EHR + ECG + CXR and late, MLP and cross-attention fusion, plus a script",
+          "Shared CLIMB loader and unified multi-label space across modalities",
+          "Notes on ECG preprocessing and label differences from CLIMB's loaders, and on the benchmark's learning rate and checkpoint"
+        ],
+        "credit": [
+          {
+            "login": "irvifa",
+            "prs": [
+              1617
+            ]
+          }
+        ]
+      },
       "claimed_by": [],
       "prs": []
     },
@@ -494,11 +554,157 @@
       "prs": []
     },
     {
+      "id": 34,
+      "title": "Delphi-2M (Nature 2025)",
+      "category": "model",
+      "priority": 1,
+      "description": "Port the Delphi generative transformer for multi-disease next-event and time-to-event prediction with a MIMIC-IV/MEDS port alongside the credentialed UK Biobank setup. [code](https://github.com/gerstung-lab/Delphi), [paper](https://doi.org/10.1038/s41586-025-09529-3)",
+      "partial": {
+        "prs": [
+          1587
+        ],
+        "done": "",
+        "remaining": [
+          "Tie masking and time-to-event targets aligned with the reference Delphi implementation",
+          "MIMIC-IV or MEDS example with the paper's hyperparameters and per-disease AUC",
+          "UK Biobank loader or recipe for DelphiTrajectoryUKB"
+        ],
+        "credit": [
+          {
+            "login": "etikhonov-dev",
+            "prs": [
+              1587
+            ]
+          }
+        ]
+      },
+      "claimed_by": [],
+      "prs": []
+    },
+    {
       "id": 35,
       "title": "FLAME (NeurIPS 2025)",
       "category": "model",
       "priority": 1,
       "description": "Implement FLAME for fine-grained list-wise LLM medication recommendation on PyHealth's MIMIC-III/IV and eICU drug-recommendation tasks alongside SafeDrug, GAMENet, MICRON, and MoleRec. [code](https://github.com/cxfann/Flame), [paper](https://arxiv.org/abs/2505.20218)",
+      "claimed_by": [],
+      "prs": []
+    },
+    {
+      "id": 36,
+      "title": "MAESTRO (NeurIPS 2025)",
+      "category": "model",
+      "priority": 1,
+      "description": "Implement MAESTRO, an adaptive sparse-attention multimodal time-series model, for PyHealth's MIMIC-III multimodal tasks. [code](https://github.com/payalmohapatra/MAESTRO), [paper](https://arxiv.org/abs/2509.25278)",
+      "partial": {
+        "prs": [
+          1549
+        ],
+        "done": "",
+        "remaining": [
+          "MIMIC-III task emitting per-modality (time, variates) tensors, ideally the MultiBench 17-modality 24-hour layout with the 6-class label",
+          "MIMIC-III example with the paper's hyperparameters reporting accuracy and macro-F1",
+          "Docs page and tasks index entry for MAESTROMortalityMIMIC4",
+          "Note on the reconstructed per-modality Informer layer in the model docstring"
+        ],
+        "credit": [
+          {
+            "login": "Chinmaykatpatal",
+            "prs": [
+              1549
+            ]
+          }
+        ]
+      },
+      "claimed_by": [],
+      "prs": []
+    },
+    {
+      "id": 37,
+      "title": "MIRA Medical Time-Series Foundation Model (NeurIPS 2025)",
+      "category": "model",
+      "priority": 1,
+      "description": "Integrate MIRA as a medical time-series foundation encoder for PyHealth ICU and biosignal tasks across MIMIC-III/IV, PhysioNet 2012, PTB-XL, and Sleep-EDF. [code](https://github.com/microsoft/MIRA), [paper](https://arxiv.org/abs/2506.07584)",
+      "partial": {
+        "prs": [
+          1647
+        ],
+        "done": "",
+        "remaining": [
+          "MIMIC-III forecasting task in the PhysioNet2012Forecasting sample layout",
+          "MIMIC-IV forecasting task",
+          "Example running MIRA and the baselines on MIMIC-III and MIMIC-IV with model_eval.py context/horizon settings"
+        ],
+        "credit": [
+          {
+            "login": "irvifa",
+            "prs": [
+              1647
+            ]
+          }
+        ]
+      },
+      "claimed_by": [],
+      "prs": []
+    },
+    {
+      "id": 38,
+      "title": "TarDiff Synthetic EHR Time-Series Generator (KDD 2025)",
+      "category": "model",
+      "priority": 1,
+      "description": "Implement TarDiff, a target-oriented diffusion framework for generating synthetic EHR time-series data in PyHealth.",
+      "partial": {
+        "prs": [
+          1552,
+          1562,
+          1578
+        ],
+        "done": "",
+        "remaining": [
+          "MIMIC-III task: first 24 h of each ICU stay, 7 hourly vitals as a (7, 24) tensor, in-hospital mortality and ICU stay > 3 days labels",
+          "eICU task: heart rate, respiratory rate and SpO2 at 5-min steps as a (3, 288) tensor, same labels",
+          "TSTR/TSRTR example on MIMIC-III and eICU with AUROC/AUPRC"
+        ],
+        "credit": [
+          {
+            "login": "irvifa",
+            "prs": [
+              1552,
+              1562,
+              1578
+            ]
+          }
+        ]
+      },
+      "claimed_by": [],
+      "prs": []
+    },
+    {
+      "id": 39,
+      "title": "MedTok Multimodal Code Tokenizer (ICML 2025)",
+      "category": "model",
+      "priority": 1,
+      "description": "Add MedTok as a drop-in multimodal medical code tokenizer and embedding module for PyHealth EHR models on MIMIC-III/IV and EHRSHOT tasks. [code](https://github.com/mims-harvard/MedTok), [paper](https://arxiv.org/abs/2502.04397)",
+      "partial": {
+        "prs": [
+          1630,
+          1633
+        ],
+        "done": "",
+        "remaining": [
+          "MedTok code mapping for EHRShot 'VOCAB/code' tokens (SNOMED, ICD10CM, RxNorm, ...)",
+          "EHRShot example (long LOS, 15-day readmission, mortality, new diagnoses) comparing MedTok with learned embeddings"
+        ],
+        "credit": [
+          {
+            "login": "irvifa",
+            "prs": [
+              1630,
+              1633
+            ]
+          }
+        ]
+      },
       "claimed_by": [],
       "prs": []
     },
@@ -534,11 +740,131 @@
       "prs": []
     },
     {
+      "id": 46,
+      "title": "GAME Multi-Institution Code Embeddings (Nature Communications 2025)",
+      "category": "model",
+      "priority": 1,
+      "description": "Add GAME harmonized medical code embeddings as a drop-in embedding initializer for PyHealth models on MIMIC-IV and OMOP. [code](https://github.com/celehs/GAME), [paper](https://arxiv.org/abs/2502.08547)",
+      "partial": {
+        "prs": [
+          1582
+        ],
+        "done": "",
+        "remaining": [
+          "Mapping from MIMIC-IV codes to GAME keys (ICD-9/10-CM to PheCode, ICD-PCS/CPT to CCS, NDC to RxNorm ingredient) applied in init_embedding_with_game",
+          "OMOP concept to GAME code mapping for OMOPDataset tasks",
+          "Support for flat multi-feature 'sequence' inputs (MIMIC-IV mortality/readmission schema)",
+          "MIMIC-IV example: GAME-initialized model vs random init through Trainer",
+          "OMOP example with a GAME-initialized model",
+          "Docs: Source line, author list (Zhou, Tong, et al.), and a note that the sequence classifier is a PyHealth addition"
+        ],
+        "credit": [
+          {
+            "login": "Alhibb",
+            "prs": [
+              1582
+            ]
+          }
+        ]
+      },
+      "claimed_by": [],
+      "prs": []
+    },
+    {
       "id": 47,
       "title": "II-KEA (EMNLP 2025)",
       "category": "model",
       "priority": 1,
       "description": "Implement II-KEA, a knowledge-enhanced agentic causal-discovery diagnosis predictor, for PyHealth's MIMIC-III and MIMIC-IV tasks. [code](https://github.com/hanxiaoxue114/II-KEA_HealthcareAgent), [paper](https://arxiv.org/abs/2505.16288)",
+      "claimed_by": [],
+      "prs": []
+    },
+    {
+      "id": 48,
+      "title": "NutriSighT Underfeeding Prediction Task (Nature Communications 2025)",
+      "category": "task",
+      "priority": 1,
+      "description": "Add the ICU underfeeding prediction task for ventilated patients on MIMIC-IV and AmsterdamUMCdb along with the NutriSighT transformer baseline. [code](https://github.com/mjangda3/NutriSighT), [paper](https://doi.org/10.1038/s41467-025-66200-1)",
+      "partial": {
+        "prs": [
+          1784
+        ],
+        "done": "",
+        "remaining": [
+          "BaseTask for underfeeding prediction (4-hour bins, masked day 3-7 labels) exported from pyhealth.tasks, with a docs page",
+          "MIMIC-IV cohort and features: adults ventilated >= 72 h, TPN/PPN exclusion, enteral plus propofol kcal, weight-based requirement",
+          "AmsterdamUMCdb dataset class with YAML config and the matching task",
+          "NutriSighT transformer model (learnable positional encoding, causal encoder, per-timestep multi-output head, masked class-weighted BCE)",
+          "Example that trains on AmsterdamUMCdb, validates on MIMIC-IV and reports AUROC/AUPRC",
+          "Paper title and upstream repo link in the module header"
+        ],
+        "credit": [
+          {
+            "login": "kshptl",
+            "prs": [
+              1784
+            ]
+          }
+        ]
+      },
+      "claimed_by": [],
+      "prs": []
+    },
+    {
+      "id": 50,
+      "title": "UDC Rare-Disease Prediction (WWW 2025)",
+      "category": "model",
+      "priority": 1,
+      "description": "Implement UDC (Unveiling Discrete Clues) for rare-disease prediction on MIMIC-III, MIMIC-IV, and eICU. [code](https://github.com/Data-Designer/UDCHealth)",
+      "partial": {
+        "prs": [
+          1529
+        ],
+        "done": "",
+        "remaining": [
+          "UDC components from the paper: SapBERT text view, shared EMA codebook over per-disease embeddings, condition-aware calibration, task-aware contrastive loss, staged training with rare-disease embedding replacement",
+          "Rare-disease task with a common/rare split (eta = 20%) for diagnosis prediction and medication recommendation",
+          "MIMIC-III, MIMIC-IV and eICU wiring",
+          "Example with the paper's hyperparameters reporting Acc@K, Pres@K, AUPRC and AUROC"
+        ],
+        "credit": [
+          {
+            "login": "Alhibb",
+            "prs": [
+              1529
+            ]
+          }
+        ]
+      },
+      "claimed_by": [],
+      "prs": []
+    },
+    {
+      "id": 51,
+      "title": "Diffmv Missing-View Diffusion (KDD 2025)",
+      "category": "model",
+      "priority": 1,
+      "description": "Implement Diffmv, a unified diffusion framework for multimodal EHR prediction with random missing views and view laziness on MIMIC-III/IV and eICU. [code](https://github.com/xmed-lab/MMHealth), [paper](https://arxiv.org/abs/2505.11802)",
+      "partial": {
+        "prs": [
+          1799
+        ],
+        "done": "",
+        "remaining": [
+          "MIMIC-III phenotyping and LOS tasks with nested views that keep missing views",
+          "MIMIC-IV and MIMIC-IV-Note tasks, including the clinical-notes view",
+          "eICU phenotyping task",
+          "Examples for MIMIC-III and MIMIC-IV with the paper's hyperparameters"
+        ],
+        "credit": [
+          {
+            "login": "sanniheruwala",
+            "prs": [
+              1799
+            ]
+          }
+        ]
+      },
       "claimed_by": [],
       "prs": []
     },
@@ -662,6 +988,68 @@
       "description": "Implement the TrajSurv continuous-trajectory survival model and survival prediction tasks on MIMIC-III and eICU. [code](https://github.com/zengsihang/TrajSurv), [paper](https://arxiv.org/abs/2508.00657)",
       "claimed_by": [],
       "prs": []
+    },
+    {
+      "id": 61,
+      "title": "MultimodalMIMIC (ICML 2023)",
+      "category": "model",
+      "priority": 2,
+      "description": "Add the irregular multimodal EHR model (time attention over irregularly sampled vitals/labs fused with clinical notes) for MIMIC-III in-hospital mortality and phenotyping. [code](https://github.com/XZhang97666/MultimodalMIMIC)",
+      "partial": {
+        "prs": [
+          1832
+        ],
+        "done": "",
+        "remaining": [
+          "MIMIC-III 48-hour in-hospital mortality task emitting irregular vitals/labs, observation masks, normalized timestamps and timed clinical notes",
+          "MIMIC-III 25-class phenotyping task with the same inputs",
+          "MIMIC-III example with the paper's hyperparameters reporting AUROC/AUPR (macro AUROC for phenotyping)"
+        ],
+        "credit": [
+          {
+            "login": "irvifa",
+            "prs": [
+              1832
+            ]
+          }
+        ]
+      },
+      "claimed_by": [],
+      "prs": []
+    },
+    {
+      "id": 62,
+      "title": "MEDFAIR Imaging Fairness Benchmark (ICLR 2023)",
+      "category": "task",
+      "priority": 2,
+      "description": "Add MEDFAIR's group fairness metrics, model-selection criteria, and debiasing baselines for PyHealth's medical imaging tasks. [code](https://github.com/ys-zong/MEDFAIR)",
+      "partial": {
+        "prs": [
+          1560
+        ],
+        "done": "",
+        "remaining": [
+          "GroupDRO baseline wired into the HAM10000 example",
+          "DomainInd, LAFTR and CFair baselines",
+          "LNL, EnD and ODR baselines",
+          "SWAD and SAM baselines",
+          "ImageNet normalisation and MEDFAIR training augmentation in the HAM10000 example, or a note on the difference"
+        ],
+        "credit": [
+          {
+            "login": "sanniheruwala",
+            "prs": [
+              1560
+            ]
+          }
+        ]
+      },
+      "claimed_by": [
+        "irvifa"
+      ],
+      "prs": [
+        1761
+      ]
     },
     {
       "id": 78,
@@ -871,6 +1259,93 @@
       "prs": []
     },
     {
+      "id": 65,
+      "title": "CHET Dynamic Disease Graphs (AAAI 2022)",
+      "category": "model",
+      "priority": 3,
+      "description": "Implement CHET (transition functions over dynamic disease graphs) for diagnosis and heart-failure prediction on MIMIC-III and MIMIC-IV. [code](https://github.com/luchang-cs/chet)",
+      "partial": {
+        "prs": [
+          1550
+        ],
+        "done": "",
+        "remaining": [
+          "Heart-failure prediction task (ICD-9 428* in the next visit) for MIMIC-III and MIMIC-IV",
+          "Example with a train-split co-occurrence adjacency, the paper's hyperparameters and w-F1/R@k, covering diagnosis and heart-failure prediction"
+        ],
+        "credit": [
+          {
+            "login": "Alhibb",
+            "prs": [
+              1550
+            ]
+          }
+        ]
+      },
+      "claimed_by": [],
+      "prs": []
+    },
+    {
+      "id": 66,
+      "title": "Fair Conformal Predictors for Medical Imaging (AAAI 2022)",
+      "category": "calibration",
+      "priority": 3,
+      "description": "Add group-conditional (fair) conformal prediction sets to pyhealth.calib and demonstrate them on an existing PyHealth medical imaging dataset. [code](https://github.com/clu5/AAAI-22)",
+      "partial": {
+        "prs": [
+          1513
+        ],
+        "done": "",
+        "remaining": [
+          "Example comparing GroupConditionalConformal with marginal conformal on a PyHealth imaging dataset (e.g. HAM10000 or ISIC), reporting per-group coverage and set size at alpha = 0.1",
+          "Multiclass imaging task with a demographic subgroup field (e.g. sex/age_group on HAM10000Classification), or binary-mode support in GroupConditionalConformal",
+          "Paper link arXiv 2109.04392 and upstream repo github.com/clu5/AAAI-22 in group_conditional.py"
+        ],
+        "credit": [
+          {
+            "login": "Alhibb",
+            "prs": [
+              1513
+            ]
+          }
+        ]
+      },
+      "claimed_by": [],
+      "prs": []
+    },
+    {
+      "id": 68,
+      "title": "DescEmb Text-Based Code Embedding (CHIL 2022)",
+      "category": "model",
+      "priority": 3,
+      "description": "Implement DescEmb to embed medical codes from their text descriptions so a single model transfers across coding systems on MIMIC-III and eICU. [code](https://github.com/hoon9405/DescEmb)",
+      "partial": {
+        "prs": [
+          1530
+        ],
+        "done": "",
+        "remaining": [
+          "Replace the citation in descemb.py and its docs page (currently arXiv 2208.06648, an unrelated paper) with the bounty's paper: Hur et al., Unifying Heterogeneous Electronic Health Records Systems via Text-Based Code Embedding, CHIL 2022 (arXiv 2108.03625), plus the upstream repo link",
+          "Forward pass that encodes each event's description text with a Bi-RNN or BERT-Tiny encoder trained end to end with the predictor",
+          "MIMIC-III task with description-text event sequences (first 150 events in 12 h, adult ICU stays > 12 h) for mortality, LOS > 3, LOS > 7, readmission and diagnosis",
+          "eICU task with the same inputs and labels",
+          "Pooled MIMIC-III + eICU training and zero/few-shot transfer evaluation",
+          "Example on MIMIC-III and eICU with the paper's hyperparameters reporting AUPRC",
+          "Tests that the text encoder runs in forward() and that unseen codes with known descriptions get meaningful embeddings"
+        ],
+        "credit": [
+          {
+            "login": "Alhibb",
+            "prs": [
+              1530
+            ]
+          }
+        ]
+      },
+      "claimed_by": [],
+      "prs": []
+    },
+    {
       "id": 69,
       "title": "HiCu Curriculum ICD Coding (MLHC 2022)",
       "category": "model",
@@ -934,6 +1409,138 @@
       "prs": []
     },
     {
+      "id": 72,
+      "title": "Temporal Pointwise Convolution / TPC (CHIL 2021)",
+      "category": "model",
+      "priority": 4,
+      "description": "Implement the Temporal Pointwise Convolution (TPC) model for ICU length-of-stay and mortality prediction on eICU and MIMIC-IV. [code](https://github.com/EmmaRocheteau/TPC-LoS-prediction)",
+      "partial": {
+        "prs": [
+          1412,
+          1699
+        ],
+        "done": "",
+        "remaining": [
+          "Mortality labels for TPC on eICU and MIMIC-IV",
+          "Connect TPC to the existing hourly eICU task TPCLengthOfStayEICU (it emits jagged inputs and timeseries_regression labels, which TPC rejects) so loss_reduction='per_stay' trains on every hour from hour 5",
+          "MIMIC-IV hourly remaining-LoS task matching TPCLengthOfStayEICU",
+          "Full eICU and MIMIC-IV runs using these tasks"
+        ],
+        "credit": [
+          {
+            "login": "SubbuM123",
+            "prs": [
+              1412
+            ]
+          },
+          {
+            "login": "tkumar007",
+            "prs": [
+              1699
+            ]
+          }
+        ]
+      },
+      "claimed_by": [
+        "tkumar007"
+      ],
+      "prs": [
+        1428
+      ]
+    },
+    {
+      "id": 73,
+      "title": "ICU Readmission Architecture Benchmark (Scientific Reports 2020)",
+      "category": "task",
+      "priority": 4,
+      "description": "Add the time-aware attention and sequence model baselines together with the ICU readmission benchmark on MIMIC-III. [code](https://github.com/sebbarb/time_aware_attention)",
+      "partial": {
+        "prs": [
+          1812
+        ],
+        "done": "",
+        "remaining": [
+          "Time-aware attention models from the paper (attention with concatenated time, ODE + attention, MCE + attention) on ICUReadmissionMIMIC3 inputs",
+          "Sequence baselines from the paper: BiRNN with time-concat, time-decay and ODE-decay, MCE-BiRNN, logistic regression",
+          "Example running MIMIC3Dataset -> ICUReadmissionMIMIC3 -> model -> Trainer with the paper's hyperparameters, reporting AP/AUROC/F1"
+        ],
+        "credit": [
+          {
+            "login": "naimNB",
+            "prs": [
+              1812
+            ]
+          }
+        ]
+      },
+      "claimed_by": [
+        "naimNB"
+      ],
+      "prs": [
+        1813
+      ]
+    },
+    {
+      "id": 74,
+      "title": "BEHRT (Scientific Reports 2020)",
+      "category": "model",
+      "priority": 4,
+      "description": "Implement BEHRT (BERT with age and visit-segment embeddings and masked-code pretraining) for next-visit diagnosis prediction on MIMIC. [code](https://github.com/deepmedicine/BEHRT/tree/master)",
+      "partial": {
+        "prs": [
+          1517
+        ],
+        "done": "",
+        "remaining": [
+          "Masked-code (MLM) pretraining",
+          "MIMIC task that builds per-token age and segment inputs for next-visit diagnosis prediction",
+          "Example (MIMIC -> task -> BEHRT) reporting APS and AUROC"
+        ],
+        "credit": [
+          {
+            "login": "Alhibb",
+            "prs": [
+              1517
+            ]
+          }
+        ]
+      },
+      "claimed_by": [],
+      "prs": []
+    },
+    {
+      "id": 75,
+      "title": "BiteNet (ICDM 2020)",
+      "category": "model",
+      "priority": 4,
+      "description": "Implement BiteNet (Bidirectional Temporal Encoder Network) for diagnosis and readmission prediction on MIMIC-III. [code](https://github.com/Xueping/BiteNet)",
+      "partial": {
+        "prs": [
+          1528
+        ],
+        "done": "",
+        "remaining": [
+          "Code-level masked encoder (self-attention over the codes in a visit, self excluded) before intra-visit attention pooling",
+          "Feature-wise (multi-dimensional) attention pooling, or a documented option for it",
+          "Configurable interval feature key so task-provided visit times feed the interval encoding",
+          "MIMIC-III 30-day readmission task over multi-visit history with per-visit intervals",
+          "MIMIC-III next-visit diagnosis-category task (ICD-9 second-level categories) with per-visit intervals",
+          "Example on MIMIC-III (Dx and Dx&Tx) with the paper's settings, reporting readmission PR-AUC and diagnosis precision@k",
+          "Paper citation (first author Peng) and upstream repo link in bitenet.py and the docs page"
+        ],
+        "credit": [
+          {
+            "login": "Alhibb",
+            "prs": [
+              1528
+            ]
+          }
+        ]
+      },
+      "claimed_by": [],
+      "prs": []
+    },
+    {
       "id": 76,
       "title": "Clinical Fusion Structured + Notes Baselines (BMC MIDM 2020)",
       "category": "model",
@@ -954,82 +1561,6 @@
   ],
   "completed": [
     {
-      "id": 75,
-      "title": "BiteNet (ICDM 2020)",
-      "category": "model",
-      "priority": 4,
-      "credit": [
-        {
-          "login": "Alhibb",
-          "prs": [
-            1528
-          ]
-        }
-      ]
-    },
-    {
-      "id": 74,
-      "title": "BEHRT (Scientific Reports 2020)",
-      "category": "model",
-      "priority": 4,
-      "credit": [
-        {
-          "login": "Alhibb",
-          "prs": [
-            1517
-          ]
-        }
-      ]
-    },
-    {
-      "id": 73,
-      "title": "ICU Readmission Architecture Benchmark (Scientific Reports 2020)",
-      "category": "task",
-      "priority": 4,
-      "credit": [
-        {
-          "login": "naimNB",
-          "prs": [
-            1812
-          ]
-        }
-      ]
-    },
-    {
-      "id": 72,
-      "title": "Temporal Pointwise Convolution / TPC (CHIL 2021)",
-      "category": "model",
-      "priority": 4,
-      "credit": [
-        {
-          "login": "SubbuM123",
-          "prs": [
-            1412
-          ]
-        },
-        {
-          "login": "tkumar007",
-          "prs": [
-            1699
-          ]
-        }
-      ]
-    },
-    {
-      "id": 68,
-      "title": "DescEmb Text-Based Code Embedding (CHIL 2022)",
-      "category": "model",
-      "priority": 3,
-      "credit": [
-        {
-          "login": "Alhibb",
-          "prs": [
-            1530
-          ]
-        }
-      ]
-    },
-    {
       "id": 67,
       "title": "CEHR-GPT (arXiv 2024)",
       "category": "model",
@@ -1039,34 +1570,6 @@
           "login": "sanniheruwala",
           "prs": [
             1782
-          ]
-        }
-      ]
-    },
-    {
-      "id": 66,
-      "title": "Fair Conformal Predictors for Medical Imaging (AAAI 2022)",
-      "category": "calibration",
-      "priority": 3,
-      "credit": [
-        {
-          "login": "Alhibb",
-          "prs": [
-            1513
-          ]
-        }
-      ]
-    },
-    {
-      "id": 65,
-      "title": "CHET Dynamic Disease Graphs (AAAI 2022)",
-      "category": "model",
-      "priority": 3,
-      "credit": [
-        {
-          "login": "Alhibb",
-          "prs": [
-            1550
           ]
         }
       ]
@@ -1102,34 +1605,6 @@
           "login": "irvifa",
           "prs": [
             1655
-          ]
-        }
-      ]
-    },
-    {
-      "id": 62,
-      "title": "MEDFAIR Imaging Fairness Benchmark (ICLR 2023)",
-      "category": "task",
-      "priority": 2,
-      "credit": [
-        {
-          "login": "sanniheruwala",
-          "prs": [
-            1560
-          ]
-        }
-      ]
-    },
-    {
-      "id": 61,
-      "title": "MultimodalMIMIC (ICML 2023)",
-      "category": "model",
-      "priority": 2,
-      "credit": [
-        {
-          "login": "irvifa",
-          "prs": [
-            1832
           ]
         }
       ]
@@ -1184,34 +1659,6 @@
       ]
     },
     {
-      "id": 51,
-      "title": "Diffmv Missing-View Diffusion (KDD 2025)",
-      "category": "model",
-      "priority": 1,
-      "credit": [
-        {
-          "login": "sanniheruwala",
-          "prs": [
-            1799
-          ]
-        }
-      ]
-    },
-    {
-      "id": 50,
-      "title": "UDC Rare-Disease Prediction (WWW 2025)",
-      "category": "model",
-      "priority": 1,
-      "credit": [
-        {
-          "login": "Alhibb",
-          "prs": [
-            1529
-          ]
-        }
-      ]
-    },
-    {
       "id": 49,
       "title": "Joint Sequence and Image Irregular Time-Series Model (AAAI 2025)",
       "category": "model",
@@ -1227,34 +1674,6 @@
           "login": "yuema-git",
           "prs": [
             1823
-          ]
-        }
-      ]
-    },
-    {
-      "id": 48,
-      "title": "NutriSighT Underfeeding Prediction Task (Nature Communications 2025)",
-      "category": "task",
-      "priority": 1,
-      "credit": [
-        {
-          "login": "kshptl",
-          "prs": [
-            1784
-          ]
-        }
-      ]
-    },
-    {
-      "id": 46,
-      "title": "GAME Multi-Institution Code Embeddings (Nature Communications 2025)",
-      "category": "model",
-      "priority": 1,
-      "credit": [
-        {
-          "login": "Alhibb",
-          "prs": [
-            1582
           ]
         }
       ]
@@ -1311,107 +1730,6 @@
           "prs": [
             1571,
             1613
-          ]
-        }
-      ]
-    },
-    {
-      "id": 39,
-      "title": "MedTok Multimodal Code Tokenizer (ICML 2025)",
-      "category": "model",
-      "priority": 1,
-      "credit": [
-        {
-          "login": "irvifa",
-          "prs": [
-            1630,
-            1633
-          ]
-        }
-      ]
-    },
-    {
-      "id": 38,
-      "title": "TarDiff Synthetic EHR Time-Series Generator (KDD 2025)",
-      "category": "model",
-      "priority": 1,
-      "credit": [
-        {
-          "login": "irvifa",
-          "prs": [
-            1552,
-            1562,
-            1578
-          ]
-        }
-      ]
-    },
-    {
-      "id": 37,
-      "title": "MIRA Medical Time-Series Foundation Model (NeurIPS 2025)",
-      "category": "model",
-      "priority": 1,
-      "credit": [
-        {
-          "login": "irvifa",
-          "prs": [
-            1647
-          ]
-        }
-      ]
-    },
-    {
-      "id": 36,
-      "title": "MAESTRO (NeurIPS 2025)",
-      "category": "model",
-      "priority": 1,
-      "credit": [
-        {
-          "login": "Chinmaykatpatal",
-          "prs": [
-            1549
-          ]
-        }
-      ]
-    },
-    {
-      "id": 34,
-      "title": "Delphi-2M (Nature 2025)",
-      "category": "model",
-      "priority": 1,
-      "credit": [
-        {
-          "login": "etikhonov-dev",
-          "prs": [
-            1587
-          ]
-        }
-      ]
-    },
-    {
-      "id": 32,
-      "title": "CLIMB Multimodal Task Suite (ICML 2025)",
-      "category": "task",
-      "priority": 1,
-      "credit": [
-        {
-          "login": "irvifa",
-          "prs": [
-            1617
-          ]
-        }
-      ]
-    },
-    {
-      "id": 30,
-      "title": "LLM Code-Embedding Transfer (npj Digital Medicine 2026)",
-      "category": "model",
-      "priority": 1,
-      "credit": [
-        {
-          "login": "tkumar007",
-          "prs": [
-            1754
           ]
         }
       ]
@@ -1749,42 +2067,20 @@
       "bounties": [
         64,
         63,
-        61,
         59,
         57,
         49,
-        39,
-        38,
-        37,
-        32,
         26,
         25,
         24
       ],
-      "partial": []
-    },
-    {
-      "login": "Alhibb",
-      "bounties": [
-        75,
-        74,
-        68,
-        66,
-        65,
-        50,
-        46
-      ],
-      "partial": []
-    },
-    {
-      "login": "sanniheruwala",
-      "bounties": [
-        67,
-        62,
-        51,
-        45
-      ],
-      "partial": []
+      "partial": [
+        32,
+        37,
+        38,
+        39,
+        61
+      ]
     },
     {
       "login": "joshuasteier",
@@ -1812,6 +2108,17 @@
         1
       ],
       "partial": []
+    },
+    {
+      "login": "sanniheruwala",
+      "bounties": [
+        67,
+        45
+      ],
+      "partial": [
+        51,
+        62
+      ]
     },
     {
       "login": "EricSchrock",
@@ -1854,14 +2161,6 @@
       "partial": []
     },
     {
-      "login": "tkumar007",
-      "bounties": [
-        72,
-        30
-      ],
-      "partial": []
-    },
-    {
       "login": "bilalarif3197",
       "bounties": [
         15
@@ -1872,13 +2171,6 @@
       "login": "capccode",
       "bounties": [
         13
-      ],
-      "partial": []
-    },
-    {
-      "login": "Chinmaykatpatal",
-      "bounties": [
-        36
       ],
       "partial": []
     },
@@ -1904,13 +2196,6 @@
       "partial": []
     },
     {
-      "login": "etikhonov-dev",
-      "bounties": [
-        34
-      ],
-      "partial": []
-    },
-    {
       "login": "fbonc",
       "bounties": [
         20
@@ -1932,13 +2217,6 @@
       "partial": []
     },
     {
-      "login": "kshptl",
-      "bounties": [
-        48
-      ],
-      "partial": []
-    },
-    {
       "login": "lookman-olowo",
       "bounties": [
         13
@@ -1949,13 +2227,6 @@
       "login": "mysteryyoi",
       "bounties": [
         45
-      ],
-      "partial": []
-    },
-    {
-      "login": "naimNB",
-      "bounties": [
-        73
       ],
       "partial": []
     },
@@ -1988,18 +2259,67 @@
       "partial": []
     },
     {
-      "login": "SubbuM123",
-      "bounties": [
-        72
-      ],
-      "partial": []
-    },
-    {
       "login": "yuema-git",
       "bounties": [
         49
       ],
       "partial": []
+    },
+    {
+      "login": "Alhibb",
+      "bounties": [],
+      "partial": [
+        46,
+        50,
+        65,
+        66,
+        68,
+        74,
+        75
+      ]
+    },
+    {
+      "login": "tkumar007",
+      "bounties": [],
+      "partial": [
+        30,
+        72
+      ]
+    },
+    {
+      "login": "Chinmaykatpatal",
+      "bounties": [],
+      "partial": [
+        36
+      ]
+    },
+    {
+      "login": "etikhonov-dev",
+      "bounties": [],
+      "partial": [
+        34
+      ]
+    },
+    {
+      "login": "kshptl",
+      "bounties": [],
+      "partial": [
+        48
+      ]
+    },
+    {
+      "login": "naimNB",
+      "bounties": [],
+      "partial": [
+        73
+      ]
+    },
+    {
+      "login": "SubbuM123",
+      "bounties": [],
+      "partial": [
+        72
+      ]
     }
   ]
 }
