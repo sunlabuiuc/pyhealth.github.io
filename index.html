@@ -951,8 +951,8 @@
     <!-- ── Bounties (from data/bounties.json, synced nightly from PyHealth) ── -->
     <section class="bounty-section fade-up" id="bounties">
       <h2 class="section-h2">Build PyHealth with us: open bounties</h2>
-      <p class="section-sub" id="bountySub">Models, datasets, tasks and tools we'd love help adding. Claim one with a pull request; when it merges, your name goes on this page.</p>
-      <p class="section-sub"><strong>Why contribute:</strong> students in the DL4H course can earn extra credit, and contributors who complete a bounty may get the chance to join a research paper and work with our industry partners.</p>
+      <p class="section-sub" id="bountySub">Research questions, models, datasets, tasks and tools we'd love help with. Claim one with a pull request; when it merges, your name goes on this page.</p>
+      <p class="section-sub"><strong>Why contribute:</strong> research bounties can earn you authorship on a paper, and finishing your first one (plus a hello on Discord) makes you a member of the <a href="research.html">PyHealth Research Initiative</a>. Students in the DL4H course can also earn extra credit.</p>
       <div class="bounty-grid" id="bountyOpen" aria-live="polite"></div>
       <div class="bounty-thanks">
         <h3 id="bountyThanksTitle">Thank you to our bounty contributors</h3>
@@ -1331,8 +1331,8 @@
             <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
           </div>
           <h3>Research Initiative</h3>
-          <p>A structured program of 10+ researchers — including healthcare domain experts — building and publishing open-source, reproducible clinical AI research on top of PyHealth. Apply to join and collaborate with clinicians, data scientists, and AI researchers advancing trustworthy healthcare AI.</p>
-          <span class="lc-arrow">Apply to join
+          <p>A research community working on open questions in healthcare AI, with each question planned as a paper. Finish your first research bounty, ping a maintainer on Discord, and you’re a member, with authorship on the papers you help write.</p>
+          <span class="lc-arrow">See the open questions
             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
           </span>
         </a>
@@ -1413,8 +1413,8 @@
           n.textContent = c[n.dataset.bountyCount];
         });
         document.getElementById('bountySub').textContent =
-          `${c.open} open bounties: models, datasets, tasks and tools we'd love help ` +
-          `adding. ${c.completed} completed so far by ${c.contributors} contributors. ` +
+          `${c.open} open bounties: research questions, models, datasets, tasks and tools we'd love ` +
+          `help with. ${c.completed} completed so far by ${c.contributors} contributors. ` +
           `Claim one with a pull request; when it merges, your name goes on this page.`;
         const grid = document.getElementById('bountyOpen');
         const free = data.open.filter(b => !b.claimed_by.length);

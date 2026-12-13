@@ -14,6 +14,11 @@ The rules match PyHealth's tools/update_bounty_board.py:
     its `complete` field.
   - Credit is the `complete` text ("@login (#PR, ...), @other"), or else the
     authors of the merged PRs. Email addresses are never written.
+  - Research bounties (category "research") are also grouped by research
+    question in "research", by the RQ number in their title: lead-track steps
+    are titled "RQ<N> lead, step <k> of <n>: ...", sub-bounties "RQ<N>: ...".
+    The question is the first lead step's "RQ: ...?" sentence, and the RQ card
+    link ("[RQ<N> card](url)") in a description becomes "card_url".
   - One exception: a bounty whose description ends with
     " — Merged in #PR: <what merged>. Remaining: <what is left>." and whose
     `complete` is empty is only partly done. It stays open, and the authors of
@@ -40,6 +45,12 @@ BOARD_URL = f"https://github.com/{REPO}/issues/1489"
 TITLE_TAG_RE = re.compile(r"\[\s*(?:bounty|bty)\s*-\s*(\d+)\s*\]", re.IGNORECASE)
 EMAIL_RE = re.compile(r"\s*\(?[\w.%+-]+@[\w-]+(?:\.[\w-]+)+\)?")
 CREDIT_RE = re.compile(r"@([A-Za-z0-9-]+)(?:\s*\(([^)]*)\))?")
+RQ_LEAD_RE = re.compile(r"^RQ\s*(\d+)\s+lead,\s*step\s+(\d+)\s+of\s+(\d+)\s*:\s*(.+)$",
+                        re.IGNORECASE)
+RQ_SUB_RE = re.compile(r"^RQ\s*(\d+)\s*:\s*(.+)$", re.IGNORECASE)
+RQ_QUESTION_RE = re.compile(r"^RQ:\s*(.+?\?)", re.DOTALL)
+RQ_OWNER = "John Wu"
+CARD_RE = re.compile(r"\s*\[RQ\s*\d+ card\]\((https?://[^)\s]+)\)\s*$", re.IGNORECASE)
 PARTIAL_RE = re.compile(r"\s*—\s*Merged in (?P<prs>#[^:]+):\s*(?P<done>.*?)\s*"
                         r"Remaining:\s*(?P<left>.+?)\s*$", re.DOTALL)
 
@@ -115,6 +126,13 @@ def build(bounties, prs):
         item = {"id": bid, "title": b["title"].strip(), "category": b["category"],
                 "priority": b.get("priority")}
         text, partial = split_partial(b["description"].strip())
+        remaining = [r.strip() for r in b.get("remaining") or [] if str(r).strip()]
+        if remaining and not b.get("complete"):
+            # bounty.yaml's `remaining` list: partly delivered by the merged PRs
+            partial = {"prs": sorted(n for ns in merged.values() for n in ns),
+                       "done": "", "remaining": remaining}
+        elif partial:
+            partial["remaining"] = [partial["remaining"]]
         if partial and not b.get("complete"):
             # credit the merged part: tagged merged PRs, plus any untagged PR the
             # note names whose author is known from the claims
@@ -133,8 +151,13 @@ def build(bounties, prs):
         elif b.get("complete"):
             completed.append({**item, "credit": parse_credit(b["complete"])})
         elif merged:
-            completed.append({**item, "credit": [
-                {"login": a, "prs": n} for a, n in merged.items()]})
+            # merged, but a maintainer hasn't recorded complete or partial in
+            # bounty.yaml yet (PyHealth's Bounty Status PR): still claimed,
+            # as on the bounty board
+            authors = list(dict.fromkeys(p["author"] for p in claims[bid]))
+            open_.append({**item, "description": b["description"].strip(),
+                          "claimed_by": authors, "awaiting_status": True,
+                          "prs": [p["number"] for p in claims[bid]]})
             to_record.append(bid)
         else:
             authors = list(dict.fromkeys(p["author"] for p in claims[bid]))
@@ -157,6 +180,7 @@ def build(bounties, prs):
         key=lambda c: (-len(c["bounties"]), -len(c["partial"]), c["login"].lower()))
     return {
         "board_url": BOARD_URL,
+        "research": research_groups(bounties, open_, completed),
         "counts": {"open": len(open_),
                    "claimed": sum(1 for b in open_ if b["claimed_by"]),
                    "completed": len(completed),
@@ -166,6 +190,61 @@ def build(bounties, prs):
         "completed": completed,
         "contributors": contributors,
     }, to_record
+
+
+def research_groups(bounties, open_, completed):
+    """[{rq, question, card_url, owner, lead, subs}] for research bounties, by RQ number.
+
+    lead holds the lead-track steps in step order; subs the sub-bounties by id.
+    """
+    status = {b["id"]: b for b in open_}
+    done = {b["id"]: b for b in completed}
+
+    def entry(bid):
+        b = bounties[bid]
+        text = b["description"].strip()
+        card = CARD_RE.search(text)
+        item = {"id": bid, "title": b["title"].strip(), "priority": b.get("priority"),
+                "description": CARD_RE.sub("", text).strip()}
+        if bid in done:
+            item.update(status="completed", credit=done[bid]["credit"])
+        else:
+            o = status.get(bid, {})
+            item.update(status="claimed" if o.get("claimed_by") else "open",
+                        claimed_by=o.get("claimed_by", []), prs=o.get("prs", []))
+        return item, (card.group(1) if card else None)
+
+    groups = {}
+
+    def group(rq):
+        return groups.setdefault(rq, {"rq": rq, "question": None, "card_url": None,
+                                      "owner": RQ_OWNER, "lead": [], "subs": []})
+
+    for bid, b in sorted(bounties.items()):
+        if b.get("category") != "research":
+            continue
+        title = b["title"].strip()
+        item, card = entry(bid)
+        lead, sub = RQ_LEAD_RE.match(title), RQ_SUB_RE.match(title)
+        if lead:
+            g = group(int(lead.group(1)))
+            item.update(role="lead", step=int(lead.group(2)), steps=int(lead.group(3)),
+                        work=lead.group(4).strip())
+            g["lead"].append(item)
+        elif sub:
+            g = group(int(sub.group(1)))
+            item.update(role="sub", work=sub.group(2).strip())
+            g["subs"].append(item)
+        else:
+            continue
+        g["card_url"] = g["card_url"] or card
+    for g in groups.values():
+        g["lead"].sort(key=lambda i: i["step"])
+        first = g["lead"][0] if g["lead"] else (g["subs"][0] if g["subs"] else None)
+        m = RQ_QUESTION_RE.match(first["description"]) if first else None
+        q = m.group(1).strip() if m else (first["work"] if first else "")
+        g["question"] = q[:1].upper() + q[1:]
+    return [groups[k] for k in sorted(groups)]
 
 
 def main():
@@ -191,8 +270,8 @@ def main():
     lines = [f"**Bounties:** {c['open']} open ({c['claimed']} claimed), "
              f"{c['completed']} completed by {c['contributors']} contributors."]
     if to_record:
-        lines.append("Completed by a merged PR, credit not yet in PyHealth's "
-                     "bounty.yaml: " + ", ".join(f"BTY-{b}" for b in to_record) + ".")
+        lines.append("Merged, status not yet recorded in PyHealth's bounty.yaml: "
+                     + ", ".join(f"BTY-{b}" for b in to_record) + ".")
     print("\n".join(lines))
     if args.summary:
         with open(args.summary, "a", encoding="utf-8") as f:

@@ -174,7 +174,17 @@
       border-left: 2px solid var(--accent);
     }
     .b-partial a { color: var(--accent); }
+    .b-remaining { margin: 0.2rem 0 0; padding-left: 1.1rem; color: var(--muted); }
     .b-why { max-width: 620px; margin: 0.9rem 0 0; font-size: 0.98rem; }
+    .b-tracks { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; margin-top: 1rem; }
+    .b-track { border: 1px solid var(--line); border-radius: 12px; padding: 1.1rem 1.2rem; background: var(--paper); }
+    .b-track h3 { margin: 0 0 0.4rem; font-size: 1.05rem; }
+    .b-track p { margin: 0; color: var(--muted); font-size: 0.93rem; line-height: 1.55; }
+    .b-track a { color: var(--accent); }
+    .b-rq th { background: var(--bg); text-align: left; }
+    .b-rq th a { color: var(--accent); font-weight: 500; margin-left: 0.4rem; font-size: 0.88rem; }
+    .b-role { color: var(--muted); font-size: 0.85rem; white-space: nowrap; }
+    @media (max-width: 700px) { .b-tracks { grid-template-columns: 1fr; } }
   </style>
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -200,10 +210,11 @@
     <section class="ph-hero">
       <p class="ph-eyebrow">PyHealth Bounties</p>
       <h1>Build PyHealth with us</h1>
-      <p class="ph-tagline">Bounties are models, datasets, tasks and tools we'd love help adding. Claim one by opening a pull request with <code>[BTY-&lt;id&gt;]</code> in its title. When it merges, your name is listed here as the person who built it.</p>
-      <p class="b-why"><strong>Why contribute:</strong> students in the DL4H course can earn extra credit, and contributors who complete a bounty may get the chance to join a research paper and work with our industry partners.</p>
+      <p class="ph-tagline">Pick a bounty, open a pull request with <code>[BTY-&lt;id&gt;]</code> in the title, and get credited when it merges.</p>
+      <p class="b-why">Research bounties can earn authorship and membership in the <a href="research.html">Research Initiative</a>. DL4H students can earn extra credit.</p>
       <div class="ph-cta-row">
-        <a href="https://github.com/sunlabuiuc/PyHealth/issues/1489" class="ph-btn primary" target="_blank" rel="noopener">Bounty board and how to claim</a>
+        <a href="https://github.com/sunlabuiuc/PyHealth/issues/1489" class="ph-btn primary" target="_blank" rel="noopener">Bounty board</a>
+        <a href="research.html" class="ph-btn outline">Research Initiative</a>
         <a href="https://pyhealth.readthedocs.io/en/latest/how_to_contribute.html" class="ph-btn outline" target="_blank" rel="noopener">Contribution guide</a>
         <a href="https://discord.gg/mpb835EHaX" class="ph-btn outline" target="_blank" rel="noopener">Ask on Discord</a>
       </div>
@@ -213,18 +224,45 @@
       <div class="b-stat"><strong data-count="open">–</strong><span>open bounties</span></div>
       <div class="b-stat"><strong data-count="claimed">–</strong><span>being worked on</span></div>
       <div class="b-stat"><strong data-count="completed">–</strong><span>completed</span></div>
+      <div class="b-stat"><strong data-count="partial">–</strong><span>partly done</span></div>
       <div class="b-stat"><strong data-count="contributors">–</strong><span>contributors thanked</span></div>
     </div>
 
     <section class="b-section">
+      <h2>Two kinds of bounty</h2>
+      <div class="b-tracks">
+        <div class="b-track">
+          <h3>Research bounties: authorship</h3>
+          <p>Parts of a planned paper. Main bounties lead to first authorship; smaller ones to co-authorship.</p>
+        </div>
+        <div class="b-track">
+          <h3>Contribution bounties: credit</h3>
+          <p>Models, datasets, tasks and tools. A good way to learn the codebase.</p>
+        </div>
+      </div>
+      <p class="b-note">Claims lapse after 21 days with no activity.</p>
+    </section>
+
+    <section class="b-section">
+      <h2>Research bounties</h2>
+      <p class="b-sub">Grouped by question, main bounties first. <a href="research.html#questions">See each question’s plan</a>.</p>
+      <div class="b-table-wrap">
+        <table class="b-table b-rq">
+          <thead><tr><th>Bounty</th><th>What to build</th><th>Role</th><th>Status</th></tr></thead>
+          <tbody id="research"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="b-section">
       <h2>Thank you</h2>
-      <p class="b-sub">Everyone who has completed a PyHealth bounty, or part of one. Each name links to the person's GitHub profile.</p>
+      <p class="b-sub">Everyone who has completed a bounty, or part of one.</p>
       <div class="people" id="people"></div>
     </section>
 
     <section class="b-section">
       <h2>Completed bounties</h2>
-      <p class="b-sub">Newest first, with the pull requests that completed each one.</p>
+      <p class="b-sub">Newest first.</p>
       <div class="b-table-wrap">
         <table class="b-table">
           <thead><tr><th>Bounty</th><th>What was built</th><th>Category</th><th>Built by</th></tr></thead>
@@ -234,8 +272,8 @@
     </section>
 
     <section class="b-section">
-      <h2>Open bounties</h2>
-      <p class="b-sub">Highest priority first. Pick one marked <em>open to claim</em>; to help with a claimed one, ask in Discord.</p>
+      <h2>Open contribution bounties</h2>
+      <p class="b-sub">Highest priority first. To help with a claimed one, ask on Discord.</p>
       <div class="b-table-wrap">
         <table class="b-table">
           <thead><tr><th>Bounty</th><th>What to build</th><th>Category</th><th>Status</th></tr></thead>
@@ -318,19 +356,39 @@
         done.append(el('tr', {}, el('td', {class: 'b-id'}, `BTY-${b.id}`),
                        el('td', {}, b.title), el('td', {class: 'b-cat'}, b.category), credit));
       });
+      const research = document.getElementById('research');
+      const status = b => {
+        const td = el('td', {class: 'b-claim' + (b.status === 'open' ? ' free' : '')});
+        if (b.status === 'completed') td.append('completed');
+        else if (b.status === 'claimed') {
+          td.append('claimed by ');
+          b.claimed_by.forEach((login, i) => { if (i) td.append(', '); td.append(ghLink(login)); });
+        } else td.append('open to claim');
+        return td;
+      };
+      (data.research || []).forEach(g => {
+        const head = el('th', {colspan: 4}, `RQ${g.rq}: ${g.question} (owner: ${g.owner})`);
+        if (g.card_url) head.append(el('a', {href: g.card_url, target: '_blank', rel: 'noopener'}, 'RQ card'));
+        research.append(el('tr', {}, head));
+        const rows = [...g.lead.map(b => [b, `Main, step ${b.step} of ${b.steps}`]), ...g.subs.map(b => [b, 'Smaller bounty'])];
+        rows.forEach(([b, role]) => {
+          research.append(el('tr', {}, el('td', {class: 'b-id'}, `BTY-${b.id}`),
+                             el('td', {}, el('strong', {}, b.title), description(b.description)),
+                             el('td', {class: 'b-role'}, role), status(b)));
+        });
+      });
       const open = document.getElementById('open');
-      data.open.forEach(b => {
+      data.open.filter(b => b.category !== 'research').forEach(b => {
         const status = el('td', {class: 'b-claim' + (b.claimed_by.length ? '' : ' free')});
         if (b.claimed_by.length) {
-          status.append('claimed by ');
+          status.append(b.awaiting_status ? 'merged, awaiting sign-off: ' : 'claimed by ');
           b.claimed_by.forEach((login, i) => { if (i) status.append(', '); status.append(ghLink(login)); });
         } else {
           status.append(b.partial ? 'rest open to claim' : 'open to claim');
         }
         const what = el('td', {}, el('strong', {}, b.title), description(b.description));
         if (b.partial) {
-          // "Merged so far by @a (#1), @b (#2): <done> Remaining: <left>", or
-          // "Merged so far in #1: ..." when the PR's author isn't known
+          // "Merged so far by @a (#1), @b (#2)." then the remaining work as a list
           const note = el('div', {class: 'b-partial'}, 'Merged so far ');
           if (b.partial.credit.length) {
             note.append('by ');
@@ -344,7 +402,10 @@
             note.append('in ');
             b.partial.prs.forEach((n, j) => { if (j) note.append(', '); note.append(prLink(n)); });
           }
-          note.append(': ', b.partial.done, ' Remaining: ', b.partial.remaining);
+          note.append(b.partial.done ? `: ${b.partial.done}` : '.');
+          const left = el('ul', {class: 'b-remaining'});
+          b.partial.remaining.forEach(r => left.append(el('li', {}, r)));
+          note.append(el('div', {}, 'Still needed:'), left);
           what.append(note);
         }
         open.append(el('tr', {}, el('td', {class: 'b-id'}, `BTY-${b.id}`), what,

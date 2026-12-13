@@ -66,12 +66,16 @@ python scripts/update_home_stats.py --check  # exit 1 if the counts are stale
 Writes `data/bounties.json`, which the homepage bounty section and
 `bounties.html` render, from PyHealth's `bounty.yaml` and the PRs whose titles
 carry `[BTY-<id>]` or `[Bounty-<id>]`. The rules match PyHealth's
-`tools/update_bounty_board.py`: a bounty is complete once a claiming PR merges
-or `complete` is set in `bounty.yaml`, and its credit is the `complete` text or
-else the merged PRs' authors. Email addresses are never written. A bounty whose
-description ends with `— Merged in #PR: <what merged>. Remaining: <what is left>.`
-and whose `complete` is empty is partly done: it stays open, and the authors of
-the merged part are credited for it.
+`tools/update_bounty_board.py`: a bounty is complete once `complete` is set in
+`bounty.yaml`, and its credit is that text. A bounty with a `remaining` list is
+partly done: it stays open with that list, and the authors of its merged PRs
+are credited for the part they delivered. A bounty whose PR merged but whose
+status isn't recorded yet stays claimed. PyHealth's Bounty Status workflow
+records it through a PR a maintainer merges. Email addresses are never
+written.
+
+The nightly sync (`.github/workflows/sync-pyhealth.yml`) reruns this, so the
+site picks up the day's bounty changes in one batch.
 
 ```bash
 python scripts/extract_bounties.py                     # GitHub API (public data)
