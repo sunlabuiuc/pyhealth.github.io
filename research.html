@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>PyHealth Research Initiative</title>
-  <meta name="description" content="The PyHealth Research Initiative: open research questions defined as papers, built as bounties on pyhealth.benchmarks, with guaranteed authorship for contributors.">
+  <meta name="description" content="The PyHealth Research Initiative: open research questions planned as papers, built as weeks-sized bounties on pyhealth.benchmarks, with authorship decided by each question\'s owner on the quality of the work.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap" rel="stylesheet">
@@ -458,6 +458,7 @@
     .rq-card { display: flex; flex-direction: column; gap: 0.6rem; }
     .rq-card .paper-title { margin: 0.1rem 0 0; }
     .rq-role { font-size: 0.78rem; font-weight: 600; color: var(--accent); text-transform: uppercase; letter-spacing: 0.04em; margin: 0.3rem 0 0; }
+    .rq-owner { font-size: 0.85rem; color: var(--muted); margin: 0; }
     .rq-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.35rem; }
     .rq-list li { font-size: 0.9rem; color: var(--ink); line-height: 1.45; }
     .rq-list .rq-id { font-weight: 600; color: var(--muted); margin-right: 0.35rem; white-space: nowrap; }
@@ -499,7 +500,7 @@
     <section class="ph-hero">
       <p class="ph-eyebrow">PyHealth Research Initiative</p>
       <h1>Research questions, answered in PyHealth</h1>
-      <p class="ph-tagline">Every project starts as a research question we have already defined as a paper, built as bounties on <code>pyhealth.benchmarks</code>. Deliver the lead bounty and you are first author; deliver a sub-bounty and you are a co-author. The code is in PyHealth before the paper is written.</p>
+      <p class="ph-tagline">Every project starts as a research question we have already planned as a paper, split into bounties of a few weeks each on <code>pyhealth.benchmarks</code>. Authorship is the reward: the lead track leads to first authorship, and sub-bounties to co-authorship, decided by the question\'s owner on the quality of your work. The code is in PyHealth before the paper is written.</p>
       <div class="ph-cta-row">
         <a href="#questions" class="ph-btn primary">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
@@ -546,17 +547,17 @@
         <div class="tenet-card">
           <div class="step-num">02</div>
           <h3>Split into bounties</h3>
-          <p>One lead bounty builds the benchmark and main experiment; sub-bounties add protocols, metrics or models. Claim one with a pull request titled <code>[BTY-&lt;id&gt;]</code>.</p>
+          <p>Each question has a <strong>lead track</strong> (the critical path, in steps of a few weeks) and <strong>sub-bounties</strong> that add protocols, metrics, models or results. Claim one, alone or as a team, with a pull request titled <code>[BTY-&lt;id&gt;]</code>.</p>
         </div>
         <div class="tenet-card">
           <div class="step-num">03</div>
           <h3>Built in pyhealth.benchmarks</h3>
-          <p>Your code lands in PyHealth through normal review by the RQ's owner, with tests on demo or synthetic data, so the paper's code is merged before the paper is written.</p>
+          <p>Your code lands in PyHealth through review by the question\'s owner, with tests on demo or synthetic data. To complete a bounty, present it to the owner: what you built, how to run it, your results and what is left.</p>
         </div>
         <div class="tenet-card">
           <div class="step-num">04</div>
           <h3>Results become the paper</h3>
-          <p>You share your own aggregate results; maintainers rerun a subset to verify them and complete the grid on credentialed data. Then we write the paper together.</p>
+          <p>You share your own aggregate results; maintainers rerun a subset to verify them and complete the grid on credentialed data. Then the owner carries the paper to submission with its authors.</p>
         </div>
       </div>
     </section>
@@ -564,7 +565,7 @@
     <!-- ── Open research questions ── -->
     <section class="research-section" id="questions">
       <h2 class="section-h2">Open Research Questions</h2>
-      <p class="section-sub">Each card is one planned paper. The lead bounty earns first authorship; each sub-bounty earns co-authorship. The full plan for each question (protocol, main table, venue, owner) is on its RQ card in the docs.</p>
+      <p class="section-sub">Each card is one planned paper, owned by a maintainer. The lead track is the critical path to the paper; sub-bounties add to it. The full plan for each question (protocol, main table, venue) is on its RQ card in the docs.</p>
       <div class="rq-grid" id="rq-grid">
         <p class="no-results">Loading research questions…</p>
       </div>
@@ -583,18 +584,33 @@
         </div>
         <div class="tenet-card">
           <div class="tenet-icon">&#x1F4DD;</div>
-          <h3>Authorship, guaranteed</h3>
-          <p>Deliver a question's lead bounty and you are first author on its paper. Deliver a sub-bounty and you are a co-author. Bounties are sized to weeks, and authorship is earned when your bounty merges: you don't have to stay for the whole research cycle, because the question's owner carries the paper to submission. Paper-port bounties stay open as contribution bounties, with credit on pyhealth.dev but no authorship.</p>
+          <h3>Authorship is the reward</h3>
+          <p>Authorship on the question's paper is the main reward, and we are generous with it: see the <a href="#papers">papers below</a>, written with contributors from this program. The question's owner decides it on the quality of the work. We can promise authorship for good work, not acceptance at a venue.</p>
+        </div>
+        <div class="tenet-card">
+          <div class="tenet-icon">&#x1F947;</div>
+          <h3>First author: lead the track</h3>
+          <p>Whoever delivers the lead track's critical path and stays through writing is first author. Leave after your steps merge and you stay on the paper as a co-author, co-first if you did most of the lead track. Bounties take weeks, so you don't have to stay a whole research cycle to earn credit.</p>
+        </div>
+        <div class="tenet-card">
+          <div class="tenet-icon">&#x1F91D;</div>
+          <h3>Teams and partial work count</h3>
+          <p>Sub-bounties earn co-authorship, and so do merged lead steps and partly delivered bounties, including work picked up after someone else's claim lapsed. Several people can claim one bounty as a team and share the credit.</p>
+        </div>
+        <div class="tenet-card">
+          <div class="tenet-icon">&#x1F3A4;</div>
+          <h3>Present your work</h3>
+          <p>A bounty is complete when its pull request merges and you present it to the owner, live or recorded: what you built, how to run it with one command, your results, and what is left.</p>
+        </div>
+        <div class="tenet-card">
+          <div class="tenet-icon">&#x1F4BB;</div>
+          <h3>Your own compute counts</h3>
+          <p>Run the full experiments on your own compute or credentialed data and your results go straight into the paper, which counts toward author order. Otherwise maintainers run them, a limitation we accept.</p>
         </div>
         <div class="tenet-card">
           <div class="tenet-icon">&#x1F9ED;</div>
           <h3>An owner for every question</h3>
-          <p>Each research question has a maintainer who owns it: they review its pull requests and hold regular check-ins with the people working on it. There is no separate mentor matching.</p>
-        </div>
-        <div class="tenet-card">
-          <div class="tenet-icon">&#x1F4CA;</div>
-          <h3>Share your results</h3>
-          <p>A bounty delivers code plus your own results: the benchmark's aggregate result files (never per-patient outputs), the command and the commit, from any dataset you may use. Public datasets work.</p>
+          <p>Each question has a maintainer who owns it (John Wu, for now): they review its pull requests, hold check-ins with the people working on it and carry the paper to submission. There is no separate mentor matching.</p>
         </div>
         <div class="tenet-card">
           <div class="tenet-icon">&#x23F3;</div>
@@ -604,7 +620,7 @@
         <div class="tenet-card">
           <div class="tenet-icon">&#x1F512;</div>
           <h3>Credentialed data stays put</h3>
-          <p>Never send MIMIC, eICU or other PhysioNet data to a third-party API, including LLM services. Develop on demo or synthetic data; maintainers run the full experiments under their data use agreements.</p>
+          <p>Never send MIMIC, eICU or other PhysioNet data to a third-party API, including LLM services. Develop on demo or synthetic data, and share only aggregate results, never per-patient outputs.</p>
         </div>
       </div>
     </section>
@@ -847,7 +863,8 @@
     const esc = (t) => String(t ?? "").replace(/[&<>"']/g, (c) => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
     const statusText = (b) => b.status === "completed" ? "completed"
       : b.status === "claimed" ? `claimed by ${b.claimed_by.map((a) => "@" + a).join(", ")}` : "open";
-    const bountyLine = (b, label) => `<li><span class="rq-id">BTY-${b.id}</span>${esc(label ?? b.title.replace(/^RQ\s*\d+(\s+stage\s+\d+)?\s*(lead)?\s*:\s*/i, ""))}<span class="rq-status ${b.status}">· ${esc(statusText(b))}</span></li>`;
+    const cap = (t) => { const w = String(t ?? ""); return w.charAt(0).toUpperCase() + w.slice(1); };
+    const bountyLine = (b, label) => `<li><span class="rq-id">BTY-${b.id}</span>${esc(label ?? cap(b.work ?? b.title))}<span class="rq-status ${b.status}">· ${esc(statusText(b))}</span></li>`;
 
     fetch("data/bounties.json").then((r) => r.json()).then((data) => {
       const grid = document.getElementById("rq-grid");
@@ -860,12 +877,12 @@
         <div class="paper-card rq-card">
           <div class="badge-row">
             <span class="badge badge-year">RQ${g.rq}</span>
-            <span class="badge badge-venue">${g.subs.length} sub-bounties</span>
+            <span class="badge badge-venue">${g.lead.length} lead steps · ${g.subs.length} sub-bounties</span>
           </div>
           <h3 class="paper-title">${esc(g.question)}</h3>
-          <p class="rq-role">Lead bounty · first author</p>
-          <ul class="rq-list">${bountyLine(g.lead, "The benchmark and main experiment that answer the question")}</ul>
-          ${g.subs.length ? `<p class="rq-role">Sub-bounties · co-author</p><ul class="rq-list">${g.subs.map((b) => bountyLine(b)).join("")}</ul>` : ""}
+          <p class="rq-owner">Owner: ${esc(g.owner)}</p>
+          ${g.lead.length ? `<p class="rq-role">Lead track · the path to first authorship</p><ol class="rq-list">${g.lead.map((b) => bountyLine(b, `Step ${b.step} of ${b.steps}: ${b.work}`)).join("")}</ol>` : ""}
+          ${g.subs.length ? `<p class="rq-role">Sub-bounties · co-authorship</p><ul class="rq-list">${g.subs.map((b) => bountyLine(b)).join("")}</ul>` : ""}
           <div class="paper-actions">
             ${g.card_url ? `<a href="${esc(g.card_url)}" class="paper-btn read" target="_blank" rel="noopener">Read the RQ card</a>` : ""}
             <a href="${esc(data.board_url)}" class="paper-btn details" target="_blank" rel="noopener">Claim on the board</a>

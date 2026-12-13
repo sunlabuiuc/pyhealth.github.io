@@ -15,9 +15,10 @@ The rules match PyHealth's tools/update_bounty_board.py:
   - Credit is the `complete` text ("@login (#PR, ...), @other"), or else the
     authors of the merged PRs. Email addresses are never written.
   - Research bounties (category "research") are also grouped by research
-    question in "research": the lead is the entry titled "RQ<N> lead: ...",
-    and a sub-bounty names its lead with "Part of BTY-<id>". The RQ card link
-    ("[RQ<N> card](url)") in the description becomes "card_url".
+    question in "research", by the RQ number in their title: lead-track steps
+    are titled "RQ<N> lead, step <k> of <n>: ...", sub-bounties "RQ<N>: ...".
+    The question is the first lead step's "RQ: ...?" sentence, and the RQ card
+    link ("[RQ<N> card](url)") in a description becomes "card_url".
   - One exception: a bounty whose description ends with
     " — Merged in #PR: <what merged>. Remaining: <what is left>." and whose
     `complete` is empty is only partly done. It stays open, and the authors of
@@ -44,8 +45,11 @@ BOARD_URL = f"https://github.com/{REPO}/issues/1489"
 TITLE_TAG_RE = re.compile(r"\[\s*(?:bounty|bty)\s*-\s*(\d+)\s*\]", re.IGNORECASE)
 EMAIL_RE = re.compile(r"\s*\(?[\w.%+-]+@[\w-]+(?:\.[\w-]+)+\)?")
 CREDIT_RE = re.compile(r"@([A-Za-z0-9-]+)(?:\s*\(([^)]*)\))?")
-RQ_LEAD_RE = re.compile(r"^RQ\s*(\d+)\s+lead\s*:\s*(.+)$", re.IGNORECASE)
-PART_OF_RE = re.compile(r"Part of BTY-(\d+)", re.IGNORECASE)
+RQ_LEAD_RE = re.compile(r"^RQ\s*(\d+)\s+lead,\s*step\s+(\d+)\s+of\s+(\d+)\s*:\s*(.+)$",
+                        re.IGNORECASE)
+RQ_SUB_RE = re.compile(r"^RQ\s*(\d+)\s*:\s*(.+)$", re.IGNORECASE)
+RQ_QUESTION_RE = re.compile(r"^RQ:\s*(.+?\?)", re.DOTALL)
+RQ_OWNER = "John Wu"
 CARD_RE = re.compile(r"\s*\[RQ\s*\d+ card\]\((https?://[^)\s]+)\)\s*$", re.IGNORECASE)
 PARTIAL_RE = re.compile(r"\s*—\s*Merged in (?P<prs>#[^:]+):\s*(?P<done>.*?)\s*"
                         r"Remaining:\s*(?P<left>.+?)\s*$", re.DOTALL)
@@ -177,7 +181,10 @@ def build(bounties, prs):
 
 
 def research_groups(bounties, open_, completed):
-    """[{rq, question, card_url, lead, subs}] for research bounties, by RQ number."""
+    """[{rq, question, card_url, owner, lead, subs}] for research bounties, by RQ number.
+
+    lead holds the lead-track steps in step order; subs the sub-bounties by id.
+    """
     status = {b["id"]: b for b in open_}
     done = {b["id"]: b for b in completed}
 
@@ -196,21 +203,36 @@ def research_groups(bounties, open_, completed):
         return item, (card.group(1) if card else None)
 
     groups = {}
+
+    def group(rq):
+        return groups.setdefault(rq, {"rq": rq, "question": None, "card_url": None,
+                                      "owner": RQ_OWNER, "lead": [], "subs": []})
+
     for bid, b in sorted(bounties.items()):
         if b.get("category") != "research":
             continue
-        m = RQ_LEAD_RE.match(b["title"].strip())
-        if m:
-            item, card = entry(bid)
-            groups[bid] = {"rq": int(m.group(1)), "question": m.group(2).strip(),
-                           "card_url": card, "lead": item, "subs": []}
-    for bid, b in sorted(bounties.items()):
-        if b.get("category") != "research" or bid in groups:
+        title = b["title"].strip()
+        item, card = entry(bid)
+        lead, sub = RQ_LEAD_RE.match(title), RQ_SUB_RE.match(title)
+        if lead:
+            g = group(int(lead.group(1)))
+            item.update(role="lead", step=int(lead.group(2)), steps=int(lead.group(3)),
+                        work=lead.group(4).strip())
+            g["lead"].append(item)
+        elif sub:
+            g = group(int(sub.group(1)))
+            item.update(role="sub", work=sub.group(2).strip())
+            g["subs"].append(item)
+        else:
             continue
-        m = PART_OF_RE.search(b["description"])
-        if m and int(m.group(1)) in groups:
-            groups[int(m.group(1))]["subs"].append(entry(bid)[0])
-    return sorted(groups.values(), key=lambda g: g["rq"])
+        g["card_url"] = g["card_url"] or card
+    for g in groups.values():
+        g["lead"].sort(key=lambda i: i["step"])
+        first = g["lead"][0] if g["lead"] else (g["subs"][0] if g["subs"] else None)
+        m = RQ_QUESTION_RE.match(first["description"]) if first else None
+        q = m.group(1).strip() if m else (first["work"] if first else "")
+        g["question"] = q[:1].upper() + q[1:]
+    return [groups[k] for k in sorted(groups)]
 
 
 def main():
