@@ -1,5 +1,33 @@
 [
   {
+    "id": "research-initiative-bounties",
+    "date": "2026-12-13",
+    "tag": "Research Initiative",
+    "title": "The PyHealth Research Initiative now runs on research bounties, with guaranteed authorship",
+    "summary": "Every Research Initiative project now starts as an open research question that we have already planned as a paper, split into bounties built on pyhealth.benchmarks. Six questions are open, from whether EHR foundation models beat specialized models to whether PyHealth's paper ports reproduce their papers.",
+    "points": [
+      "Deliver a question's lead bounty and you are first author on its paper; deliver a sub-bounty and you are a co-author.",
+      "Each question has a maintainer who owns it, reviews its pull requests and holds regular check-ins.",
+      "A bounty delivers code plus your own aggregate results; maintainers verify them and complete the experiments on credentialed data.",
+      "Anyone can join, and anyone who has completed a PyHealth bounty is already qualified. Claims lapse after 21 days with no activity on the pull request.",
+      "Paper-port bounties continue as contribution bounties, credited on pyhealth.dev."
+    ],
+    "links": [
+      [
+        "See the research questions",
+        "research.html#questions"
+      ],
+      [
+        "All bounties",
+        "bounties.html"
+      ],
+      [
+        "Join the Discord",
+        "https://discord.gg/mpb835EHaX"
+      ]
+    ]
+  },
+  {
     "id": "bounties",
     "date": "2026-11-27",
     "tag": "Call for contributions",

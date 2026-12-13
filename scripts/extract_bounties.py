@@ -14,6 +14,10 @@ The rules match PyHealth's tools/update_bounty_board.py:
     its `complete` field.
   - Credit is the `complete` text ("@login (#PR, ...), @other"), or else the
     authors of the merged PRs. Email addresses are never written.
+  - Research bounties (category "research") are also grouped by research
+    question in "research": the lead is the entry titled "RQ<N> lead: ...",
+    and a sub-bounty names its lead with "Part of BTY-<id>". The RQ card link
+    ("[RQ<N> card](url)") in the description becomes "card_url".
   - One exception: a bounty whose description ends with
     " — Merged in #PR: <what merged>. Remaining: <what is left>." and whose
     `complete` is empty is only partly done. It stays open, and the authors of
@@ -40,6 +44,9 @@ BOARD_URL = f"https://github.com/{REPO}/issues/1489"
 TITLE_TAG_RE = re.compile(r"\[\s*(?:bounty|bty)\s*-\s*(\d+)\s*\]", re.IGNORECASE)
 EMAIL_RE = re.compile(r"\s*\(?[\w.%+-]+@[\w-]+(?:\.[\w-]+)+\)?")
 CREDIT_RE = re.compile(r"@([A-Za-z0-9-]+)(?:\s*\(([^)]*)\))?")
+RQ_LEAD_RE = re.compile(r"^RQ\s*(\d+)\s+lead\s*:\s*(.+)$", re.IGNORECASE)
+PART_OF_RE = re.compile(r"Part of BTY-(\d+)", re.IGNORECASE)
+CARD_RE = re.compile(r"\s*\[RQ\s*\d+ card\]\((https?://[^)\s]+)\)\s*$", re.IGNORECASE)
 PARTIAL_RE = re.compile(r"\s*—\s*Merged in (?P<prs>#[^:]+):\s*(?P<done>.*?)\s*"
                         r"Remaining:\s*(?P<left>.+?)\s*$", re.DOTALL)
 
@@ -157,6 +164,7 @@ def build(bounties, prs):
         key=lambda c: (-len(c["bounties"]), -len(c["partial"]), c["login"].lower()))
     return {
         "board_url": BOARD_URL,
+        "research": research_groups(bounties, open_, completed),
         "counts": {"open": len(open_),
                    "claimed": sum(1 for b in open_ if b["claimed_by"]),
                    "completed": len(completed),
@@ -166,6 +174,43 @@ def build(bounties, prs):
         "completed": completed,
         "contributors": contributors,
     }, to_record
+
+
+def research_groups(bounties, open_, completed):
+    """[{rq, question, card_url, lead, subs}] for research bounties, by RQ number."""
+    status = {b["id"]: b for b in open_}
+    done = {b["id"]: b for b in completed}
+
+    def entry(bid):
+        b = bounties[bid]
+        text = b["description"].strip()
+        card = CARD_RE.search(text)
+        item = {"id": bid, "title": b["title"].strip(), "priority": b.get("priority"),
+                "description": CARD_RE.sub("", text).strip()}
+        if bid in done:
+            item.update(status="completed", credit=done[bid]["credit"])
+        else:
+            o = status.get(bid, {})
+            item.update(status="claimed" if o.get("claimed_by") else "open",
+                        claimed_by=o.get("claimed_by", []), prs=o.get("prs", []))
+        return item, (card.group(1) if card else None)
+
+    groups = {}
+    for bid, b in sorted(bounties.items()):
+        if b.get("category") != "research":
+            continue
+        m = RQ_LEAD_RE.match(b["title"].strip())
+        if m:
+            item, card = entry(bid)
+            groups[bid] = {"rq": int(m.group(1)), "question": m.group(2).strip(),
+                           "card_url": card, "lead": item, "subs": []}
+    for bid, b in sorted(bounties.items()):
+        if b.get("category") != "research" or bid in groups:
+            continue
+        m = PART_OF_RE.search(b["description"])
+        if m and int(m.group(1)) in groups:
+            groups[int(m.group(1))]["subs"].append(entry(bid)[0])
+    return sorted(groups.values(), key=lambda g: g["rq"])
 
 
 def main():
