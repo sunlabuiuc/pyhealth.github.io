@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>PyHealth Research Initiative</title>
-  <meta name="description" content="The PyHealth Research Initiative: open research questions planned as papers, built as weeks-sized bounties on pyhealth.benchmarks, with authorship decided by each question\'s owner on the quality of the work.">
+  <meta name="description" content="The PyHealth Research Initiative: open research questions planned as papers, built as weeks-sized bounties on pyhealth.benchmarks, with authorship decided by each question’s owner on the quality of the work.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap" rel="stylesheet">
@@ -454,6 +454,8 @@
 
     /* research questions */
     .tenets-grid.three { grid-template-columns: repeat(3, 1fr); }
+    .apply-steps.four { grid-template-columns: repeat(4, 1fr); }
+    .section-note { margin-top: 1.2rem; font-size: .92rem; color: var(--text-muted, #5b6170); line-height: 1.6; }
     .rq-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.1rem; }
     .rq-card { display: flex; flex-direction: column; gap: 0.6rem; }
     .rq-card .paper-title { margin: 0.1rem 0 0; }
@@ -467,8 +469,8 @@
     .rq-card .paper-actions { margin-top: auto; }
     @media (max-width: 600px) {
       .papers-grid { grid-template-columns: 1fr; }
-      .apply-steps { grid-template-columns: 1fr; }
-      .tenets-grid, .tenets-grid.three { grid-template-columns: repeat(2, 1fr); }
+      .apply-steps, .apply-steps.four { grid-template-columns: 1fr; }
+      .tenets-grid, .tenets-grid.three, .apply-steps.four { grid-template-columns: repeat(2, 1fr); }
       .rq-grid { grid-template-columns: 1fr; }
     }
     @media (max-width: 380px) {
@@ -499,32 +501,24 @@
     <!-- ── Hero ── -->
     <section class="ph-hero">
       <p class="ph-eyebrow">PyHealth Research Initiative</p>
-      <h1>Research questions, answered in PyHealth</h1>
-      <p class="ph-tagline">Every project starts as a research question we have already planned as a paper, split into bounties of a few weeks each on <code>pyhealth.benchmarks</code>. Authorship is the reward: the lead track leads to first authorship, and sub-bounties to co-authorship, decided by the question\'s owner on the quality of your work. The code is in PyHealth before the paper is written.</p>
+      <h1>Open Research in Healthcare AI</h1>
+      <p class="ph-tagline">A year-round research community of students, engineers, researchers and clinicians. Together we take on open questions about how well clinical AI really works, and every answer ships in PyHealth.</p>
       <div class="ph-cta-row">
         <a href="#questions" class="ph-btn primary">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
           Open Research Questions
         </a>
-        <a href="#how" class="ph-btn outline">
+        <a href="#join" class="ph-btn outline">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
-          How It Works
+          How to Join
         </a>
         <a href="#papers" class="ph-btn outline">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
           Published Papers
         </a>
-        <a href="bounties.html" class="ph-btn outline">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
-          All Bounties
-        </a>
         <a href="citations.html" class="ph-btn outline">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
           Papers Using PyHealth
-        </a>
-        <a href="how_to_contribute.html" class="ph-btn outline">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="18" r="3"/><circle cx="6" cy="6" r="3"/><path d="M6 21V9a9 9 0 0 0 9 9"/></svg>
-          How to Contribute
         </a>
         <a href="https://discord.gg/mpb835EHaX" class="ph-btn outline" target="_blank" rel="noopener">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.055 20.03 20.03 0 0 0 5.993 3.029.078.078 0 0 0 .084-.026 13.83 13.83 0 0 0 1.185-1.93.076.076 0 0 0-.041-.106 13.201 13.201 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.184 1.929a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.029.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg>
@@ -533,96 +527,105 @@
       </div>
     </section>
 
-    <!-- ── How it works ── -->
-    <section class="research-section" id="how">
-      <h2 class="section-h2">How It Works</h2>
-      <p class="section-sub">The PyHealth Research Initiative (PHRI) is the research track of the <a href="bounties.html">PyHealth bounties</a>. Instead of porting one more model, each project answers an open question about how well clinical AI really works, using PyHealth's shared benchmarks. Anyone can take part, whatever their title or institution.</p>
+    <!-- ── Research Initiative overview ── -->
+    <section class="research-section">
+      <h2 class="section-h2">About the Initiative</h2>
+      <p class="section-sub">We welcome anyone passionate about advancing computational healthcare — regardless of career stage or institutional affiliation. Participants work on innovative projects that lead to publications, open-source software, and real clinical impact. Our work is grounded in four core tenets.</p>
 
       <div class="tenets-grid">
         <div class="tenet-card">
+          <div class="tenet-icon">&#x1F4CA;</div>
+          <h3>Reproducible</h3>
+          <p>Every result ships with open code, standardized pipelines, and clear documentation so others can verify, build on, and extend our findings.</p>
+        </div>
+        <div class="tenet-card">
+          <div class="tenet-icon">&#x1F9E9;</div>
+          <h3>Extensible</h3>
+          <p>Research contributions integrate directly into PyHealth, making them reusable building blocks for the broader healthcare AI community.</p>
+        </div>
+        <div class="tenet-card">
+          <div class="tenet-icon">&#x1F513;</div>
+          <h3>Accessible</h3>
+          <p>Open to all — students, engineers, clinicians, and independent researchers. No title or institutional affiliation required to contribute.</p>
+        </div>
+        <div class="tenet-card">
+          <div class="tenet-icon">&#x1FA7A;</div>
+          <h3>Clinically Relevant</h3>
+          <p>Projects tackle real problems in healthcare — clinical decision support, risk stratification, rare disease, and more — in partnership with domain experts.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── How to join ── -->
+    <section class="research-section" id="join">
+      <h2 class="section-h2">How to Join</h2>
+      <p class="section-sub">There’s no application. You become a member by doing research with us, and Discord is how we know who you are.</p>
+
+      <div class="apply-steps four">
+        <div class="apply-step">
           <div class="step-num">01</div>
-          <h3>A question, defined as a paper</h3>
-          <p>Each research question (RQ) comes with its paper already planned: the claim to test, the datasets, tasks and models, the protocol, the main table and figure, and the target venue.</p>
+          <h3>Join the Discord</h3>
+          <p>Everything happens here: announcements, check-ins with question owners and review requests. Introduce yourself and say which question you’d like to work on. If you’re not on Discord, we can’t find you, review your work or credit you.</p>
+          <a href="https://discord.gg/mpb835EHaX" class="apply-step-link" target="_blank" rel="noopener">Join the server &rarr;</a>
         </div>
-        <div class="tenet-card">
+        <div class="apply-step">
           <div class="step-num">02</div>
-          <h3>Split into bounties</h3>
-          <p>Each question has a <strong>lead track</strong> (the critical path, in steps of a few weeks) and <strong>sub-bounties</strong> that add protocols, metrics, models or results. Claim one, alone or as a team, with a pull request titled <code>[BTY-&lt;id&gt;]</code>.</p>
+          <h3>Claim a research bounty</h3>
+          <p>Pick one from the open questions below and open a pull request titled <code>[BTY-&lt;id&gt;]</code> (a draft is fine). Work alone, or team up with someone you meet on Discord.</p>
+          <a href="#questions" class="apply-step-link">See the open questions &rarr;</a>
         </div>
-        <div class="tenet-card">
+        <div class="apply-step">
           <div class="step-num">03</div>
-          <h3>Built in pyhealth.benchmarks</h3>
-          <p>Your code lands in PyHealth through review by the question\'s owner, with tests on demo or synthetic data. To complete a bounty, present it to the owner: what you built, how to run it, your results and what is left.</p>
+          <h3>Finish it and show us</h3>
+          <p>Your bounty is done when the pull request merges and you walk the question’s owner through it: what you built, how to run it and what you found.</p>
+          <a href="how_to_contribute.html" class="apply-step-link">Read the contribution guide &rarr;</a>
         </div>
-        <div class="tenet-card">
+        <div class="apply-step">
           <div class="step-num">04</div>
-          <h3>Results become the paper</h3>
-          <p>You share your own aggregate results; maintainers rerun a subset to verify them and complete the grid on credentialed data. Then the owner carries the paper to submission with its authors.</p>
+          <h3>Ping a maintainer</h3>
+          <p>Post your merged pull request on Discord and tag a maintainer. You’ll get the Research Initiative role, and you’re officially in.</p>
+          <a href="https://discord.gg/mpb835EHaX" class="apply-step-link" target="_blank" rel="noopener">Open Discord &rarr;</a>
         </div>
+      </div>
+
+      <div class="apply-callout">
+        <div>
+          <h3>Already finished a PyHealth bounty?</h3>
+          <p>Paper ports, datasets and tasks all count as experience. Say hi on Discord and pick a research question; your first research bounty makes it official.</p>
+        </div>
+        <a href="https://discord.gg/mpb835EHaX" class="callout-btn" target="_blank" rel="noopener">Say hi on Discord</a>
       </div>
     </section>
 
     <!-- ── Open research questions ── -->
     <section class="research-section" id="questions">
       <h2 class="section-h2">Open Research Questions</h2>
-      <p class="section-sub">Each card is one planned paper, owned by a maintainer. The lead track is the critical path to the paper; sub-bounties add to it. The full plan for each question (protocol, main table, venue) is on its RQ card in the docs.</p>
+      <p class="section-sub">Each question is a paper we’ve already planned. A few main bounties, done in order, lead to the paper, and smaller bounties build out around them. Each question has an owner (John Wu, for now) who reviews your work and checks in on Discord. Each card links to the full plan.</p>
       <div class="rq-grid" id="rq-grid">
         <p class="no-results">Loading research questions…</p>
       </div>
     </section>
 
-    <!-- ── Who can join and what to expect ── -->
-    <section class="research-section" id="expectations">
-      <h2 class="section-h2">Who Can Join and What to Expect</h2>
-      <p class="section-sub">Clear rules, so everyone knows what they are signing up for.</p>
+    <!-- ── Authorship and credit ── -->
+    <section class="research-section" id="credit">
+      <h2 class="section-h2">Authorship and Credit</h2>
+      <p class="section-sub">Authorship is the main reward, and we’re generous with it: every paper below was written by people who joined through this program. The question’s owner decides authorship based on the quality of the work.</p>
 
       <div class="tenets-grid three">
         <div class="tenet-card">
-          <div class="tenet-icon">&#x1F513;</div>
-          <h3>Open to anyone</h3>
-          <p>Students, engineers, clinicians and independent researchers are all welcome. If you have completed any PyHealth bounty, paper port or research, you are already qualified: pick a question and claim a bounty.</p>
+          <h3>First author</h3>
+          <p>Finish the main bounties for a question and help write the paper. If you have to leave early, you stay on the paper as a co-author.</p>
         </div>
         <div class="tenet-card">
-          <div class="tenet-icon">&#x1F4DD;</div>
-          <h3>Authorship is the reward</h3>
-          <p>Authorship on the question's paper is the main reward, and we are generous with it: see the <a href="#papers">papers below</a>, written with contributors from this program. The question's owner decides it on the quality of the work. We can promise authorship for good work, not acceptance at a venue.</p>
+          <h3>Co-author</h3>
+          <p>Any finished bounty earns a place on the paper, and so do partial work and team efforts.</p>
         </div>
         <div class="tenet-card">
-          <div class="tenet-icon">&#x1F947;</div>
-          <h3>First author: lead the track</h3>
-          <p>Whoever delivers the lead track's critical path and stays through writing is first author. Leave after your steps merge and you stay on the paper as a co-author, co-first if you did most of the lead track. Bounties take weeks, so you don't have to stay a whole research cycle to earn credit.</p>
-        </div>
-        <div class="tenet-card">
-          <div class="tenet-icon">&#x1F91D;</div>
-          <h3>Teams and partial work count</h3>
-          <p>Sub-bounties earn co-authorship, and so do merged lead steps and partly delivered bounties, including work picked up after someone else's claim lapsed. Several people can claim one bounty as a team and share the credit.</p>
-        </div>
-        <div class="tenet-card">
-          <div class="tenet-icon">&#x1F3A4;</div>
-          <h3>Present your work</h3>
-          <p>A bounty is complete when its pull request merges and you present it to the owner, live or recorded: what you built, how to run it with one command, your results, and what is left.</p>
-        </div>
-        <div class="tenet-card">
-          <div class="tenet-icon">&#x1F4BB;</div>
-          <h3>Your own compute counts</h3>
-          <p>Run the full experiments on your own compute or credentialed data and your results go straight into the paper, which counts toward author order. Otherwise maintainers run them, a limitation we accept.</p>
-        </div>
-        <div class="tenet-card">
-          <div class="tenet-icon">&#x1F9ED;</div>
-          <h3>An owner for every question</h3>
-          <p>Each question has a maintainer who owns it (John Wu, for now): they review its pull requests, hold check-ins with the people working on it and carry the paper to submission. There is no separate mentor matching.</p>
-        </div>
-        <div class="tenet-card">
-          <div class="tenet-icon">&#x23F3;</div>
-          <h3>Claims lapse after 21 days</h3>
-          <p>A claim holds while its pull request is active. After 21 days with no activity it lapses and the bounty is open again, so no question stalls. Busy for a while? Say so on the pull request.</p>
-        </div>
-        <div class="tenet-card">
-          <div class="tenet-icon">&#x1F512;</div>
-          <h3>Credentialed data stays put</h3>
-          <p>Never send MIMIC, eICU or other PhysioNet data to a third-party API, including LLM services. Develop on demo or synthetic data, and share only aggregate results, never per-patient outputs.</p>
+          <h3>Bring your own compute</h3>
+          <p>If you can run the full experiments yourself, your results go straight into the paper and count toward author order.</p>
         </div>
       </div>
+      <p class="section-note">Two ground rules: a claim lapses after 21 days with no activity on its pull request, so the work can move on; and never send MIMIC, eICU or other PhysioNet data to a third-party API, including LLM services.</p>
     </section>
 
     <!-- ── Papers ── -->
@@ -653,52 +656,9 @@
       </div>
     </section>
 
-    <!-- ── How to join ── -->
+    <!-- ── Resources ── -->
     <section class="research-section" id="apply">
-      <h2 class="section-h2">How to Join</h2>
-      <p class="section-sub">No application needed: your pull request is your application.</p>
-
-      <div class="apply-steps">
-        <div class="apply-step">
-          <div class="step-num">01</div>
-          <h3>Join the Discord</h3>
-          <p>Announcements, check-ins and review requests happen here. Introduce yourself and say which question interests you.</p>
-          <a href="https://discord.gg/mpb835EHaX" class="apply-step-link" target="_blank" rel="noopener">
-            Join the server
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-          </a>
-        </div>
-        <div class="apply-step">
-          <div class="step-num">02</div>
-          <h3>Claim a research bounty</h3>
-          <p>Pick an open lead or sub-bounty above and open a pull request (a draft is fine) titled <code>[BTY-&lt;id&gt;] …</code>. The bounty board updates within minutes.</p>
-          <a href="bounties.html" class="apply-step-link">
-            See all bounties
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-          </a>
-        </div>
-        <div class="apply-step">
-          <div class="step-num">03</div>
-          <h3>Build it and share results</h3>
-          <p>Follow the RQ card and the contribution guide, test on demo or synthetic data, and attach your own aggregate results. The RQ's owner reviews it.</p>
-          <a href="how_to_contribute.html" class="apply-step-link">
-            Read the contribution guide
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-          </a>
-        </div>
-      </div>
-
-      <div class="apply-callout">
-        <div>
-          <h3>Already completed a PyHealth bounty?</h3>
-          <p>You are qualified for the initiative. Tell us in Discord which research question you want to work on.</p>
-        </div>
-        <a href="https://discord.gg/mpb835EHaX" class="callout-btn" target="_blank" rel="noopener">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-          Say Hello on Discord
-        </a>
-      </div>
-
+      <h2 class="section-h2">More Ways In</h2>
       <div class="apply-callout">
         <div>
           <h3>Interested in industry collaboration?</h3>
@@ -709,7 +669,6 @@
           Open Form
         </a>
       </div>
-
       <div class="apply-callout">
         <div>
           <h3>What makes a good PyHealth PR?</h3>
@@ -877,12 +836,12 @@
         <div class="paper-card rq-card">
           <div class="badge-row">
             <span class="badge badge-year">RQ${g.rq}</span>
-            <span class="badge badge-venue">${g.lead.length} lead steps · ${g.subs.length} sub-bounties</span>
+            <span class="badge badge-venue">${g.lead.length} main · ${g.subs.length} smaller bounties</span>
           </div>
           <h3 class="paper-title">${esc(g.question)}</h3>
           <p class="rq-owner">Owner: ${esc(g.owner)}</p>
-          ${g.lead.length ? `<p class="rq-role">Lead track · the path to first authorship</p><ol class="rq-list">${g.lead.map((b) => bountyLine(b, `Step ${b.step} of ${b.steps}: ${b.work}`)).join("")}</ol>` : ""}
-          ${g.subs.length ? `<p class="rq-role">Sub-bounties · co-authorship</p><ul class="rq-list">${g.subs.map((b) => bountyLine(b)).join("")}</ul>` : ""}
+          ${g.lead.length ? `<p class="rq-role">Main bounties, in order · first authorship</p><ol class="rq-list">${g.lead.map((b) => bountyLine(b, `Step ${b.step} of ${b.steps}: ${b.work}`)).join("")}</ol>` : ""}
+          ${g.subs.length ? `<p class="rq-role">Smaller bounties · co-authorship</p><ul class="rq-list">${g.subs.map((b) => bountyLine(b)).join("")}</ul>` : ""}
           <div class="paper-actions">
             ${g.card_url ? `<a href="${esc(g.card_url)}" class="paper-btn read" target="_blank" rel="noopener">Read the RQ card</a>` : ""}
             <a href="${esc(data.board_url)}" class="paper-btn details" target="_blank" rel="noopener">Claim on the board</a>

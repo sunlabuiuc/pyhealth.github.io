@@ -210,7 +210,7 @@
       <p class="ph-eyebrow">PyHealth Bounties</p>
       <h1>Build PyHealth with us</h1>
       <p class="ph-tagline">Bounties are research questions, models, datasets, tasks and tools we'd love help with. Claim one by opening a pull request with <code>[BTY-&lt;id&gt;]</code> in its title. When it merges, your name is listed here as the person who built it.</p>
-      <p class="b-why"><strong>Why contribute:</strong> research bounties earn authorship on a planned paper, decided by the research question\'s owner on the quality of the work: first author for whoever delivers the lead track and stays through writing, co-author for sub-bounties and partial work, and teams are welcome. Students in the DL4H course can earn extra credit, and completing any bounty qualifies you for the <a href="research.html">Research Initiative</a>.</p>
+      <p class="b-why"><strong>Why contribute:</strong> research bounties can earn you authorship on a paper, and finishing your first one (plus a hello on Discord) makes you a member of the <a href="research.html">Research Initiative</a>. Students in the DL4H course can earn extra credit.</p>
       <div class="ph-cta-row">
         <a href="https://github.com/sunlabuiuc/PyHealth/issues/1489" class="ph-btn primary" target="_blank" rel="noopener">Bounty board and how to claim</a>
         <a href="research.html" class="ph-btn outline">Research Initiative</a>
@@ -231,11 +231,11 @@
       <div class="b-tracks">
         <div class="b-track">
           <h3>Research bounties: authorship</h3>
-          <p>Each research question is planned as a paper on <code>pyhealth.benchmarks</code>, with a lead track of weeks-sized steps (the path to first authorship) and sub-bounties (co-authorship). Authorship is decided by the question\'s owner on the quality of the work; partial work and teams are credited. A bounty is done when its pull request merges and you present it to the owner.</p>
+          <p>Each research question is a planned paper built on <code>pyhealth.benchmarks</code>. A few main bounties, done in order, lead to first authorship, and smaller ones earn co-authorship. The question’s owner judges the work, and teams and partial work count. A bounty is done when its pull request merges and you walk the owner through it.</p>
         </div>
         <div class="b-track">
           <h3>Contribution bounties: credit</h3>
-          <p>Ports of published models, datasets and tasks, and other tools. They are credited here and on the bounty board, with no authorship promise. Completing one qualifies you for the Research Initiative.</p>
+          <p>Ports of published models, datasets and tasks, and other tools. They are credited here and on the bounty board, with no authorship promise. They’re a good way to learn the codebase before taking on a research question.</p>
         </div>
       </div>
       <p class="b-note">A claim holds while its pull request is active and lapses after 21 days with no activity, so the bounty can be claimed again.</p>
@@ -243,7 +243,7 @@
 
     <section class="b-section">
       <h2>Research bounties</h2>
-      <p class="b-sub">Grouped by research question: the lead track\'s steps first, then sub-bounties. Each question\'s card in the docs gives the full plan: protocol, main table and venue.</p>
+      <p class="b-sub">Grouped by research question: the main bounties first, in order, then the smaller ones. Each question’s card in the docs gives the full plan: protocol, main table and venue.</p>
       <div class="b-table-wrap">
         <table class="b-table b-rq">
           <thead><tr><th>Bounty</th><th>What to build</th><th>Role</th><th>Status</th></tr></thead>
@@ -368,7 +368,7 @@
         const head = el('th', {colspan: 4}, `RQ${g.rq}: ${g.question} (owner: ${g.owner})`);
         if (g.card_url) head.append(el('a', {href: g.card_url, target: '_blank', rel: 'noopener'}, 'RQ card'));
         research.append(el('tr', {}, head));
-        const rows = [...g.lead.map(b => [b, `Lead step ${b.step} of ${b.steps}`]), ...g.subs.map(b => [b, 'Sub-bounty'])];
+        const rows = [...g.lead.map(b => [b, `Main, step ${b.step} of ${b.steps}`]), ...g.subs.map(b => [b, 'Smaller bounty'])];
         rows.forEach(([b, role]) => {
           research.append(el('tr', {}, el('td', {class: 'b-id'}, `BTY-${b.id}`),
                              el('td', {}, el('strong', {}, b.title), description(b.description)),
