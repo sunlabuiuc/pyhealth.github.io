@@ -4,7 +4,7 @@
     "date": "2026-12-13",
     "tag": "Research Initiative",
     "title": "The PyHealth Research Initiative now runs on research bounties, with authorship as the reward",
-    "summary": "Every Research Initiative project now starts as an open research question that we have already planned as a paper, split into bounties of a few weeks each on pyhealth.benchmarks. Seven questions are open, from whether EHR foundation models beat specialized models to whether learned models beat the clinical scores clinicians use, and how best to predict events such as diabetic ketoacidosis.",
+    "summary": "Every Research Initiative project now starts as an open research question that we have already planned as a paper, split into bounties of a few weeks each on pyhealth.benchmarks. Seven questions are open, from whether EHR foundation models beat specialized models to whether learned models beat the clinical scores clinicians use, and whether existing clinical benchmark tasks translate to newer ones.",
     "points": [
       "Each question has a lead track of weeks-sized steps and a set of sub-bounties. Authorship is decided by the question's owner on the quality of the work: first author for whoever delivers the lead track and stays through writing, co-author for sub-bounties and partial work.",
       "Teams can claim a bounty together and share the credit.",
