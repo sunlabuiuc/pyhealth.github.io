@@ -1,8 +1,8 @@
-# Keeps the task and dataset cards in step with PyHealth. (Bounties sync on
-# their own, within minutes: see sync-bounties.yml.)
+# Keeps the task and dataset cards, and the bounty lists, in step with PyHealth.
 # Every night (and on demand) it installs PyHealth master, reruns
-# scripts/extract_metadata.py and scripts/extract_datasets.py, and, if
-# data/tasks.json or data/datasets.json changed, opens or updates one "Sync from PyHealth" PR for a person to review,
+# scripts/extract_metadata.py, scripts/extract_datasets.py and
+# scripts/extract_bounties.py, and, if data/tasks.json, data/datasets.json or
+# data/bounties.json changed, opens or updates one "Sync from PyHealth" PR for a person to review,
 # or, once the repository variable SYNC_AUTO_MERGE is "true", commits straight
 # to main.
 #
@@ -54,7 +54,7 @@ jobs:
       - name: Install PyHealth
         run: pip install --extra-index-url https://download.pytorch.org/whl/cpu ./PyHealth
 
-      - name: Regenerate tasks.json, datasets.json and homepage counts
+      - name: Regenerate tasks.json, datasets.json, bounties.json and homepage counts
         working-directory: site
         env:
           GITHUB_TOKEN: ${{ github.token }}  # reads PyHealth's public PRs
@@ -66,6 +66,7 @@ jobs:
           echo >> "$body"
           python scripts/extract_metadata.py --summary "$body"
           python scripts/extract_datasets.py --summary "$body"
+          python scripts/extract_bounties.py --summary "$body"
           python scripts/update_home_stats.py
           cat >> "$body" <<'EOF'
           To review: check out this branch and run `python -m http.server`, then
@@ -101,7 +102,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          git add data/tasks.json data/datasets.json index.html
+          git add data/tasks.json data/datasets.json data/bounties.json index.html
           if git diff --cached --quiet; then
             echo "No changes from PyHealth $PYHEALTH_SHA."
           else
@@ -126,6 +127,7 @@ jobs:
           add-paths: |
             data/tasks.json
             data/datasets.json
+            data/bounties.json
             index.html
           branch: bot/sync-pyhealth
           delete-branch: true

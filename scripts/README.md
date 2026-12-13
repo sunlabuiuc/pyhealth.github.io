@@ -74,10 +74,8 @@ status isn't recorded yet stays claimed. PyHealth's Bounty Status workflow
 records it through a PR a maintainer merges. Email addresses are never
 written.
 
-`.github/workflows/sync-bounties.yml` reruns this and commits
-`data/bounties.json` to main when PyHealth's bounty board rebuilds (a
-`pyhealth-bounties` repository dispatch), and hourly in case a dispatch is
-missed.
+The nightly sync (`.github/workflows/sync-pyhealth.yml`) reruns this, so the
+site picks up the day's bounty changes in one batch.
 
 ```bash
 python scripts/extract_bounties.py                     # GitHub API (public data)
