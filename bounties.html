@@ -175,6 +175,9 @@
     }
     .b-partial a { color: var(--accent); }
     .b-remaining { margin: 0.2rem 0 0; padding-left: 1.1rem; color: var(--muted); }
+    .b-steps { margin: 0 0 1.2rem; padding-left: 1.3rem; max-width: 720px; line-height: 1.6; }
+    .b-steps li { margin-bottom: 0.45rem; }
+    .b-propose .ph-btn.outline { background: var(--paper); color: var(--ink); border-color: var(--line); }
     .b-why { max-width: 620px; margin: 0.9rem 0 0; font-size: 0.98rem; }
     .b-tracks { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; margin-top: 1rem; }
     .b-track { border: 1px solid var(--line); border-radius: 12px; padding: 1.1rem 1.2rem; background: var(--paper); }
@@ -214,6 +217,7 @@
       <p class="b-why">Research bounties can earn authorship and membership in the <a href="research.html">Research Initiative</a>. DL4H students can earn extra credit.</p>
       <div class="ph-cta-row">
         <a href="https://github.com/sunlabuiuc/PyHealth/issues/1489" class="ph-btn primary" target="_blank" rel="noopener">Bounty board</a>
+        <a href="#propose" class="ph-btn outline">Propose a bounty</a>
         <a href="research.html" class="ph-btn outline">Research Initiative</a>
         <a href="https://pyhealth.readthedocs.io/en/latest/how_to_contribute.html" class="ph-btn outline" target="_blank" rel="noopener">Contribution guide</a>
         <a href="https://discord.gg/mpb835EHaX" class="ph-btn outline" target="_blank" rel="noopener">Ask on Discord</a>
@@ -241,6 +245,21 @@
         </div>
       </div>
       <p class="b-note">Claims lapse after 21 days with no activity.</p>
+    </section>
+
+    <section class="b-section b-propose" id="propose">
+      <h2>Propose a bounty</h2>
+      <p class="b-sub">Are you a clinician with a question that needs code? Pose it, and build the answer with our contributors. You don't need to write code.</p>
+      <ol class="b-steps">
+        <li><strong>Describe the problem.</strong> Fill in a short form on GitHub: what you need, what your data looks like, and one or two made-up example records.</li>
+        <li><strong>Refine it together.</strong> The form opens a public GitHub issue, where maintainers and contributors ask questions. Once a maintainer accepts it, it joins the bounty board.</li>
+        <li><strong>Try it and give feedback.</strong> Contributors build on fake data. You try each version and tell them on the issue what to change.</li>
+      </ol>
+      <div class="ph-cta-row">
+        <a href="https://github.com/sunlabuiuc/PyHealth/issues/new?template=clinical_bounty.yml" class="ph-btn primary" target="_blank" rel="noopener">Propose a bounty</a>
+        <a href="https://pyhealth.readthedocs.io/en/latest/propose_a_bounty.html" class="ph-btn outline" target="_blank" rel="noopener">Read the guide</a>
+      </div>
+      <p class="b-note">Never post real patient data, even de-identified. Contributors generate their own fake data from your description.</p>
     </section>
 
     <section class="b-section">
