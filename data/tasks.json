@@ -6488,5 +6488,362 @@
       "output_type": "binary",
       "modality": []
     }
+  },
+  {
+    "class_name": "ADProgressionPrediction",
+    "display_name": "AD Progression Prediction",
+    "display_class": null,
+    "task_name": "ADProgressionPrediction",
+    "description": "Predicts the diagnosis at a subject's next visit from earlier visits.",
+    "datasets": [],
+    "input_schema": {
+      "visits": "tensor"
+    },
+    "output_schema": {
+      "label": "multiclass"
+    },
+    "output_type": "multiclass",
+    "modality": [],
+    "source_file": "pyhealth/tasks/ad_progression.py",
+    "dataset_classes": [
+      "TADPOLEDataset"
+    ],
+    "colab_url": null,
+    "docs_url": null,
+    "example_url": null,
+    "inferred": {
+      "output_type": "multiclass",
+      "modality": []
+    }
+  },
+  {
+    "class_name": "ClinicalJargonExpansion",
+    "display_name": "Clinical Jargon Expansion",
+    "display_class": null,
+    "task_name": "ClinicalJargonExpansion",
+    "description": "Expand a clinical abbreviation or shorthand term into its meaning.",
+    "datasets": [],
+    "input_schema": {
+      "term": "raw",
+      "prompt": "text"
+    },
+    "output_schema": {
+      "expansion": "raw",
+      "accepted_expansions": "raw"
+    },
+    "output_type": null,
+    "modality": [
+      "text"
+    ],
+    "source_file": "pyhealth/tasks/clinical_jargon_expansion.py",
+    "dataset_classes": [
+      "MedLingoDataset"
+    ],
+    "colab_url": null,
+    "docs_url": null,
+    "example_url": null,
+    "inferred": {
+      "output_type": null,
+      "modality": [
+        "text"
+      ]
+    }
+  },
+  {
+    "class_name": "DiagnosisEvidenceRetrievalMIMIC3",
+    "display_name": "Diagnosis Evidence Retrieval MIMIC3",
+    "display_class": null,
+    "task_name": "diagnosis_evidence_retrieval_mimic3",
+    "description": "Construct diagnosis-specific historical clinical note samples.",
+    "datasets": [],
+    "input_schema": {
+      "diagnosis": "text",
+      "evidence_type": "raw",
+      "historical_notes": "raw",
+      "note_ids": "raw",
+      "note_metadata": "raw",
+      "index_note_id": "raw",
+      "index_time": "raw",
+      "history_audit": "raw",
+      "prior_note_count": "raw"
+    },
+    "output_schema": {},
+    "output_type": null,
+    "modality": [
+      "text"
+    ],
+    "source_file": "pyhealth/tasks/diagnosis_evidence_retrieval.py",
+    "dataset_classes": [],
+    "colab_url": null,
+    "docs_url": null,
+    "example_url": null,
+    "inferred": {
+      "output_type": null,
+      "modality": [
+        "text"
+      ]
+    }
+  },
+  {
+    "class_name": "FirstDayICUSurvivalMIMIC4",
+    "display_name": "First Day ICU Survival MIMIC4",
+    "display_class": null,
+    "task_name": "FirstDayICUSurvivalMIMIC4",
+    "description": "Time from ICU admission to death from first-day summaries, on MIMIC-IV.",
+    "datasets": [],
+    "input_schema": {
+      "features": "tensor"
+    },
+    "output_schema": {
+      "duration": "tensor",
+      "event": "tensor"
+    },
+    "output_type": null,
+    "modality": [
+      "ehr"
+    ],
+    "source_file": "pyhealth/tasks/survival_first_day_mimic4.py",
+    "dataset_classes": [
+      "MIMIC4Dataset",
+      "MIMIC4EHRDataset"
+    ],
+    "colab_url": null,
+    "docs_url": null,
+    "example_url": null,
+    "inferred": {
+      "output_type": null,
+      "modality": [
+        "ehr"
+      ]
+    }
+  },
+  {
+    "class_name": "KeepConditionHistoryTask",
+    "display_name": "Keep Condition History Task",
+    "display_class": null,
+    "task_name": "keep_condition_history_v2",
+    "description": "Produce one raw OMOP-style diagnosis history per MIMIC patient.",
+    "datasets": [],
+    "input_schema": {
+      "conditions": "raw"
+    },
+    "output_schema": {},
+    "output_type": null,
+    "modality": [],
+    "source_file": "pyhealth/tasks/keep.py",
+    "dataset_classes": [],
+    "colab_url": null,
+    "docs_url": null,
+    "example_url": null,
+    "inferred": {
+      "output_type": null,
+      "modality": []
+    }
+  },
+  {
+    "class_name": "KnowRareICUMortalityEICU",
+    "display_name": "Know Rare ICU Mortality EICU",
+    "display_class": null,
+    "task_name": "KnowRareICUMortalityEICU",
+    "description": "ICU mortality from the first 24 hours, grouped by primary condition.",
+    "datasets": [],
+    "input_schema": {
+      "dynamic": "tensor",
+      "static": "tensor"
+    },
+    "output_schema": {
+      "mortality": "binary"
+    },
+    "output_type": "binary",
+    "modality": [
+      "ehr"
+    ],
+    "source_file": "pyhealth/tasks/knowrare_eicu.py",
+    "dataset_classes": [
+      "eICUDataset"
+    ],
+    "colab_url": null,
+    "docs_url": null,
+    "example_url": null,
+    "inferred": {
+      "output_type": "binary",
+      "modality": [
+        "ehr"
+      ]
+    }
+  },
+  {
+    "class_name": "KnowRareICUMortalityMIMIC3",
+    "display_name": "Know Rare ICU Mortality MIMIC3",
+    "display_class": null,
+    "task_name": "KnowRareICUMortalityMIMIC3",
+    "description": "ICU mortality from the first 24 hours, grouped by principal condition.",
+    "datasets": [],
+    "input_schema": {
+      "dynamic": "tensor",
+      "static": "tensor"
+    },
+    "output_schema": {
+      "mortality": "binary"
+    },
+    "output_type": "binary",
+    "modality": [
+      "ehr"
+    ],
+    "source_file": "pyhealth/tasks/knowrare_mimic3.py",
+    "dataset_classes": [
+      "MIMIC3Dataset"
+    ],
+    "colab_url": null,
+    "docs_url": null,
+    "example_url": null,
+    "inferred": {
+      "output_type": "binary",
+      "modality": [
+        "ehr"
+      ]
+    }
+  },
+  {
+    "class_name": "MedModInHospitalMortality",
+    "display_name": "Med Mod In Hospital Mortality",
+    "display_class": null,
+    "task_name": "MedModInHospitalMortality",
+    "description": "One sample per ICU stay that survives MedMod's IHM pipeline.",
+    "datasets": [],
+    "input_schema": {
+      "ehr": "MedModEHRProcessor",
+      "image_path": "raw"
+    },
+    "output_schema": {
+      "label": "binary"
+    },
+    "output_type": "binary",
+    "modality": [],
+    "source_file": "pyhealth/tasks/medmod_mortality_mimic4.py",
+    "dataset_classes": [],
+    "colab_url": null,
+    "docs_url": null,
+    "example_url": null,
+    "inferred": {
+      "output_type": "binary",
+      "modality": []
+    }
+  },
+  {
+    "class_name": "MedPatchMortalityMIMIC4",
+    "display_name": "Med Patch Mortality MIMIC4",
+    "display_class": null,
+    "task_name": "MedPatchMortalityMIMIC4",
+    "description": "In-hospital mortality from 48 ICU hours, a chest X-ray and radiology reports.",
+    "datasets": [],
+    "input_schema": {
+      "ehr": "tensor",
+      "cxr": "_OptionalImageProcessor",
+      "cxr_mask": "tensor",
+      "radiology": "text"
+    },
+    "output_schema": {
+      "mortality": "binary"
+    },
+    "output_type": "binary",
+    "modality": [
+      "text"
+    ],
+    "source_file": "pyhealth/tasks/medpatch_mimic4.py",
+    "dataset_classes": [],
+    "colab_url": null,
+    "docs_url": null,
+    "example_url": null,
+    "inferred": {
+      "output_type": "binary",
+      "modality": [
+        "text"
+      ]
+    }
+  },
+  {
+    "class_name": "MedPatchPhenotypingMIMIC4",
+    "display_name": "Med Patch Phenotyping MIMIC4",
+    "display_class": null,
+    "task_name": "MedPatchPhenotypingMIMIC4",
+    "description": "25-label phenotyping from an ICU stay's time series, image and notes.",
+    "datasets": [],
+    "input_schema": {
+      "ehr": "tensor",
+      "cxr": "_OptionalImageProcessor",
+      "cxr_mask": "tensor",
+      "radiology": "text"
+    },
+    "output_schema": {
+      "phenotypes": "multilabel"
+    },
+    "output_type": "multilabel",
+    "modality": [
+      "text"
+    ],
+    "source_file": "pyhealth/tasks/medpatch_mimic4.py",
+    "dataset_classes": [],
+    "colab_url": null,
+    "docs_url": null,
+    "example_url": null,
+    "inferred": {
+      "output_type": "multilabel",
+      "modality": [
+        "text"
+      ]
+    }
+  },
+  {
+    "class_name": "TMED2AorticStenosis",
+    "display_name": "TMED2 Aortic Stenosis",
+    "display_class": null,
+    "task_name": "tmed2_aortic_stenosis",
+    "description": "Predict no AS, early AS or significant AS for each TMED-2 study.",
+    "datasets": [],
+    "input_schema": {
+      "image_bag": "TMED2ImageBagProcessor"
+    },
+    "output_schema": {
+      "severity": "multiclass"
+    },
+    "output_type": "multiclass",
+    "modality": [],
+    "source_file": "pyhealth/tasks/tmed2_as.py",
+    "dataset_classes": [],
+    "colab_url": null,
+    "docs_url": null,
+    "example_url": null,
+    "inferred": {
+      "output_type": "multiclass",
+      "modality": []
+    }
+  },
+  {
+    "class_name": "ValueSetCompletionExtended",
+    "display_name": "Value Set Completion Extended",
+    "display_class": null,
+    "task_name": "ValueSetCompletionExtended",
+    "description": "Value set completion with leakage controls, votes and title matching.",
+    "datasets": [],
+    "input_schema": null,
+    "output_schema": null,
+    "output_type": null,
+    "modality": [
+      "ehr"
+    ],
+    "source_file": "pyhealth/tasks/value_set_completion_extended.py",
+    "dataset_classes": [
+      "VSACDataset"
+    ],
+    "colab_url": null,
+    "docs_url": null,
+    "example_url": null,
+    "inferred": {
+      "output_type": null,
+      "modality": [
+        "ehr"
+      ]
+    }
   }
 ]
