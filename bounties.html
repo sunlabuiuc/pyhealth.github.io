@@ -155,18 +155,29 @@
     .person:hover { border-color: var(--accent); color: var(--accent); }
     .person img { width: 30px; height: 30px; border-radius: 50%; background: var(--bg); }
     .person span { color: var(--muted); font-size: 0.82rem; }
-    .b-table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 14px; background: var(--paper); }
-    .b-table { width: 100%; border-collapse: collapse; font-size: 0.94rem; }
-    .b-table th, .b-table td { text-align: left; padding: 0.7rem 0.9rem; border-bottom: 1px solid var(--line); vertical-align: top; }
-    .b-table tr:last-child td { border-bottom: none; }
-    .b-table th { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); font-weight: 600; }
+    #find, #propose { scroll-margin-top: 5.5rem; }
+    .b-filters { display: flex; flex-wrap: wrap; gap: 0.7rem; align-items: end; }
+    .b-filters label { display: grid; gap: 0.25rem; font-size: 0.88rem; font-weight: 500; }
+    .b-filters .wide { flex: 1 1 260px; }
+    .b-filters input, .b-filters select, .b-filters button, .b-more {
+      font: inherit; font-size: 0.95rem; color: var(--ink); background: var(--paper);
+      border: 1px solid var(--line); border-radius: 10px; min-height: 44px; padding: 0.5rem 0.8rem;
+    }
+    .b-filters input { width: 100%; box-sizing: border-box; }
+    .b-filters button, .b-more { cursor: pointer; font-weight: 500; }
+    .b-filters :focus-visible, .b-more:focus-visible, .b-list summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+    .b-list { list-style: none; margin: 0.6rem 0 1rem; padding: 0; border-bottom: 1px solid var(--line); }
+    .b-list > li {
+      display: grid; grid-template-columns: 5rem minmax(0, 1fr) 12rem; gap: 0.2rem 1.1rem;
+      padding: 0.85rem 0; border-top: 1px solid var(--line);
+    }
+    .b-list summary { cursor: pointer; font-weight: 600; }
     .b-id { white-space: nowrap; color: var(--accent); font-weight: 600; }
-    .b-cat { white-space: nowrap; color: var(--muted); text-transform: capitalize; }
-    .b-credit a { color: var(--ink); }
-    .b-credit a.pr { color: var(--muted); font-size: 0.86rem; }
-    .b-desc { color: var(--muted); font-size: 0.9rem; margin-top: 0.25rem; }
+    .b-cat { color: var(--muted); font-size: 0.86rem; margin-top: 0.15rem; }
+    .b-desc { color: var(--muted); font-size: 0.93rem; margin-top: 0.45rem; line-height: 1.55; overflow-wrap: anywhere; }
     .b-desc a { color: var(--accent); }
-    .b-claim { white-space: nowrap; font-size: 0.86rem; }
+    .b-claim { font-size: 0.88rem; overflow-wrap: anywhere; }
+    .b-claim a { color: var(--ink); }
     .b-claim.free { color: #2f7d4f; font-weight: 600; }
     .b-note { color: var(--muted); font-size: 0.88rem; margin-top: 0.8rem; }
     .b-partial {
@@ -178,16 +189,15 @@
     .b-steps { margin: 0 0 1.2rem; padding-left: 1.3rem; max-width: 720px; line-height: 1.6; }
     .b-steps li { margin-bottom: 0.45rem; }
     .b-propose .ph-btn.outline { background: var(--paper); color: var(--ink); border-color: var(--line); }
-    .b-why { max-width: 620px; margin: 0.9rem 0 0; font-size: 0.98rem; }
+    .b-why { max-width: 620px; margin: 0.9rem 0 1.2rem; font-size: 0.98rem; }
+    .b-why a { color: inherit; }
+    .b-note a, .b-sub a { color: var(--accent); }
     .b-tracks { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; margin-top: 1rem; }
     .b-track { border: 1px solid var(--line); border-radius: 12px; padding: 1.1rem 1.2rem; background: var(--paper); }
     .b-track h3 { margin: 0 0 0.4rem; font-size: 1.05rem; }
     .b-track p { margin: 0; color: var(--muted); font-size: 0.93rem; line-height: 1.55; }
     .b-track a { color: var(--accent); }
-    .b-rq th { background: var(--bg); text-align: left; }
-    .b-rq th a { color: var(--accent); font-weight: 500; margin-left: 0.4rem; font-size: 0.88rem; }
-    .b-role { color: var(--muted); font-size: 0.85rem; white-space: nowrap; }
-    @media (max-width: 700px) { .b-tracks { grid-template-columns: 1fr; } }
+    @media (max-width: 700px) { .b-tracks, .b-list > li { grid-template-columns: minmax(0, 1fr); } }
   </style>
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -216,7 +226,7 @@
       <p class="ph-tagline">Pick a bounty, open a pull request with <code>[BTY-&lt;id&gt;]</code> in the title, and get credited when it merges.</p>
       <p class="b-why">Research bounties can earn authorship and membership in the <a href="research.html">Research Initiative</a>. DL4H students can earn extra credit.</p>
       <div class="ph-cta-row">
-        <a href="https://github.com/sunlabuiuc/PyHealth/issues/1489" class="ph-btn primary" target="_blank" rel="noopener">Bounty board</a>
+        <a href="#find" class="ph-btn primary">Find a bounty</a>
         <a href="#propose" class="ph-btn outline">Propose a bounty</a>
         <a href="research.html" class="ph-btn outline">Research Initiative</a>
         <a href="https://pyhealth.readthedocs.io/en/latest/how_to_contribute.html" class="ph-btn outline" target="_blank" rel="noopener">Contribution guide</a>
@@ -232,74 +242,77 @@
       <div class="b-stat"><strong data-count="contributors">–</strong><span>contributors thanked</span></div>
     </div>
 
-    <section class="b-section">
-      <h2>Two kinds of bounty</h2>
-      <div class="b-tracks">
-        <div class="b-track">
-          <h3>Research bounties: authorship</h3>
-          <p>Parts of a planned paper. Main bounties lead to first authorship; smaller ones to co-authorship.</p>
-        </div>
-        <div class="b-track">
-          <h3>Contribution bounties: credit</h3>
-          <p>Models, datasets, tasks and tools. A good way to learn the codebase.</p>
-        </div>
-      </div>
-      <p class="b-note">Claims lapse after 21 days with no activity.</p>
+    <section class="b-section" id="find">
+      <h2>Find a bounty</h2>
+      <p class="b-sub">Highest priority first. Select a title to see what to build. To help with a claimed one, ask on Discord.</p>
+      <form class="b-filters" id="filters" role="search">
+        <label class="wide">Search
+          <input type="search" name="q" placeholder="Try “eICU”, “sepsis” or “BTY-90”" autocomplete="off">
+        </label>
+        <label>Status
+          <select name="status">
+            <option value="open">Open to claim</option>
+            <option value="rest">Rest open to claim</option>
+            <option value="claimed">Claimed</option>
+            <option value="completed">Completed</option>
+            <option value="any">Any</option>
+          </select>
+        </label>
+        <label>Category
+          <select name="category"><option value="">Any</option></select>
+        </label>
+        <label>Priority
+          <select name="priority">
+            <option value="">Any</option>
+            <option value="1">1 (highest)</option>
+            <option value="2">2</option>
+            <option value="3">3</option>
+            <option value="4">4</option>
+            <option value="5">5 (lowest)</option>
+          </select>
+        </label>
+        <button type="reset">Reset</button>
+      </form>
+      <p class="b-note" id="shown" aria-live="polite"></p>
+      <ul class="b-list" id="list"></ul>
+      <button type="button" class="b-more" id="more" hidden>Show more</button>
+      <p class="b-note">Rebuilt every night from PyHealth's <a href="https://github.com/sunlabuiuc/PyHealth/blob/master/bounty.yaml" target="_blank" rel="noopener">bounty.yaml</a> and the pull requests that claim bounties. For claims made today, see the <a href="https://github.com/sunlabuiuc/PyHealth/issues/1489" target="_blank" rel="noopener">board on GitHub</a>.</p>
     </section>
 
     <section class="b-section b-propose" id="propose">
       <h2>Propose a bounty</h2>
       <p class="b-sub">Are you a clinician with a question that needs code? Pose it, and build the answer with our contributors. You don't need to write code.</p>
       <ol class="b-steps">
-        <li><strong>Describe the problem.</strong> Fill in a short form on GitHub: what you need, what your data looks like, and one or two made-up example records.</li>
-        <li><strong>Refine it together.</strong> The form opens a public GitHub issue, where maintainers and contributors ask questions. Once a maintainer accepts it, it joins the bounty board.</li>
+        <li><strong>Answer three questions.</strong> What is the problem, what would you like built, and what does your data look like? The form is on GitHub, so you need a free account.</li>
+        <li><strong>Refine it together.</strong> The form opens a public GitHub issue, where maintainers and contributors ask questions. Once it is accepted, it joins the list above.</li>
         <li><strong>Try it and give feedback.</strong> Contributors build on fake data. You try each version and tell them on the issue what to change.</li>
       </ol>
       <div class="ph-cta-row">
         <a href="https://github.com/sunlabuiuc/PyHealth/issues/new?template=clinical_bounty.yml" class="ph-btn primary" target="_blank" rel="noopener">Propose a bounty</a>
         <a href="https://pyhealth.readthedocs.io/en/latest/propose_a_bounty.html" class="ph-btn outline" target="_blank" rel="noopener">Read the guide</a>
       </div>
-      <p class="b-note">Never post real patient data, even de-identified. Contributors generate their own fake data from your description.</p>
+      <p class="b-note">Never post real patient data, even de-identified. Make up a row or two from scratch, and contributors generate more.</p>
     </section>
 
     <section class="b-section">
-      <h2>Research bounties</h2>
-      <p class="b-sub">Grouped by question, main bounties first. <a href="research.html#questions">See each question’s plan</a>.</p>
-      <div class="b-table-wrap">
-        <table class="b-table b-rq">
-          <thead><tr><th>Bounty</th><th>What to build</th><th>Role</th><th>Status</th></tr></thead>
-          <tbody id="research"></tbody>
-        </table>
+      <h2>Two kinds of bounty</h2>
+      <div class="b-tracks">
+        <div class="b-track">
+          <h3>Research bounties: authorship</h3>
+          <p>Parts of a planned paper. Main bounties lead to first authorship; smaller ones to co-authorship. <a href="research.html#questions">See each question’s plan</a>.</p>
+        </div>
+        <div class="b-track">
+          <h3>All other bounties: credit</h3>
+          <p>Models, datasets, tasks, tools and clinicians’ questions. A good way to learn the codebase.</p>
+        </div>
       </div>
+      <p class="b-note">Claims lapse after 21 days with no activity.</p>
     </section>
 
     <section class="b-section">
       <h2>Thank you</h2>
       <p class="b-sub">Everyone who has completed a bounty, or part of one.</p>
       <div class="people" id="people"></div>
-    </section>
-
-    <section class="b-section">
-      <h2>Completed bounties</h2>
-      <p class="b-sub">Newest first.</p>
-      <div class="b-table-wrap">
-        <table class="b-table">
-          <thead><tr><th>Bounty</th><th>What was built</th><th>Category</th><th>Built by</th></tr></thead>
-          <tbody id="completed"></tbody>
-        </table>
-      </div>
-    </section>
-
-    <section class="b-section">
-      <h2>Open contribution bounties</h2>
-      <p class="b-sub">Highest priority first. To help with a claimed one, ask on Discord.</p>
-      <div class="b-table-wrap">
-        <table class="b-table">
-          <thead><tr><th>Bounty</th><th>What to build</th><th>Category</th><th>Status</th></tr></thead>
-          <tbody id="open"></tbody>
-        </table>
-      </div>
-      <p class="b-note">This page is rebuilt every night from PyHealth's <a href="https://github.com/sunlabuiuc/PyHealth/blob/master/bounty.yaml" target="_blank" rel="noopener">bounty.yaml</a> and the pull requests that claim bounties.</p>
     </section>
 
   </main>
@@ -341,6 +354,123 @@
       return out;
     }
 
+    const STATUS = {open: 'Open to claim', rest: 'Rest open to claim', claimed: 'Claimed', completed: 'Completed'};
+    const statusOf = b => b.credit ? 'completed' : b.claimed_by.length ? 'claimed' : b.partial ? 'rest' : 'open';
+
+    // Appends "@a (#1, #2), @b" to a node.
+    function credits(node, list) {
+      list.forEach((c, i) => {
+        node.append(i ? ', ' : '', ghLink(c.login));
+        if (c.prs.length) {
+          node.append(' (');
+          c.prs.forEach((n, j) => node.append(j ? ', ' : '', prLink(n)));
+          node.append(')');
+        }
+      });
+      return node;
+    }
+
+    function row(b, open) {
+      const s = statusOf(b);
+      const status = el('div', {class: 'b-claim' + (s === 'open' || s === 'rest' ? ' free' : '')});
+      if (s === 'completed') credits(status, b.credit).prepend('Completed by ');
+      else if (s === 'claimed') {
+        status.append(b.awaiting_status ? 'Merged, awaiting sign-off: ' : 'Claimed by ');
+        b.claimed_by.forEach((login, i) => status.append(i ? ', ' : '', ghLink(login)));
+      } else status.append(STATUS[s]);
+
+      const cat = b.category[0].toUpperCase() + b.category.slice(1);
+      const main = el('div');
+      if (b.description) {
+        const d = el('details', open ? {open: ''} : {}, el('summary', {}, b.title), description(b.description));
+        if (b.issue) {
+          d.append(el('div', {class: 'b-desc'},
+            el('a', {href: b.issue, target: '_blank', rel: 'noopener'}, 'Read the brief and join the discussion')));
+        }
+        if (b.partial) {
+          const note = el('div', {class: 'b-partial'});
+          if (b.partial.credit.length) note.append(credits(el('div', {}, 'Merged so far by '), b.partial.credit));
+          if (b.partial.done) note.append(el('div', {}, b.partial.done));
+          const left = el('ul', {class: 'b-remaining'});
+          b.partial.remaining.forEach(r => left.append(el('li', {}, r)));
+          note.append(el('div', {}, 'Still needed:'), left);
+          d.append(note);
+        }
+        main.append(d);
+      } else main.append(el('strong', {}, b.title));
+      main.append(el('div', {class: 'b-cat'}, `${cat}, priority ${b.priority}`));
+      return el('li', {id: `BTY-${b.id}`}, el('div', {class: 'b-id'}, `BTY-${b.id}`), main, status);
+    }
+
+    // The searchable list. Filters live in the URL, so a view can be shared;
+    // bounties.html#BTY-31 (the link the GitHub board uses) opens one bounty.
+    function showList(all) {
+      const PAGE = 12;
+      const form = document.getElementById('filters'), f = form.elements;
+      const list = document.getElementById('list'), more = document.getElementById('more');
+      let limit = PAGE;
+      all.forEach(b => {
+        b.text = [`bty-${b.id}`, b.title, b.description, b.category, ...(b.claimed_by || []),
+                  ...(b.credit || []).map(c => c.login)].join(' ').toLowerCase();
+      });
+      [...new Set(all.map(b => b.category))].sort().forEach(c =>
+        f.category.append(el('option', {value: c}, c[0].toUpperCase() + c.slice(1))));
+
+      function draw() {
+        const words = f.q.value.toLowerCase().split(/\s+/).filter(Boolean);
+        // "BTY-9" is that bounty, not BTY-90 too
+        const hit = (b, w) => /^bty-\d+$/.test(w) ? w === `bty-${b.id}` : b.text.includes(w);
+        const found = all.filter(b =>
+          (f.status.value === 'any' || statusOf(b) === f.status.value) &&
+          (!f.category.value || b.category === f.category.value) &&
+          (!f.priority.value || String(b.priority) === f.priority.value) &&
+          words.every(w => hit(b, w)));
+        list.replaceChildren(...found.slice(0, limit).map(b => row(b, found.length === 1)));
+        more.hidden = found.length <= limit;
+        document.getElementById('shown').textContent = found.length
+          ? `Showing ${Math.min(limit, found.length)} of ${found.length}`
+          : 'No bounties match. Set Status to Any, or reset the filters.';
+      }
+      function changed() {
+        limit = PAGE;
+        const query = new URLSearchParams();
+        for (const k of ['q', 'status', 'category', 'priority']) {
+          if (f[k].value && !(k === 'status' && f[k].value === 'open')) query.set(k, f[k].value);
+        }
+        history.replaceState(null, '', location.pathname + (String(query) ? `?${query}` : ''));
+        draw();
+      }
+      function fromHash() {
+        const id = /^#(BTY-\d+)$/i.exec(location.hash);
+        if (!id) return false;
+        form.reset();
+        f.q.value = id[1].toUpperCase();
+        f.status.value = 'any';
+        draw();
+        document.getElementById('find').scrollIntoView();
+        return true;
+      }
+      if (!fromHash()) {
+        const query = new URLSearchParams(location.search);
+        for (const k of ['q', 'status', 'category', 'priority']) {
+          if (!query.has(k)) continue;
+          f[k].value = query.get(k);
+          if (f[k].selectedIndex === -1) f[k].selectedIndex = 0;  // not one of the options
+        }
+        draw();
+      }
+      form.addEventListener('input', changed);
+      form.addEventListener('submit', e => e.preventDefault());
+      form.addEventListener('reset', () => setTimeout(changed));
+      more.addEventListener('click', () => {
+        const next = limit;
+        limit += PAGE;
+        draw();
+        list.children[next]?.querySelector('summary')?.focus();
+      });
+      window.addEventListener('hashchange', fromHash);
+    }
+
     fetch('data/bounties.json').then(r => r.json()).then(data => {
       document.querySelectorAll('[data-count]').forEach(n => {
         n.textContent = data.counts[n.dataset.count];
@@ -360,79 +490,10 @@
         a.append(img, el('strong', {}, p.login), el('span', {}, tally(p)));
         people.append(a);
       });
-      const done = document.getElementById('completed');
-      data.completed.forEach(b => {
-        const credit = el('td', {class: 'b-credit'});
-        b.credit.forEach((c, i) => {
-          if (i) credit.append(', ');
-          credit.append(ghLink(c.login));
-          if (c.prs.length) {
-            credit.append(' (');
-            c.prs.forEach((n, j) => { if (j) credit.append(', '); credit.append(prLink(n)); });
-            credit.append(')');
-          }
-        });
-        done.append(el('tr', {}, el('td', {class: 'b-id'}, `BTY-${b.id}`),
-                       el('td', {}, b.title), el('td', {class: 'b-cat'}, b.category), credit));
-      });
-      const research = document.getElementById('research');
-      const status = b => {
-        const td = el('td', {class: 'b-claim' + (b.status === 'open' ? ' free' : '')});
-        if (b.status === 'completed') td.append('completed');
-        else if (b.status === 'claimed') {
-          td.append('claimed by ');
-          b.claimed_by.forEach((login, i) => { if (i) td.append(', '); td.append(ghLink(login)); });
-        } else td.append('open to claim');
-        return td;
-      };
-      (data.research || []).forEach(g => {
-        const head = el('th', {colspan: 4}, `RQ${g.rq}: ${g.question} (owner: ${g.owner})`);
-        if (g.card_url) head.append(el('a', {href: g.card_url, target: '_blank', rel: 'noopener'}, 'RQ card'));
-        research.append(el('tr', {}, head));
-        const rows = [...g.lead.map(b => [b, `Main, step ${b.step} of ${b.steps}`]), ...g.subs.map(b => [b, 'Smaller bounty'])];
-        rows.forEach(([b, role]) => {
-          research.append(el('tr', {}, el('td', {class: 'b-id'}, `BTY-${b.id}`),
-                             el('td', {}, el('strong', {}, b.title), description(b.description)),
-                             el('td', {class: 'b-role'}, role), status(b)));
-        });
-      });
-      const open = document.getElementById('open');
-      data.open.filter(b => b.category !== 'research').forEach(b => {
-        const status = el('td', {class: 'b-claim' + (b.claimed_by.length ? '' : ' free')});
-        if (b.claimed_by.length) {
-          status.append(b.awaiting_status ? 'merged, awaiting sign-off: ' : 'claimed by ');
-          b.claimed_by.forEach((login, i) => { if (i) status.append(', '); status.append(ghLink(login)); });
-        } else {
-          status.append(b.partial ? 'rest open to claim' : 'open to claim');
-        }
-        const what = el('td', {}, el('strong', {}, b.title), description(b.description));
-        if (b.partial) {
-          // "Merged so far by @a (#1), @b (#2)." then the remaining work as a list
-          const note = el('div', {class: 'b-partial'}, 'Merged so far ');
-          if (b.partial.credit.length) {
-            note.append('by ');
-            b.partial.credit.forEach((c, i) => {
-              if (i) note.append(', ');
-              note.append(ghLink(c.login), ' (');
-              c.prs.forEach((n, j) => { if (j) note.append(', '); note.append(prLink(n)); });
-              note.append(')');
-            });
-          } else {
-            note.append('in ');
-            b.partial.prs.forEach((n, j) => { if (j) note.append(', '); note.append(prLink(n)); });
-          }
-          note.append(b.partial.done ? `: ${b.partial.done}` : '.');
-          const left = el('ul', {class: 'b-remaining'});
-          b.partial.remaining.forEach(r => left.append(el('li', {}, r)));
-          note.append(el('div', {}, 'Still needed:'), left);
-          what.append(note);
-        }
-        open.append(el('tr', {}, el('td', {class: 'b-id'}, `BTY-${b.id}`), what,
-                       el('td', {class: 'b-cat'}, b.category), status));
-      });
+      showList([...data.open, ...data.completed]);
     }).catch(() => {
-      document.getElementById('open').append(el('tr', {}, el('td', {colspan: 4},
-        'Could not load data/bounties.json. See the bounty board on GitHub.')));
+      document.getElementById('shown').textContent =
+        'Could not load the bounties. See the bounty board on GitHub.';
     });
   </script>
 </body>
