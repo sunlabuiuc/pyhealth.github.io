@@ -272,6 +272,12 @@
     "access": "open",
     "access_note": "Access (CC BY 4.0), no credentials required"
   },
+  "TMED2Dataset": {
+    "label": "TMED2",
+    "modality": "ehr",
+    "description": "Group deidentified TMED-2 PNG frames by study and patient.",
+    "snippet": "from pyhealth.datasets import TMED2Dataset\ndataset = TMED2Dataset(\n    root=\"data/tmed2/\",\n    metadata_dir=\"data/tmed2/\",\n    cache_dir=\"data/tmed2/\",\n)"
+  },
   "CardiologyDataset": {
     "label": "Cardiology",
     "access": "open",
@@ -741,5 +747,26 @@
     "source_url": "https://openneuro.org/datasets/ds004080",
     "access": "open",
     "access_note": "CC0 license"
+  },
+  "MedLingoDataset": {
+    "label": "MedLingo",
+    "modality": "other",
+    "description": "MedLingo: clinical jargon from MIMIC-IV notes in minimal context.",
+    "snippet": "from pyhealth.datasets import MedLingoDataset\ndataset = MedLingoDataset(\n    root=\"data/medlingo/\",\n)",
+    "source_url": "https://github.com/Flora-jia-jfr/diagnosing_our_datasets",
+    "access": "open",
+    "access_note": "Download, no MIMIC credentialing needed"
+  },
+  "MedModMIMIC4Dataset": {
+    "label": "MedModMIMIC4",
+    "modality": "other",
+    "description": "``MIMIC4Dataset`` with the v1.0 config, the tables the task reads, and the row filters above.",
+    "snippet": "from pyhealth.datasets import MedModMIMIC4Dataset\ndataset = MedModMIMIC4Dataset(\n    ehr_root=\"data/medmodmimic4/\",\n    cxr_root=\"data/medmodmimic4/\",\n)"
+  },
+  "TADPOLEDataset": {
+    "label": "TADPOLE",
+    "modality": "other",
+    "description": "TADPOLE / ADNI longitudinal dataset for Alzheimer's disease progression.",
+    "snippet": "from pyhealth.datasets import TADPOLEDataset\ndataset = TADPOLEDataset(\n    root=\"data/tadpole/\",\n)"
   }
 }
