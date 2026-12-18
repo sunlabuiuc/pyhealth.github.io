@@ -6845,5 +6845,94 @@
         "ehr"
       ]
     }
+  },
+  {
+    "class_name": "CMMDMalignancyClassification",
+    "display_name": "CMMD Malignancy Classification",
+    "display_class": null,
+    "task_name": "CMMDMalignancyClassification",
+    "description": "Classify CMMD mammograms as malignant (1) or benign (0).",
+    "datasets": [],
+    "input_schema": {
+      "image": "dicom"
+    },
+    "output_schema": {
+      "malignant": "binary"
+    },
+    "output_type": "binary",
+    "modality": [
+      "image"
+    ],
+    "source_file": "pyhealth/tasks/cmmd_classification.py",
+    "dataset_classes": [
+      "CMMDDataset"
+    ],
+    "colab_url": null,
+    "docs_url": null,
+    "example_url": null,
+    "inferred": {
+      "output_type": "binary",
+      "modality": [
+        "image"
+      ]
+    }
+  },
+  {
+    "class_name": "CMMDSubtypeClassification",
+    "display_name": "CMMD Subtype Classification",
+    "display_class": null,
+    "task_name": "CMMDSubtypeClassification",
+    "description": "Classify the molecular subtype of a malignant CMMD mammogram.",
+    "datasets": [],
+    "input_schema": {
+      "image": "dicom"
+    },
+    "output_schema": {
+      "subtype": "multiclass"
+    },
+    "output_type": "multiclass",
+    "modality": [
+      "image"
+    ],
+    "source_file": "pyhealth/tasks/cmmd_subtype_classification.py",
+    "dataset_classes": [
+      "CMMDDataset"
+    ],
+    "colab_url": null,
+    "docs_url": null,
+    "example_url": null,
+    "inferred": {
+      "output_type": "multiclass",
+      "modality": [
+        "image"
+      ]
+    }
+  },
+  {
+    "class_name": "ISIC2020Embeddings",
+    "display_name": "ISIC2020 Embeddings",
+    "display_class": null,
+    "task_name": "ISIC2020Embeddings",
+    "description": "Classify lesions using cached features from a frozen encoder.",
+    "datasets": [],
+    "input_schema": {
+      "embedding": "tensor"
+    },
+    "output_schema": {
+      "malignant": "binary"
+    },
+    "output_type": "binary",
+    "modality": [],
+    "source_file": "pyhealth/tasks/isic2020_embeddings.py",
+    "dataset_classes": [
+      "ISIC2020Dataset"
+    ],
+    "colab_url": null,
+    "docs_url": null,
+    "example_url": null,
+    "inferred": {
+      "output_type": "binary",
+      "modality": []
+    }
   }
 ]

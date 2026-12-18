@@ -302,9 +302,13 @@
           "title": "RQ4 lead, step 2 of 3: trivial-baseline suite",
           "priority": 2,
           "description": "Add trivial baselines as ModelBenchmark models (sequence length, number of visits or codes, time since admission, demographics-only logistic regression), generalizing the length-only baseline in examples/joint_seq_image_physionet2019_sepsis.py, and run them on every leaderboard task. Main bounty (path to first authorship). Done when the PR merges and you post a write-up on Discord; claims lapse after 21 days. Authorship and sign-off rules:",
-          "status": "open",
-          "claimed_by": [],
-          "prs": [],
+          "status": "claimed",
+          "claimed_by": [
+            "Jyx0208"
+          ],
+          "prs": [
+            1896
+          ],
           "role": "lead",
           "step": 2,
           "steps": 3,
@@ -664,7 +668,7 @@
   ],
   "counts": {
     "open": 81,
-    "claimed": 13,
+    "claimed": 14,
     "completed": 43,
     "partial": 25,
     "contributors": 33
@@ -1413,8 +1417,12 @@
       "category": "research",
       "priority": 2,
       "description": "Add trivial baselines as ModelBenchmark models (sequence length, number of visits or codes, time since admission, demographics-only logistic regression), generalizing the length-only baseline in examples/joint_seq_image_physionet2019_sepsis.py, and run them on every leaderboard task. Main bounty (path to first authorship). Done when the PR merges and you post a write-up on Discord; claims lapse after 21 days. Authorship and sign-off rules: [RQ4 card](https://pyhealth.readthedocs.io/en/latest/research/rq4_trustworthy_benchmarks.html)",
-      "claimed_by": [],
-      "prs": []
+      "claimed_by": [
+        "Jyx0208"
+      ],
+      "prs": [
+        1896
+      ]
     },
     {
       "id": 98,

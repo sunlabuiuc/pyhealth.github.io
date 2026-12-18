@@ -768,5 +768,11 @@
     "modality": "other",
     "description": "TADPOLE / ADNI longitudinal dataset for Alzheimer's disease progression.",
     "snippet": "from pyhealth.datasets import TADPOLEDataset\ndataset = TADPOLEDataset(\n    root=\"data/tadpole/\",\n)"
+  },
+  "CMMDDataset": {
+    "label": "CMMD",
+    "modality": "other",
+    "description": "CMMD: The Chinese Mammography Database.",
+    "snippet": "from pyhealth.datasets import CMMDDataset\ndataset = CMMDDataset(\n    root=\"data/cmmd/\",\n)"
   }
 }
