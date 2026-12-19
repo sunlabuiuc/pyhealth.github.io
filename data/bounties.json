@@ -12,9 +12,13 @@
           "title": "RQ1 lead, step 1 of 3: foundation models and task views in ModelBenchmark",
           "priority": 1,
           "description": "RQ: do EHR foundation models (CLMBR and HFEHRFoundationModel, frozen and finetuned; LLMEHREncoder, frozen) beat specialized models (RNN_V2, Transformer, RETAIN, StageNet) and feature-engineered models from pyhealth.autoimprove, and when? This step: let pyhealth.benchmarks.ModelBenchmark run foundation-model entries and pick each model's task view. Depends on the task views PR (#1590). Main bounty (path to first authorship). Done when the PR merges and you post a write-up on Discord; claims lapse after 21 days. Authorship and sign-off rules:",
-          "status": "open",
-          "claimed_by": [],
-          "prs": [],
+          "status": "claimed",
+          "claimed_by": [
+            "qvo-wm"
+          ],
+          "prs": [
+            1900
+          ],
           "role": "lead",
           "step": 1,
           "steps": 3,
@@ -158,9 +162,13 @@
           "title": "RQ2: planted-signal benchmark with ground-truth features",
           "priority": 2,
           "description": "Build a synthetic EHR task whose label comes from known features and add a feature-recovery metric (precision and recall at k). Earns co-authorship. Done when the PR merges and you post a write-up on Discord; claims lapse after 21 days. Authorship and sign-off rules:",
-          "status": "open",
-          "claimed_by": [],
-          "prs": [],
+          "status": "claimed",
+          "claimed_by": [
+            "ZHAOoops"
+          ],
+          "prs": [
+            1903
+          ],
           "role": "sub",
           "work": "planted-signal benchmark with ground-truth features"
         },
@@ -345,9 +353,13 @@
           "title": "RQ4: robustness to missing history",
           "priority": 2,
           "description": "Turn masked_history_batches (pyhealth/benchmarks/robustness.py) into a protocol that scores each model with 10 to 50% of each patient's history removed. Earns co-authorship. Done when the PR merges and you post a write-up on Discord; claims lapse after 21 days. Authorship and sign-off rules:",
-          "status": "open",
-          "claimed_by": [],
-          "prs": [],
+          "status": "claimed",
+          "claimed_by": [
+            "ZHAOoops"
+          ],
+          "prs": [
+            1905
+          ],
           "role": "sub",
           "work": "robustness to missing history"
         },
@@ -401,9 +413,13 @@
           "title": "RQ5 lead, step 1 of 2: shared reproduction protocol",
           "priority": 1,
           "description": "RQ: run under one shared protocol, do the models ported through bounties reproduce their papers' results and beat simple baselines? This checks our bounty process, not the people who built the ports, and everyone whose port is studied is invited as a co-author. This step: a per-port YAML format (paper dataset, task, metric and reported value, with citation) and a ModelBenchmark runner that scores the port and a simple baseline. Main bounty (path to first authorship). Done when the PR merges and you post a write-up on Discord; claims lapse after 21 days. Authorship and sign-off rules:",
-          "status": "open",
-          "claimed_by": [],
-          "prs": [],
+          "status": "claimed",
+          "claimed_by": [
+            "lee-leonardo"
+          ],
+          "prs": [
+            1898
+          ],
           "role": "lead",
           "step": 1,
           "steps": 2,
@@ -481,9 +497,13 @@
           "title": "RQ6 lead, step 1 of 2: clinical scores as benchmark models",
           "priority": 1,
           "description": "RQ: where clinicians already use a validated bedside score (pediatric appendicitis, pediatric head trauma, early warning of deterioration, rebound hyperbilirubinemia in newborns), do learned models beat the score, by how much, and for which patients? This step: let published scores run in pyhealth.benchmarks.ModelBenchmark as rule-based models, with the same splits, seeds and metrics as learned models. Each score cites its source and is unit-tested against the published worked examples. Main bounty (path to first authorship). Done when the PR merges and you post a write-up on Discord; claims lapse after 21 days. Authorship and sign-off rules:",
-          "status": "open",
-          "claimed_by": [],
-          "prs": [],
+          "status": "claimed",
+          "claimed_by": [
+            "Aditya-galaxy"
+          ],
+          "prs": [
+            1901
+          ],
           "role": "lead",
           "step": 1,
           "steps": 2,
@@ -509,9 +529,13 @@
           "title": "RQ6: pediatric appendicitis: scores vs. learned models",
           "priority": 2,
           "description": "Add a dataset class and task for the public Regensburg Pediatric Appendicitis dataset (UCI 938; diagnosis, management and severity labels). Compare the Alvarado score and the Pediatric Appendicitis Score, both recorded in the data, with tabular models, then add the ultrasound images as a second modality. [dataset](https://archive.ics.uci.edu/dataset/938/regensburg+pediatric+appendicitis) Earns co-authorship. Done when the PR merges and you post a write-up on Discord; claims lapse after 21 days. Authorship and sign-off rules:",
-          "status": "open",
-          "claimed_by": [],
-          "prs": [],
+          "status": "claimed",
+          "claimed_by": [
+            "ZHAOoops"
+          ],
+          "prs": [
+            1904
+          ],
           "role": "sub",
           "work": "pediatric appendicitis: scores vs. learned models"
         },
@@ -668,7 +692,7 @@
   ],
   "counts": {
     "open": 81,
-    "claimed": 14,
+    "claimed": 21,
     "completed": 43,
     "partial": 25,
     "contributors": 33
@@ -991,6 +1015,7 @@
       "claimed_by": [
         "PatthamonCharaschimpleekul"
       ],
+      "awaiting_status": true,
       "prs": [
         1873
       ]
@@ -1124,8 +1149,12 @@
       "category": "research",
       "priority": 1,
       "description": "RQ: do EHR foundation models (CLMBR and HFEHRFoundationModel, frozen and finetuned; LLMEHREncoder, frozen) beat specialized models (RNN_V2, Transformer, RETAIN, StageNet) and feature-engineered models from pyhealth.autoimprove, and when? This step: let pyhealth.benchmarks.ModelBenchmark run foundation-model entries and pick each model's task view. Depends on the task views PR (#1590). Main bounty (path to first authorship). Done when the PR merges and you post a write-up on Discord; claims lapse after 21 days. Authorship and sign-off rules: [RQ1 card](https://pyhealth.readthedocs.io/en/latest/research/rq1_foundation_models.html)",
-      "claimed_by": [],
-      "prs": []
+      "claimed_by": [
+        "qvo-wm"
+      ],
+      "prs": [
+        1900
+      ]
     },
     {
       "id": 84,
@@ -1172,8 +1201,12 @@
       "category": "research",
       "priority": 1,
       "description": "RQ: run under one shared protocol, do the models ported through bounties reproduce their papers' results and beat simple baselines? This checks our bounty process, not the people who built the ports, and everyone whose port is studied is invited as a co-author. This step: a per-port YAML format (paper dataset, task, metric and reported value, with citation) and a ModelBenchmark runner that scores the port and a simple baseline. Main bounty (path to first authorship). Done when the PR merges and you post a write-up on Discord; claims lapse after 21 days. Authorship and sign-off rules: [RQ5 card](https://pyhealth.readthedocs.io/en/latest/research/rq5_port_reproducibility.html)",
-      "claimed_by": [],
-      "prs": []
+      "claimed_by": [
+        "lee-leonardo"
+      ],
+      "prs": [
+        1898
+      ]
     },
     {
       "id": 110,
@@ -1181,8 +1214,12 @@
       "category": "research",
       "priority": 1,
       "description": "RQ: where clinicians already use a validated bedside score (pediatric appendicitis, pediatric head trauma, early warning of deterioration, rebound hyperbilirubinemia in newborns), do learned models beat the score, by how much, and for which patients? This step: let published scores run in pyhealth.benchmarks.ModelBenchmark as rule-based models, with the same splits, seeds and metrics as learned models. Each score cites its source and is unit-tested against the published worked examples. Main bounty (path to first authorship). Done when the PR merges and you post a write-up on Discord; claims lapse after 21 days. Authorship and sign-off rules: [RQ6 card](https://pyhealth.readthedocs.io/en/latest/research/rq6_clinical_scores.html)",
-      "claimed_by": [],
-      "prs": []
+      "claimed_by": [
+        "Aditya-galaxy"
+      ],
+      "prs": [
+        1901
+      ]
     },
     {
       "id": 116,
@@ -1354,8 +1391,12 @@
       "category": "research",
       "priority": 2,
       "description": "Build a synthetic EHR task whose label comes from known features and add a feature-recovery metric (precision and recall at k). Earns co-authorship. Done when the PR merges and you post a write-up on Discord; claims lapse after 21 days. Authorship and sign-off rules: [RQ2 card](https://pyhealth.readthedocs.io/en/latest/research/rq2_llm_interpreters.html)",
-      "claimed_by": [],
-      "prs": []
+      "claimed_by": [
+        "ZHAOoops"
+      ],
+      "prs": [
+        1903
+      ]
     },
     {
       "id": 88,
@@ -1448,8 +1489,12 @@
       "category": "research",
       "priority": 2,
       "description": "Turn masked_history_batches (pyhealth/benchmarks/robustness.py) into a protocol that scores each model with 10 to 50% of each patient's history removed. Earns co-authorship. Done when the PR merges and you post a write-up on Discord; claims lapse after 21 days. Authorship and sign-off rules: [RQ4 card](https://pyhealth.readthedocs.io/en/latest/research/rq4_trustworthy_benchmarks.html)",
-      "claimed_by": [],
-      "prs": []
+      "claimed_by": [
+        "ZHAOoops"
+      ],
+      "prs": [
+        1905
+      ]
     },
     {
       "id": 101,
@@ -1525,8 +1570,12 @@
       "category": "research",
       "priority": 2,
       "description": "Add a dataset class and task for the public Regensburg Pediatric Appendicitis dataset (UCI 938; diagnosis, management and severity labels). Compare the Alvarado score and the Pediatric Appendicitis Score, both recorded in the data, with tabular models, then add the ultrasound images as a second modality. [dataset](https://archive.ics.uci.edu/dataset/938/regensburg+pediatric+appendicitis) Earns co-authorship. Done when the PR merges and you post a write-up on Discord; claims lapse after 21 days. Authorship and sign-off rules: [RQ6 card](https://pyhealth.readthedocs.io/en/latest/research/rq6_clinical_scores.html)",
-      "claimed_by": [],
-      "prs": []
+      "claimed_by": [
+        "ZHAOoops"
+      ],
+      "prs": [
+        1904
+      ]
     },
     {
       "id": 114,
@@ -1897,8 +1946,12 @@
           }
         ]
       },
-      "claimed_by": [],
-      "prs": []
+      "claimed_by": [
+        "lee-leonardo"
+      ],
+      "prs": [
+        1902
+      ]
     },
     {
       "id": 76,

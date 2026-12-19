@@ -6934,5 +6934,35 @@
       "output_type": "binary",
       "modality": []
     }
+  },
+  {
+    "class_name": "MedNLIClassification",
+    "display_name": "Med NLI Classification",
+    "display_class": null,
+    "task_name": "MedNLIClassification",
+    "description": "One sample per MedNLI pair: premise + hypothesis -> 3-way label.",
+    "datasets": [],
+    "input_schema": {
+      "premise": "text",
+      "hypothesis": "text"
+    },
+    "output_schema": {
+      "label": "multiclass"
+    },
+    "output_type": "multiclass",
+    "modality": [
+      "text"
+    ],
+    "source_file": "pyhealth/tasks/mednli_classification.py",
+    "dataset_classes": [],
+    "colab_url": null,
+    "docs_url": null,
+    "example_url": null,
+    "inferred": {
+      "output_type": "multiclass",
+      "modality": [
+        "text"
+      ]
+    }
   }
 ]

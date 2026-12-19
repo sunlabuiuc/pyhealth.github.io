@@ -606,6 +606,12 @@
     "description": "Kaggle medical transcriptions dataset with 5K+ clinical notes across 40 specialties for specialty classification and NLP tasks.",
     "snippet": "from pyhealth.datasets import MedicalTranscriptionsDataset\ndataset = MedicalTranscriptionsDataset(\n    root=\"data/medical_transcriptions/\",\n)"
   },
+  "MedNLIDataset": {
+    "label": "MedNLI",
+    "modality": "text",
+    "description": "MedNLI v1.0.0, sentence pairs from clinical notes labeled entailment, contradiction or neutral. You need credentialed PhysioNet access to download it: https://physionet.org/content/mednli/1.0.0/",
+    "snippet": "from pyhealth.datasets import MedNLIDataset\ndataset = MedNLIDataset(\n    root=\"data/mednli/\",\n)"
+  },
   "MSDSegmentationDataset": {
     "label": "MSD",
     "access": "open",
