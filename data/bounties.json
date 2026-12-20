@@ -514,9 +514,13 @@
           "title": "RQ6 lead, step 2 of 2: main analysis",
           "priority": 2,
           "description": "Add one command that builds the paper's main table and figure from result.json files: score vs. best learned model per task, with AUROC and AUPRC (bootstrap CIs), sensitivity and specificity at the score's published cutoff, net benefit (pyhealth.metrics.clinical.net_benefit) and results by age group and sex. Main bounty (path to first authorship). Done when the PR merges and you post a write-up on Discord; claims lapse after 21 days. Authorship and sign-off rules:",
-          "status": "open",
-          "claimed_by": [],
-          "prs": [],
+          "status": "claimed",
+          "claimed_by": [
+            "Aditya-galaxy"
+          ],
+          "prs": [
+            1907
+          ],
           "role": "lead",
           "step": 2,
           "steps": 2,
@@ -681,9 +685,13 @@
           "title": "RQ7: retinopathy of prematurity from fundus images",
           "priority": 3,
           "description": "Build it as a revamped PyHealth task on task views (#1590): one task definition, with a view per model family (code sequences, dense time series, notes or images), on the RQ7 prediction-window pattern. Add dataset classes for public retinopathy of prematurity fundus datasets (for example FARFUM-RoP, and Timkovič et al., Scientific Data 2024) and tasks for plus disease and ROP stage; train on one dataset and test on the other to measure transfer across cameras and sites. Earns co-authorship. Done when the PR merges and you post a write-up on Discord; claims lapse after 21 days. Authorship and sign-off rules:",
-          "status": "open",
-          "claimed_by": [],
-          "prs": [],
+          "status": "claimed",
+          "claimed_by": [
+            "PatthamonCharaschimpleekul"
+          ],
+          "prs": [
+            1906
+          ],
           "role": "sub",
           "work": "retinopathy of prematurity from fundus images"
         }
@@ -692,7 +700,7 @@
   ],
   "counts": {
     "open": 81,
-    "claimed": 21,
+    "claimed": 22,
     "completed": 43,
     "partial": 25,
     "contributors": 33
@@ -1561,8 +1569,12 @@
       "category": "research",
       "priority": 2,
       "description": "Add one command that builds the paper's main table and figure from result.json files: score vs. best learned model per task, with AUROC and AUPRC (bootstrap CIs), sensitivity and specificity at the score's published cutoff, net benefit (pyhealth.metrics.clinical.net_benefit) and results by age group and sex. Main bounty (path to first authorship). Done when the PR merges and you post a write-up on Discord; claims lapse after 21 days. Authorship and sign-off rules: [RQ6 card](https://pyhealth.readthedocs.io/en/latest/research/rq6_clinical_scores.html)",
-      "claimed_by": [],
-      "prs": []
+      "claimed_by": [
+        "Aditya-galaxy"
+      ],
+      "prs": [
+        1907
+      ]
     },
     {
       "id": 112,
@@ -1796,8 +1808,12 @@
       "category": "research",
       "priority": 3,
       "description": "Build it as a revamped PyHealth task on task views (#1590): one task definition, with a view per model family (code sequences, dense time series, notes or images), on the RQ7 prediction-window pattern. Add dataset classes for public retinopathy of prematurity fundus datasets (for example FARFUM-RoP, and Timkovič et al., Scientific Data 2024) and tasks for plus disease and ROP stage; train on one dataset and test on the other to measure transfer across cameras and sites. Earns co-authorship. Done when the PR merges and you post a write-up on Discord; claims lapse after 21 days. Authorship and sign-off rules: [RQ7 card](https://pyhealth.readthedocs.io/en/latest/research/rq7_clinical_tasks.html)",
-      "claimed_by": [],
-      "prs": []
+      "claimed_by": [
+        "PatthamonCharaschimpleekul"
+      ],
+      "prs": [
+        1906
+      ]
     },
     {
       "id": 70,
@@ -1865,7 +1881,8 @@
       "description": "Add the time-aware attention and sequence model baselines together with the ICU readmission benchmark on MIMIC-III. [code](https://github.com/sebbarb/time_aware_attention)",
       "partial": {
         "prs": [
-          1812
+          1812,
+          1813
         ],
         "done": "",
         "remaining": [
@@ -1877,17 +1894,14 @@
           {
             "login": "by-naim",
             "prs": [
-              1812
+              1812,
+              1813
             ]
           }
         ]
       },
-      "claimed_by": [
-        "by-naim"
-      ],
-      "prs": [
-        1813
-      ]
+      "claimed_by": [],
+      "prs": []
     },
     {
       "id": 74,
