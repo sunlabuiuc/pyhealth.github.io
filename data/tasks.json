@@ -6964,5 +6964,114 @@
         "text"
       ]
     }
+  },
+  {
+    "class_name": "PTBXLBinaryClassification",
+    "display_name": "PTBXL Binary Classification",
+    "display_class": null,
+    "task_name": "PTBXLBinaryClassification",
+    "description": "Binary detection of one diagnostic superclass on PTB-XL ECGs.",
+    "datasets": [],
+    "input_schema": {
+      "signal": "tensor"
+    },
+    "output_schema": {
+      "label": "binary"
+    },
+    "output_type": "binary",
+    "modality": [],
+    "source_file": "pyhealth/tasks/ptbxl_binary_classification.py",
+    "dataset_classes": [],
+    "colab_url": null,
+    "docs_url": null,
+    "example_url": null,
+    "inferred": {
+      "output_type": "binary",
+      "modality": []
+    }
+  },
+  {
+    "class_name": "PediatricAppendicitisTask",
+    "display_name": "Pediatric Appendicitis Task",
+    "display_class": null,
+    "task_name": "PediatricAppendicitisTask",
+    "description": "Pediatric appendicitis diagnosis, management and severity prediction.",
+    "datasets": [],
+    "input_schema": {
+      "features": "tensor"
+    },
+    "output_schema": {
+      "label": "binary"
+    },
+    "output_type": "binary",
+    "modality": [],
+    "source_file": "pyhealth/tasks/regensburg_pediatric_appendicitis.py",
+    "dataset_classes": [
+      "RegensburgPediatricAppendicitisDataset"
+    ],
+    "colab_url": null,
+    "docs_url": null,
+    "example_url": null,
+    "inferred": {
+      "output_type": "binary",
+      "modality": []
+    }
+  },
+  {
+    "class_name": "PlantedSignalTask",
+    "display_name": "Planted Signal Task",
+    "display_class": null,
+    "task_name": "PlantedSignalTask",
+    "description": "Planted-signal binary task with ground-truth feature masks (RQ2).",
+    "datasets": [],
+    "input_schema": {
+      "codes": "sequence"
+    },
+    "output_schema": {
+      "label": "binary"
+    },
+    "output_type": "binary",
+    "modality": [
+      "ehr"
+    ],
+    "source_file": "pyhealth/tasks/planted_signal.py",
+    "dataset_classes": [],
+    "colab_url": null,
+    "docs_url": null,
+    "example_url": null,
+    "inferred": {
+      "output_type": "binary",
+      "modality": [
+        "ehr"
+      ]
+    }
+  },
+  {
+    "class_name": "SleepApneaDetection",
+    "display_name": "Sleep Apnea Detection",
+    "display_class": null,
+    "task_name": "SleepApneaDetection",
+    "description": "Sleep apnea detection on 30 second windows of a sleep study.",
+    "datasets": [],
+    "input_schema": {
+      "signal": "tensor"
+    },
+    "output_schema": {
+      "label": "binary"
+    },
+    "output_type": "binary",
+    "modality": [],
+    "source_file": "pyhealth/tasks/sleep_apnea_detection.py",
+    "dataset_classes": [
+      "CHATDataset",
+      "NCHSleepDataset"
+    ],
+    "colab_url": null,
+    "docs_url": null,
+    "example_url": null,
+    "inferred": {
+      "output_type": "binary",
+      "modality": []
+    }
   }
 ]

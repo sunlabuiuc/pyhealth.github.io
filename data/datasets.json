@@ -478,6 +478,24 @@
     "access": "open",
     "access_note": "``dataset_description.json`` of releases 1, 5 and 11 states the CC-BY-SA 4.0 license"
   },
+  "CHATDataset": {
+    "label": "CHAT",
+    "modality": "signal",
+    "description": "CHAT: Childhood Adenotonsillectomy Trial sleep studies (NSRR ``chat``).",
+    "snippet": "from pyhealth.datasets import CHATDataset\ndataset = CHATDataset(\n    root=\"data/chat/\",\n)",
+    "source_url": "https://sleepdata.org/datasets/chat",
+    "access": "restricted",
+    "access_note": "Create an NSRR account and submit a data access request on the dataset page; approval is manual"
+  },
+  "NCHSleepDataset": {
+    "label": "NCHSleep",
+    "modality": "signal",
+    "description": "NCH Sleep DataBank: pediatric sleep studies (NSRR ``nchsdb``).",
+    "snippet": "from pyhealth.datasets import NCHSleepDataset\ndataset = NCHSleepDataset(\n    root=\"data/nchsleep/\",\n)",
+    "source_url": "https://sleepdata.org/datasets/nchsdb",
+    "access": "restricted",
+    "access_note": "Create an NSRR account and submit a data access request on the dataset page; approval is manual"
+  },
   "COVID19CXRDataset": {
     "label": "COVID19-CXR",
     "access": "open",
@@ -780,5 +798,14 @@
     "modality": "other",
     "description": "CMMD: The Chinese Mammography Database.",
     "snippet": "from pyhealth.datasets import CMMDDataset\ndataset = CMMDDataset(\n    root=\"data/cmmd/\",\n)"
+  },
+  "RegensburgPediatricAppendicitisDataset": {
+    "label": "RegensburgPediatricAppendicitis",
+    "modality": "other",
+    "description": "Regensburg Pediatric Appendicitis clinical + ultrasound dataset (UCI 938).",
+    "snippet": "from pyhealth.datasets import RegensburgPediatricAppendicitisDataset\ndataset = RegensburgPediatricAppendicitisDataset(\n    root=\"data/regensburgpediatricappendicitis/\",\n)",
+    "source_url": "https://archive.ics.uci.edu/dataset/938/regensburg+pediatric+appendicitis",
+    "access": "open",
+    "access_note": "Public release; no account or data-use agreement"
   }
 }
