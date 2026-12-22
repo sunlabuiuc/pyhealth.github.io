@@ -7060,7 +7060,9 @@
       "label": "binary"
     },
     "output_type": "binary",
-    "modality": [],
+    "modality": [
+      "signal"
+    ],
     "source_file": "pyhealth/tasks/sleep_apnea_detection.py",
     "dataset_classes": [
       "CHATDataset",
@@ -7071,7 +7073,9 @@
     "example_url": null,
     "inferred": {
       "output_type": "binary",
-      "modality": []
+      "modality": [
+        "signal"
+      ]
     }
   }
 ]

@@ -151,9 +151,13 @@
           "title": "RQ2 lead, step 3 of 3: tool ablations and main analysis",
           "priority": 2,
           "description": "Rerun the benchmark with each tool removed from the agent and add one command that builds the paper's main table. Main bounty (path to first authorship). Done when the PR merges and you post a write-up on Discord; claims lapse after 21 days. Authorship and sign-off rules:",
-          "status": "open",
-          "claimed_by": [],
-          "prs": [],
+          "status": "claimed",
+          "claimed_by": [
+            "jweihe"
+          ],
+          "prs": [
+            1918
+          ],
           "role": "lead",
           "step": 3,
           "steps": 3,
@@ -712,7 +716,7 @@
   ],
   "counts": {
     "open": 81,
-    "claimed": 25,
+    "claimed": 26,
     "completed": 43,
     "partial": 25,
     "contributors": 33
@@ -1408,8 +1412,12 @@
       "category": "research",
       "priority": 2,
       "description": "Rerun the benchmark with each tool removed from the agent and add one command that builds the paper's main table. Main bounty (path to first authorship). Done when the PR merges and you post a write-up on Discord; claims lapse after 21 days. Authorship and sign-off rules: [RQ2 card](https://pyhealth.readthedocs.io/en/latest/research/rq2_llm_interpreters.html)",
-      "claimed_by": [],
-      "prs": []
+      "claimed_by": [
+        "jweihe"
+      ],
+      "prs": [
+        1918
+      ]
     },
     {
       "id": 87,
