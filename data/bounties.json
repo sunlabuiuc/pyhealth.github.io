@@ -87,9 +87,13 @@
           "title": "RQ1: foundation-model vocabulary coverage and embedding caching",
           "priority": 3,
           "description": "Report the share of each task's codes each foundation model's tokenizer maps, and reuse frozen embeddings across seeds and training fractions. Earns co-authorship. Done when the PR merges and you post a write-up on Discord; claims lapse after 21 days. Authorship and sign-off rules:",
-          "status": "open",
-          "claimed_by": [],
-          "prs": [],
+          "status": "claimed",
+          "claimed_by": [
+            "ZhaojieC"
+          ],
+          "prs": [
+            1925
+          ],
           "role": "sub",
           "work": "foundation-model vocabulary coverage and embedding caching"
         },
@@ -98,9 +102,13 @@
           "title": "RQ1: MOTOR foundation model",
           "priority": 4,
           "description": "Add MOTOR on the EHRFoundationModelBase pattern (frozen and finetune modes). [paper](https://arxiv.org/abs/2301.03150) Earns co-authorship. Done when the PR merges and you post a write-up on Discord; claims lapse after 21 days. Authorship and sign-off rules:",
-          "status": "open",
-          "claimed_by": [],
-          "prs": [],
+          "status": "claimed",
+          "claimed_by": [
+            "Hoyant-Su"
+          ],
+          "prs": [
+            1929
+          ],
           "role": "sub",
           "work": "MOTOR foundation model"
         }
@@ -200,9 +208,13 @@
           "title": "RQ2: interpretation on YAIB tasks",
           "priority": 3,
           "description": "Make RNN_V2 implement pyhealth.interpret.api.Interpretable (or support the YAIB dense view in StageNet) and run the benchmark on YAIB mortality and kidney function. Depends on #1590. Earns co-authorship. Done when the PR merges and you post a write-up on Discord; claims lapse after 21 days. Authorship and sign-off rules:",
-          "status": "open",
-          "claimed_by": [],
-          "prs": [],
+          "status": "claimed",
+          "claimed_by": [
+            "voropaevv"
+          ],
+          "prs": [
+            1932
+          ],
           "role": "sub",
           "work": "interpretation on YAIB tasks"
         }
@@ -279,9 +291,13 @@
           "title": "RQ3: recalibration on a new site",
           "priority": 2,
           "description": "Recalibrate with a small labeled sample from the target site (see examples/logistic_recalibration_new_site.py) and report ECE against the number of target labels. Earns co-authorship. Done when the PR merges and you post a write-up on Discord; claims lapse after 21 days. Authorship and sign-off rules:",
-          "status": "open",
-          "claimed_by": [],
-          "prs": [],
+          "status": "claimed",
+          "claimed_by": [
+            "Hoyant-Su"
+          ],
+          "prs": [
+            1920
+          ],
           "role": "sub",
           "work": "recalibration on a new site"
         },
@@ -290,9 +306,13 @@
           "title": "RQ3: MIMIC-IV and eICU transfer on YAIB",
           "priority": 2,
           "description": "Train on MIMIC-IV and test on eICU, and the reverse, for the YAIB tasks both share, with processors fit on source data only. Earns co-authorship. Done when the PR merges and you post a write-up on Discord; claims lapse after 21 days. Authorship and sign-off rules:",
-          "status": "open",
-          "claimed_by": [],
-          "prs": [],
+          "status": "claimed",
+          "claimed_by": [
+            "ZhaojieC"
+          ],
+          "prs": [
+            1927
+          ],
           "role": "sub",
           "work": "MIMIC-IV and eICU transfer on YAIB"
         }
@@ -343,9 +363,13 @@
           "title": "RQ4 lead, step 3 of 3: main analysis",
           "priority": 2,
           "description": "Add one command that builds the paper's main tables: the share of pairwise model gaps that are significant, Kendall tau between rankings by each criterion, and best model vs. best trivial baseline per task. Main bounty (path to first authorship). Done when the PR merges and you post a write-up on Discord; claims lapse after 21 days. Authorship and sign-off rules:",
-          "status": "open",
-          "claimed_by": [],
-          "prs": [],
+          "status": "claimed",
+          "claimed_by": [
+            "SpiliosDimakopoulos"
+          ],
+          "prs": [
+            1935
+          ],
           "role": "lead",
           "step": 3,
           "steps": 3,
@@ -358,9 +382,13 @@
           "title": "RQ4: subgroup attributes for every leaderboard dataset",
           "priority": 2,
           "description": "Extract age group, sex and, where recorded, race and ethnicity as sample attributes for MIMIC-III, MIMIC-IV, eICU and OMOP tasks, and report subgroup metrics with pyhealth.metrics.group_fairness. Earns co-authorship. Done when the PR merges and you post a write-up on Discord; claims lapse after 21 days. Authorship and sign-off rules:",
-          "status": "open",
-          "claimed_by": [],
-          "prs": [],
+          "status": "claimed",
+          "claimed_by": [
+            "ZhaojieC"
+          ],
+          "prs": [
+            1924
+          ],
           "role": "sub",
           "work": "subgroup attributes for every leaderboard dataset"
         },
@@ -399,9 +427,13 @@
           "title": "RQ4: label audits",
           "priority": 2,
           "description": "Check task labels on demo data against their definitions: prevalence, label direction and samples whose label is fixed by their inputs; report each finding with a fix or an issue. Earns co-authorship. Done when the PR merges and you post a write-up on Discord; claims lapse after 21 days. Authorship and sign-off rules:",
-          "status": "open",
-          "claimed_by": [],
-          "prs": [],
+          "status": "claimed",
+          "claimed_by": [
+            "Hoyant-Su"
+          ],
+          "prs": [
+            1921
+          ],
           "role": "sub",
           "work": "label audits"
         },
@@ -410,9 +442,13 @@
           "title": "RQ4: new criteria on the leaderboard",
           "priority": 3,
           "description": "Add CI, calibration, fairness, robustness and trivial-baseline columns to leaderboard/model/leaderboard.yaml and the generated leaderboard. Earns co-authorship. Done when the PR merges and you post a write-up on Discord; claims lapse after 21 days. Authorship and sign-off rules:",
-          "status": "open",
-          "claimed_by": [],
-          "prs": [],
+          "status": "claimed",
+          "claimed_by": [
+            "SpiliosDimakopoulos"
+          ],
+          "prs": [
+            1926
+          ],
           "role": "sub",
           "work": "new criteria on the leaderboard"
         }
@@ -564,9 +600,13 @@
           "title": "RQ6: pediatric head trauma: decision rules vs. learned models",
           "priority": 3,
           "description": "Add a dataset class and task for the PECARN head-trauma public use dataset, requested through pecarn.org under its data use agreement. The loader reads the user's own copy; never commit the data, and test on synthetic rows that follow its data dictionary. Predict clinically important traumatic brain injury and compare the PECARN age-based rules (and CHALICE or CATCH where the variables allow) with learned models. The agreement bars the study's name from paper titles. [dataset](https://pecarn.org/datasets/) Earns co-authorship. Done when the PR merges and you post a write-up on Discord; claims lapse after 21 days. Authorship and sign-off rules:",
-          "status": "open",
-          "claimed_by": [],
-          "prs": [],
+          "status": "claimed",
+          "claimed_by": [
+            "Hoyant-Su"
+          ],
+          "prs": [
+            1930
+          ],
           "role": "sub",
           "work": "pediatric head trauma: decision rules vs. learned models"
         },
@@ -575,9 +615,13 @@
           "title": "RQ6: early warning scores vs. learned models for deterioration",
           "priority": 2,
           "description": "Add a MIMIC-IV task for deterioration on general wards (unplanned ICU transfer or death within 24 hours) from vitals and labs, and compare NEWS2 and MEWS with learned models. This is the adult counterpart of pediatric early warning scores such as PEWS, which need pediatric ward data PyHealth doesn't load yet. Credentialed data (MIMIC, eICU and other PhysioNet datasets) never goes to a third-party API; tests use demo or synthetic data. Earns co-authorship. Done when the PR merges and you post a write-up on Discord; claims lapse after 21 days. Authorship and sign-off rules:",
-          "status": "open",
-          "claimed_by": [],
-          "prs": [],
+          "status": "claimed",
+          "claimed_by": [
+            "Hoyant-Su"
+          ],
+          "prs": [
+            1933
+          ],
           "role": "sub",
           "work": "early warning scores vs. learned models for deterioration"
         },
@@ -716,7 +760,7 @@
   ],
   "counts": {
     "open": 81,
-    "claimed": 26,
+    "claimed": 37,
     "completed": 43,
     "partial": 25,
     "contributors": 33
@@ -1483,8 +1527,12 @@
       "category": "research",
       "priority": 2,
       "description": "Recalibrate with a small labeled sample from the target site (see examples/logistic_recalibration_new_site.py) and report ECE against the number of target labels. Earns co-authorship. Done when the PR merges and you post a write-up on Discord; claims lapse after 21 days. Authorship and sign-off rules: [RQ3 card](https://pyhealth.readthedocs.io/en/latest/research/rq3_shift_transfer.html)",
-      "claimed_by": [],
-      "prs": []
+      "claimed_by": [
+        "Hoyant-Su"
+      ],
+      "prs": [
+        1920
+      ]
     },
     {
       "id": 95,
@@ -1492,8 +1540,12 @@
       "category": "research",
       "priority": 2,
       "description": "Train on MIMIC-IV and test on eICU, and the reverse, for the YAIB tasks both share, with processors fit on source data only. Earns co-authorship. Done when the PR merges and you post a write-up on Discord; claims lapse after 21 days. Authorship and sign-off rules: [RQ3 card](https://pyhealth.readthedocs.io/en/latest/research/rq3_shift_transfer.html)",
-      "claimed_by": [],
-      "prs": []
+      "claimed_by": [
+        "ZhaojieC"
+      ],
+      "prs": [
+        1927
+      ]
     },
     {
       "id": 97,
@@ -1514,8 +1566,12 @@
       "category": "research",
       "priority": 2,
       "description": "Add one command that builds the paper's main tables: the share of pairwise model gaps that are significant, Kendall tau between rankings by each criterion, and best model vs. best trivial baseline per task. Main bounty (path to first authorship). Done when the PR merges and you post a write-up on Discord; claims lapse after 21 days. Authorship and sign-off rules: [RQ4 card](https://pyhealth.readthedocs.io/en/latest/research/rq4_trustworthy_benchmarks.html)",
-      "claimed_by": [],
-      "prs": []
+      "claimed_by": [
+        "SpiliosDimakopoulos"
+      ],
+      "prs": [
+        1935
+      ]
     },
     {
       "id": 99,
@@ -1523,8 +1579,12 @@
       "category": "research",
       "priority": 2,
       "description": "Extract age group, sex and, where recorded, race and ethnicity as sample attributes for MIMIC-III, MIMIC-IV, eICU and OMOP tasks, and report subgroup metrics with pyhealth.metrics.group_fairness. Earns co-authorship. Done when the PR merges and you post a write-up on Discord; claims lapse after 21 days. Authorship and sign-off rules: [RQ4 card](https://pyhealth.readthedocs.io/en/latest/research/rq4_trustworthy_benchmarks.html)",
-      "claimed_by": [],
-      "prs": []
+      "claimed_by": [
+        "ZhaojieC"
+      ],
+      "prs": [
+        1924
+      ]
     },
     {
       "id": 100,
@@ -1560,8 +1620,12 @@
       "category": "research",
       "priority": 2,
       "description": "Check task labels on demo data against their definitions: prevalence, label direction and samples whose label is fixed by their inputs; report each finding with a fix or an issue. Earns co-authorship. Done when the PR merges and you post a write-up on Discord; claims lapse after 21 days. Authorship and sign-off rules: [RQ4 card](https://pyhealth.readthedocs.io/en/latest/research/rq4_trustworthy_benchmarks.html)",
-      "claimed_by": [],
-      "prs": []
+      "claimed_by": [
+        "Hoyant-Su"
+      ],
+      "prs": [
+        1921
+      ]
     },
     {
       "id": 105,
@@ -1632,8 +1696,12 @@
       "category": "research",
       "priority": 2,
       "description": "Add a MIMIC-IV task for deterioration on general wards (unplanned ICU transfer or death within 24 hours) from vitals and labs, and compare NEWS2 and MEWS with learned models. This is the adult counterpart of pediatric early warning scores such as PEWS, which need pediatric ward data PyHealth doesn't load yet. Credentialed data (MIMIC, eICU and other PhysioNet datasets) never goes to a third-party API; tests use demo or synthetic data. Earns co-authorship. Done when the PR merges and you post a write-up on Discord; claims lapse after 21 days. Authorship and sign-off rules: [RQ6 card](https://pyhealth.readthedocs.io/en/latest/research/rq6_clinical_scores.html)",
-      "claimed_by": [],
-      "prs": []
+      "claimed_by": [
+        "Hoyant-Su"
+      ],
+      "prs": [
+        1933
+      ]
     },
     {
       "id": 117,
@@ -1764,8 +1832,12 @@
       "category": "research",
       "priority": 3,
       "description": "Report the share of each task's codes each foundation model's tokenizer maps, and reuse frozen embeddings across seeds and training fractions. Earns co-authorship. Done when the PR merges and you post a write-up on Discord; claims lapse after 21 days. Authorship and sign-off rules: [RQ1 card](https://pyhealth.readthedocs.io/en/latest/research/rq1_foundation_models.html)",
-      "claimed_by": [],
-      "prs": []
+      "claimed_by": [
+        "ZhaojieC"
+      ],
+      "prs": [
+        1925
+      ]
     },
     {
       "id": 89,
@@ -1773,8 +1845,12 @@
       "category": "research",
       "priority": 3,
       "description": "Make RNN_V2 implement pyhealth.interpret.api.Interpretable (or support the YAIB dense view in StageNet) and run the benchmark on YAIB mortality and kidney function. Depends on #1590. Earns co-authorship. Done when the PR merges and you post a write-up on Discord; claims lapse after 21 days. Authorship and sign-off rules: [RQ2 card](https://pyhealth.readthedocs.io/en/latest/research/rq2_llm_interpreters.html)",
-      "claimed_by": [],
-      "prs": []
+      "claimed_by": [
+        "voropaevv"
+      ],
+      "prs": [
+        1932
+      ]
     },
     {
       "id": 103,
@@ -1782,8 +1858,12 @@
       "category": "research",
       "priority": 3,
       "description": "Add CI, calibration, fairness, robustness and trivial-baseline columns to leaderboard/model/leaderboard.yaml and the generated leaderboard. Earns co-authorship. Done when the PR merges and you post a write-up on Discord; claims lapse after 21 days. Authorship and sign-off rules: [RQ4 card](https://pyhealth.readthedocs.io/en/latest/research/rq4_trustworthy_benchmarks.html)",
-      "claimed_by": [],
-      "prs": []
+      "claimed_by": [
+        "SpiliosDimakopoulos"
+      ],
+      "prs": [
+        1926
+      ]
     },
     {
       "id": 109,
@@ -1800,8 +1880,12 @@
       "category": "research",
       "priority": 3,
       "description": "Add a dataset class and task for the PECARN head-trauma public use dataset, requested through pecarn.org under its data use agreement. The loader reads the user's own copy; never commit the data, and test on synthetic rows that follow its data dictionary. Predict clinically important traumatic brain injury and compare the PECARN age-based rules (and CHALICE or CATCH where the variables allow) with learned models. The agreement bars the study's name from paper titles. [dataset](https://pecarn.org/datasets/) Earns co-authorship. Done when the PR merges and you post a write-up on Discord; claims lapse after 21 days. Authorship and sign-off rules: [RQ6 card](https://pyhealth.readthedocs.io/en/latest/research/rq6_clinical_scores.html)",
-      "claimed_by": [],
-      "prs": []
+      "claimed_by": [
+        "Hoyant-Su"
+      ],
+      "prs": [
+        1930
+      ]
     },
     {
       "id": 115,
@@ -2019,8 +2103,12 @@
       "category": "research",
       "priority": 4,
       "description": "Add MOTOR on the EHRFoundationModelBase pattern (frozen and finetune modes). [paper](https://arxiv.org/abs/2301.03150) Earns co-authorship. Done when the PR merges and you post a write-up on Discord; claims lapse after 21 days. Authorship and sign-off rules: [RQ1 card](https://pyhealth.readthedocs.io/en/latest/research/rq1_foundation_models.html)",
-      "claimed_by": [],
-      "prs": []
+      "claimed_by": [
+        "Hoyant-Su"
+      ],
+      "prs": [
+        1929
+      ]
     }
   ],
   "completed": [
