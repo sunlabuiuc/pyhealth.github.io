@@ -497,9 +497,13 @@
           "title": "RQ5: reproduce EHR code-model ports",
           "priority": 2,
           "description": "Run the protocol for merged ports that predict from coded EHR data (e.g. BEHRT, TPC, BiteNet, CHET, HiCu, DescEmb). Earns co-authorship. Done when the PR merges and you post a write-up on Discord; claims lapse after 21 days. Authorship and sign-off rules:",
-          "status": "open",
-          "claimed_by": [],
-          "prs": [],
+          "status": "claimed",
+          "claimed_by": [
+            "ZhaojieC"
+          ],
+          "prs": [
+            1944
+          ],
           "role": "sub",
           "work": "reproduce EHR code-model ports"
         },
@@ -519,9 +523,13 @@
           "title": "RQ5: reproduce signal ports",
           "priority": 2,
           "description": "Run the protocol for merged ECG, EEG and sleep ports (e.g. HeartLang, ProtoECGNet, SleepKD) on public data where possible. Earns co-authorship. Done when the PR merges and you post a write-up on Discord; claims lapse after 21 days. Authorship and sign-off rules:",
-          "status": "open",
-          "claimed_by": [],
-          "prs": [],
+          "status": "claimed",
+          "claimed_by": [
+            "yupengtang"
+          ],
+          "prs": [
+            1942
+          ],
           "role": "sub",
           "work": "reproduce signal ports"
         },
@@ -630,9 +638,13 @@
           "title": "RQ6: rebound hyperbilirubinemia in newborns",
           "priority": 3,
           "description": "Check first whether MIMIC-III's neonatal ICU records support it (phototherapy and serum bilirubin coverage); if the cohort is too small, document that and stop. Otherwise add a task predicting rebound hyperbilirubinemia after phototherapy and compare it with the rebound hyperbilirubinemia risk score (Chang et al., Pediatrics 2017) where its inputs exist. Credentialed data (MIMIC, eICU and other PhysioNet datasets) never goes to a third-party API; tests use demo or synthetic data. Earns co-authorship. Done when the PR merges and you post a write-up on Discord; claims lapse after 21 days. Authorship and sign-off rules:",
-          "status": "open",
-          "claimed_by": [],
-          "prs": [],
+          "status": "claimed",
+          "claimed_by": [
+            "ZhaojieC"
+          ],
+          "prs": [
+            1945
+          ],
           "role": "sub",
           "work": "rebound hyperbilirubinemia in newborns"
         }
@@ -649,9 +661,13 @@
           "title": "RQ7 lead, step 1 of 3: new clinical tasks on task views",
           "priority": 1,
           "description": "RQ: do model comparisons from existing clinical benchmark tasks (in-hospital mortality, readmission, length of stay, the YAIB tasks) translate to newer, clinically relevant tasks (diabetic ketoacidosis, catheter-associated urinary tract infection, in-hospital cardiac arrest and unplanned intubation, asthma exacerbations, antibiotic susceptibility, retinopathy of prematurity), and how best do we predict each? This step: a shared task pattern for 'predict event X within window W from data up to index time t', built on task views (#1590) so one task definition serves every model family, with leakage tests (patients with the event before t excluded, patient-level splits). Revamp the existing DKAPredictionMIMIC4 task onto it and run it end to end. Depends on #1590. Credentialed data (MIMIC, eICU and other PhysioNet datasets) never goes to a third-party API; tests use demo or synthetic data. Main bounty (path to first authorship). Done when the PR merges and you post a write-up on Discord; claims lapse after 21 days. Authorship and sign-off rules:",
-          "status": "open",
-          "claimed_by": [],
-          "prs": [],
+          "status": "claimed",
+          "claimed_by": [
+            "Ishan-Karpe"
+          ],
+          "prs": [
+            1946
+          ],
           "role": "lead",
           "step": 1,
           "steps": 3,
@@ -690,9 +706,13 @@
           "title": "RQ7: diabetic ketoacidosis: early prediction and staged screening",
           "priority": 2,
           "description": "Build it as a revamped PyHealth task on task views (#1590): one task definition, with a view per model family (code sequences, dense time series, notes or images), on the RQ7 prediction-window pattern. Extend the revamped DKA task to time-windowed prediction for patients with diabetes from labs, vitals and notes. Compare a small, interpretable high-sensitivity screening model with a larger high-precision confirmatory model, and the two combined. Credentialed data (MIMIC, eICU and other PhysioNet datasets) never goes to a third-party API; tests use demo or synthetic data. Earns co-authorship. Done when the PR merges and you post a write-up on Discord; claims lapse after 21 days. Authorship and sign-off rules:",
-          "status": "open",
-          "claimed_by": [],
-          "prs": [],
+          "status": "claimed",
+          "claimed_by": [
+            "ZhaojieC"
+          ],
+          "prs": [
+            1943
+          ],
           "role": "sub",
           "work": "diabetic ketoacidosis: early prediction and staged screening"
         },
@@ -760,7 +780,7 @@
   ],
   "counts": {
     "open": 81,
-    "claimed": 37,
+    "claimed": 43,
     "completed": 43,
     "partial": 25,
     "contributors": 33
@@ -1296,8 +1316,12 @@
       "category": "research",
       "priority": 1,
       "description": "RQ: do model comparisons from existing clinical benchmark tasks (in-hospital mortality, readmission, length of stay, the YAIB tasks) translate to newer, clinically relevant tasks (diabetic ketoacidosis, catheter-associated urinary tract infection, in-hospital cardiac arrest and unplanned intubation, asthma exacerbations, antibiotic susceptibility, retinopathy of prematurity), and how best do we predict each? This step: a shared task pattern for 'predict event X within window W from data up to index time t', built on task views (#1590) so one task definition serves every model family, with leakage tests (patients with the event before t excluded, patient-level splits). Revamp the existing DKAPredictionMIMIC4 task onto it and run it end to end. Depends on #1590. Credentialed data (MIMIC, eICU and other PhysioNet datasets) never goes to a third-party API; tests use demo or synthetic data. Main bounty (path to first authorship). Done when the PR merges and you post a write-up on Discord; claims lapse after 21 days. Authorship and sign-off rules: [RQ7 card](https://pyhealth.readthedocs.io/en/latest/research/rq7_clinical_tasks.html)",
-      "claimed_by": [],
-      "prs": []
+      "claimed_by": [
+        "Ishan-Karpe"
+      ],
+      "prs": [
+        1946
+      ]
     },
     {
       "id": 21,
@@ -1642,8 +1666,12 @@
       "category": "research",
       "priority": 2,
       "description": "Run the protocol for merged ports that predict from coded EHR data (e.g. BEHRT, TPC, BiteNet, CHET, HiCu, DescEmb). Earns co-authorship. Done when the PR merges and you post a write-up on Discord; claims lapse after 21 days. Authorship and sign-off rules: [RQ5 card](https://pyhealth.readthedocs.io/en/latest/research/rq5_port_reproducibility.html)",
-      "claimed_by": [],
-      "prs": []
+      "claimed_by": [
+        "ZhaojieC"
+      ],
+      "prs": [
+        1944
+      ]
     },
     {
       "id": 107,
@@ -1660,8 +1688,12 @@
       "category": "research",
       "priority": 2,
       "description": "Run the protocol for merged ECG, EEG and sleep ports (e.g. HeartLang, ProtoECGNet, SleepKD) on public data where possible. Earns co-authorship. Done when the PR merges and you post a write-up on Discord; claims lapse after 21 days. Authorship and sign-off rules: [RQ5 card](https://pyhealth.readthedocs.io/en/latest/research/rq5_port_reproducibility.html)",
-      "claimed_by": [],
-      "prs": []
+      "claimed_by": [
+        "yupengtang"
+      ],
+      "prs": [
+        1942
+      ]
     },
     {
       "id": 111,
@@ -1718,8 +1750,12 @@
       "category": "research",
       "priority": 2,
       "description": "Build it as a revamped PyHealth task on task views (#1590): one task definition, with a view per model family (code sequences, dense time series, notes or images), on the RQ7 prediction-window pattern. Extend the revamped DKA task to time-windowed prediction for patients with diabetes from labs, vitals and notes. Compare a small, interpretable high-sensitivity screening model with a larger high-precision confirmatory model, and the two combined. Credentialed data (MIMIC, eICU and other PhysioNet datasets) never goes to a third-party API; tests use demo or synthetic data. Earns co-authorship. Done when the PR merges and you post a write-up on Discord; claims lapse after 21 days. Authorship and sign-off rules: [RQ7 card](https://pyhealth.readthedocs.io/en/latest/research/rq7_clinical_tasks.html)",
-      "claimed_by": [],
-      "prs": []
+      "claimed_by": [
+        "ZhaojieC"
+      ],
+      "prs": [
+        1943
+      ]
     },
     {
       "id": 119,
@@ -1791,8 +1827,12 @@
           }
         ]
       },
-      "claimed_by": [],
-      "prs": []
+      "claimed_by": [
+        "nyilasmark10-lab"
+      ],
+      "prs": [
+        1936
+      ]
     },
     {
       "id": 68,
@@ -1893,8 +1933,12 @@
       "category": "research",
       "priority": 3,
       "description": "Check first whether MIMIC-III's neonatal ICU records support it (phototherapy and serum bilirubin coverage); if the cohort is too small, document that and stop. Otherwise add a task predicting rebound hyperbilirubinemia after phototherapy and compare it with the rebound hyperbilirubinemia risk score (Chang et al., Pediatrics 2017) where its inputs exist. Credentialed data (MIMIC, eICU and other PhysioNet datasets) never goes to a third-party API; tests use demo or synthetic data. Earns co-authorship. Done when the PR merges and you post a write-up on Discord; claims lapse after 21 days. Authorship and sign-off rules: [RQ6 card](https://pyhealth.readthedocs.io/en/latest/research/rq6_clinical_scores.html)",
-      "claimed_by": [],
-      "prs": []
+      "claimed_by": [
+        "ZhaojieC"
+      ],
+      "prs": [
+        1945
+      ]
     },
     {
       "id": 120,
