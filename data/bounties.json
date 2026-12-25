@@ -482,9 +482,13 @@
           "title": "RQ5 lead, step 2 of 2: main analysis",
           "priority": 2,
           "description": "Add one command that builds the paper's main table: reported vs. reproduced vs. baseline for every port, with bootstrap CIs and each port's documented deviations. Main bounty (path to first authorship). Done when the PR merges and you post a write-up on Discord; claims lapse after 21 days. Authorship and sign-off rules:",
-          "status": "open",
-          "claimed_by": [],
-          "prs": [],
+          "status": "claimed",
+          "claimed_by": [
+            "nahatav"
+          ],
+          "prs": [
+            1950
+          ],
           "role": "lead",
           "step": 2,
           "steps": 2,
@@ -512,9 +516,13 @@
           "title": "RQ5: reproduce drug-recommendation ports",
           "priority": 2,
           "description": "Run the protocol for merged drug-recommendation ports (e.g. EviCare, GiantMed, ARMR, DearLLM, APRICOT-M). Earns co-authorship. Done when the PR merges and you post a write-up on Discord; claims lapse after 21 days. Authorship and sign-off rules:",
-          "status": "open",
-          "claimed_by": [],
-          "prs": [],
+          "status": "claimed",
+          "claimed_by": [
+            "dalloliogm"
+          ],
+          "prs": [
+            1995
+          ],
           "role": "sub",
           "work": "reproduce drug-recommendation ports"
         },
@@ -780,7 +788,7 @@
   ],
   "counts": {
     "open": 81,
-    "claimed": 43,
+    "claimed": 46,
     "completed": 43,
     "partial": 25,
     "contributors": 33
@@ -1657,8 +1665,12 @@
       "category": "research",
       "priority": 2,
       "description": "Add one command that builds the paper's main table: reported vs. reproduced vs. baseline for every port, with bootstrap CIs and each port's documented deviations. Main bounty (path to first authorship). Done when the PR merges and you post a write-up on Discord; claims lapse after 21 days. Authorship and sign-off rules: [RQ5 card](https://pyhealth.readthedocs.io/en/latest/research/rq5_port_reproducibility.html)",
-      "claimed_by": [],
-      "prs": []
+      "claimed_by": [
+        "nahatav"
+      ],
+      "prs": [
+        1950
+      ]
     },
     {
       "id": 106,
@@ -1679,8 +1691,12 @@
       "category": "research",
       "priority": 2,
       "description": "Run the protocol for merged drug-recommendation ports (e.g. EviCare, GiantMed, ARMR, DearLLM, APRICOT-M). Earns co-authorship. Done when the PR merges and you post a write-up on Discord; claims lapse after 21 days. Authorship and sign-off rules: [RQ5 card](https://pyhealth.readthedocs.io/en/latest/research/rq5_port_reproducibility.html)",
-      "claimed_by": [],
-      "prs": []
+      "claimed_by": [
+        "dalloliogm"
+      ],
+      "prs": [
+        1995
+      ]
     },
     {
       "id": 108,
@@ -2065,8 +2081,12 @@
           }
         ]
       },
-      "claimed_by": [],
-      "prs": []
+      "claimed_by": [
+        "by-naim"
+      ],
+      "prs": [
+        1996
+      ]
     },
     {
       "id": 74,

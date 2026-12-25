@@ -588,6 +588,51 @@
     "access": "open",
     "access_note": "GitHub needs no account"
   },
+  "MSDBrainTumourDataset": {
+    "label": "MSDBrainTumour",
+    "modality": "image",
+    "description": "MSD Task01 BrainTumour segmentation dataset: brain MRI (four sequences: FLAIR, T1w, T1gd, T2w) with edema, non-enhancing and enhancing tumour masks.",
+    "snippet": "from pyhealth.datasets import MSDBrainTumourDataset\ndataset = MSDBrainTumourDataset(\n    root=\"data/msdbraintumour/\",\n)",
+    "source_url": "http://medicaldecathlon.com/",
+    "access": "open",
+    "access_note": "Licensed CC-BY-SA 4.0"
+  },
+  "MSDHeartDataset": {
+    "label": "MSDHeart",
+    "modality": "image",
+    "description": "MSD Task02 Heart segmentation dataset: cardiac MRI with a left atrium mask.",
+    "snippet": "from pyhealth.datasets import MSDHeartDataset\ndataset = MSDHeartDataset(\n    root=\"data/msdheart/\",\n)",
+    "source_url": "http://medicaldecathlon.com/",
+    "access": "open",
+    "access_note": "Licensed CC-BY-SA 4.0"
+  },
+  "MSDLiverDataset": {
+    "label": "MSDLiver",
+    "modality": "image",
+    "description": "MSD Task03 Liver segmentation dataset: abdominal CT with liver and tumour masks.",
+    "snippet": "from pyhealth.datasets import MSDLiverDataset\ndataset = MSDLiverDataset(\n    root=\"data/msdliver/\",\n)",
+    "source_url": "http://medicaldecathlon.com/",
+    "access": "open",
+    "access_note": "Licensed CC-BY-SA 4.0"
+  },
+  "MSDLungDataset": {
+    "label": "MSDLung",
+    "modality": "image",
+    "description": "MSD Task06 Lung segmentation dataset: chest CT with a lung tumour mask.",
+    "snippet": "from pyhealth.datasets import MSDLungDataset\ndataset = MSDLungDataset(\n    root=\"data/msdlung/\",\n)",
+    "source_url": "http://medicaldecathlon.com/",
+    "access": "open",
+    "access_note": "Licensed CC-BY-SA 4.0"
+  },
+  "MSDPancreasDataset": {
+    "label": "MSDPancreas",
+    "modality": "image",
+    "description": "MSD Task07 Pancreas segmentation dataset: abdominal CT with pancreas and tumour masks.",
+    "snippet": "from pyhealth.datasets import MSDPancreasDataset\ndataset = MSDPancreasDataset(\n    root=\"data/msdpancreas/\",\n)",
+    "source_url": "http://medicaldecathlon.com/",
+    "access": "open",
+    "access_note": "Licensed CC-BY-SA 4.0"
+  },
   "ClinVarDataset": {
     "label": "ClinVar",
     "access": "open",
@@ -807,5 +852,14 @@
     "source_url": "https://archive.ics.uci.edu/dataset/938/regensburg+pediatric+appendicitis",
     "access": "open",
     "access_note": "Public release; no account or data-use agreement"
+  },
+  "RetinaMNISTDataset": {
+    "label": "RetinaMNIST",
+    "modality": "other",
+    "description": "RetinaMNIST fundus images graded for diabetic retinopathy (ordered, 0 to 4).",
+    "snippet": "from pyhealth.datasets import RetinaMNISTDataset\ndataset = RetinaMNISTDataset(\n    root=\"data/retinamnist/\",\n)",
+    "source_url": "https://zenodo.org/records/10519652",
+    "access": "open",
+    "access_note": "CC BY 4.0"
   }
 }

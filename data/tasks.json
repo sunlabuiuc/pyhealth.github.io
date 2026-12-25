@@ -7077,5 +7077,409 @@
         "signal"
       ]
     }
+  },
+  {
+    "class_name": "CrossSiteChestXrayBinary",
+    "display_name": "Cross Site Chest Xray Binary",
+    "display_class": null,
+    "task_name": "CrossSiteChestXrayBinary",
+    "description": "One finding, one frontal image per sample, for ChestX-ray14 and MIMIC-CXR as two sites.",
+    "datasets": [],
+    "input_schema": {
+      "image": "image"
+    },
+    "output_schema": {
+      "label": "binary"
+    },
+    "output_type": "binary",
+    "modality": [
+      "image"
+    ],
+    "source_file": "pyhealth/tasks/cross_site_chestxray.py",
+    "dataset_classes": [
+      "ChestXray14Dataset",
+      "MIMIC4CXRDataset"
+    ],
+    "colab_url": null,
+    "docs_url": null,
+    "example_url": null,
+    "inferred": {
+      "output_type": "binary",
+      "modality": [
+        "image"
+      ]
+    }
+  },
+  {
+    "class_name": "InHospitalMortality12hEICU",
+    "display_name": "In Hospital Mortality12h EICU",
+    "display_class": null,
+    "task_name": "InHospitalMortality12hEICU",
+    "description": "In-hospital mortality from the first 12 hours of the ICU stay (a landmark of the early-warning family).",
+    "datasets": [],
+    "input_schema": {
+      "conditions": "sequence",
+      "procedures": "sequence",
+      "drugs": "sequence"
+    },
+    "output_schema": {
+      "mortality": "binary"
+    },
+    "output_type": "binary",
+    "modality": [
+      "ehr"
+    ],
+    "source_file": "pyhealth/tasks/in_hospital_mortality_eicu.py",
+    "dataset_classes": [],
+    "colab_url": null,
+    "docs_url": null,
+    "example_url": null,
+    "inferred": {
+      "output_type": "binary",
+      "modality": [
+        "ehr"
+      ]
+    }
+  },
+  {
+    "class_name": "InHospitalMortality24hEICU",
+    "display_name": "In Hospital Mortality24h EICU",
+    "display_class": null,
+    "task_name": "InHospitalMortality24hEICU",
+    "description": "Will the patient die during this hospitalization, from the first ICU day?",
+    "datasets": [],
+    "input_schema": {
+      "conditions": "sequence",
+      "procedures": "sequence",
+      "drugs": "sequence"
+    },
+    "output_schema": {
+      "mortality": "binary"
+    },
+    "output_type": "binary",
+    "modality": [
+      "ehr"
+    ],
+    "source_file": "pyhealth/tasks/in_hospital_mortality_eicu.py",
+    "dataset_classes": [
+      "eICUDataset"
+    ],
+    "colab_url": null,
+    "docs_url": null,
+    "example_url": null,
+    "inferred": {
+      "output_type": "binary",
+      "modality": [
+        "ehr"
+      ]
+    }
+  },
+  {
+    "class_name": "InHospitalMortality48hEICU",
+    "display_name": "In Hospital Mortality48h EICU",
+    "display_class": null,
+    "task_name": "InHospitalMortality48hEICU",
+    "description": "In-hospital mortality from the first 48 hours of the ICU stay (a landmark of the early-warning family).",
+    "datasets": [],
+    "input_schema": {
+      "conditions": "sequence",
+      "procedures": "sequence",
+      "drugs": "sequence"
+    },
+    "output_schema": {
+      "mortality": "binary"
+    },
+    "output_type": "binary",
+    "modality": [
+      "ehr"
+    ],
+    "source_file": "pyhealth/tasks/in_hospital_mortality_eicu.py",
+    "dataset_classes": [],
+    "colab_url": null,
+    "docs_url": null,
+    "example_url": null,
+    "inferred": {
+      "output_type": "binary",
+      "modality": [
+        "ehr"
+      ]
+    }
+  },
+  {
+    "class_name": "InHospitalMortality6hEICU",
+    "display_name": "In Hospital Mortality6h EICU",
+    "display_class": null,
+    "task_name": "InHospitalMortality6hEICU",
+    "description": "In-hospital mortality from the first 6 hours of the ICU stay (a landmark of the early-warning family).",
+    "datasets": [],
+    "input_schema": {
+      "conditions": "sequence",
+      "procedures": "sequence",
+      "drugs": "sequence"
+    },
+    "output_schema": {
+      "mortality": "binary"
+    },
+    "output_type": "binary",
+    "modality": [
+      "ehr"
+    ],
+    "source_file": "pyhealth/tasks/in_hospital_mortality_eicu.py",
+    "dataset_classes": [],
+    "colab_url": null,
+    "docs_url": null,
+    "example_url": null,
+    "inferred": {
+      "output_type": "binary",
+      "modality": [
+        "ehr"
+      ]
+    }
+  },
+  {
+    "class_name": "InHospitalMortality72hEICU",
+    "display_name": "In Hospital Mortality72h EICU",
+    "display_class": null,
+    "task_name": "InHospitalMortality72hEICU",
+    "description": "In-hospital mortality from the first 72 hours of the ICU stay (a landmark of the early-warning family).",
+    "datasets": [],
+    "input_schema": {
+      "conditions": "sequence",
+      "procedures": "sequence",
+      "drugs": "sequence"
+    },
+    "output_schema": {
+      "mortality": "binary"
+    },
+    "output_type": "binary",
+    "modality": [
+      "ehr"
+    ],
+    "source_file": "pyhealth/tasks/in_hospital_mortality_eicu.py",
+    "dataset_classes": [],
+    "colab_url": null,
+    "docs_url": null,
+    "example_url": null,
+    "inferred": {
+      "output_type": "binary",
+      "modality": [
+        "ehr"
+      ]
+    }
+  },
+  {
+    "class_name": "LengthOfStayRegressionMIMIC3",
+    "display_name": "Length Of Stay Regression MIMIC3",
+    "display_class": null,
+    "task_name": "LengthOfStayRegressionMIMIC3",
+    "description": "Length of stay in days on MIMIC-III, as a regression target.",
+    "datasets": [],
+    "input_schema": {
+      "conditions": "sequence",
+      "procedures": "sequence",
+      "drugs": "sequence"
+    },
+    "output_schema": {
+      "los": "regression"
+    },
+    "output_type": "regression",
+    "modality": [
+      "ehr"
+    ],
+    "source_file": "pyhealth/tasks/length_of_stay_prediction.py",
+    "dataset_classes": [],
+    "colab_url": null,
+    "docs_url": null,
+    "example_url": null,
+    "inferred": {
+      "output_type": "regression",
+      "modality": [
+        "ehr"
+      ]
+    }
+  },
+  {
+    "class_name": "LengthOfStayRegressionMIMIC4",
+    "display_name": "Length Of Stay Regression MIMIC4",
+    "display_class": null,
+    "task_name": "LengthOfStayRegressionMIMIC4",
+    "description": "Length of stay in days on MIMIC-IV, as a regression target.",
+    "datasets": [],
+    "input_schema": {
+      "conditions": "sequence",
+      "procedures": "sequence",
+      "drugs": "sequence"
+    },
+    "output_schema": {
+      "los": "regression"
+    },
+    "output_type": "regression",
+    "modality": [
+      "ehr"
+    ],
+    "source_file": "pyhealth/tasks/length_of_stay_prediction.py",
+    "dataset_classes": [],
+    "colab_url": null,
+    "docs_url": null,
+    "example_url": null,
+    "inferred": {
+      "output_type": "regression",
+      "modality": [
+        "ehr"
+      ]
+    }
+  },
+  {
+    "class_name": "LengthOfStayRegressioneICU",
+    "display_name": "Length Of Stay Regressione ICU",
+    "display_class": null,
+    "task_name": "LengthOfStayRegressioneICU",
+    "description": "ICU length of stay in days on eICU, as a regression target.",
+    "datasets": [],
+    "input_schema": {
+      "conditions": "sequence",
+      "procedures": "sequence",
+      "drugs": "sequence"
+    },
+    "output_schema": {
+      "los": "regression"
+    },
+    "output_type": "regression",
+    "modality": [
+      "ehr"
+    ],
+    "source_file": "pyhealth/tasks/length_of_stay_prediction.py",
+    "dataset_classes": [],
+    "colab_url": null,
+    "docs_url": null,
+    "example_url": null,
+    "inferred": {
+      "output_type": "regression",
+      "modality": [
+        "ehr"
+      ]
+    }
+  },
+  {
+    "class_name": "MedicalTranscriptionsSpecialty",
+    "display_name": "Medical Transcriptions Specialty",
+    "display_class": null,
+    "task_name": "MedicalTranscriptionsSpecialty",
+    "description": "Medical specialty of a transcription, for the twelve clinical specialties with at least 90 reports.",
+    "datasets": [],
+    "input_schema": {
+      "transcription": "text"
+    },
+    "output_schema": {
+      "medical_specialty": "multiclass"
+    },
+    "output_type": "multiclass",
+    "modality": [
+      "text"
+    ],
+    "source_file": "pyhealth/tasks/medical_transcriptions_classification.py",
+    "dataset_classes": [],
+    "colab_url": null,
+    "docs_url": null,
+    "example_url": null,
+    "inferred": {
+      "output_type": "multiclass",
+      "modality": [
+        "text"
+      ]
+    }
+  },
+  {
+    "class_name": "PTBXLAgeRegression",
+    "display_name": "PTBXL Age Regression",
+    "display_class": null,
+    "task_name": "PTBXLAgeRegression",
+    "description": "Regress age in years from the ECG, one sample per record with a known age.",
+    "datasets": [],
+    "input_schema": {
+      "signal": "tensor"
+    },
+    "output_schema": {
+      "age": "regression"
+    },
+    "output_type": "regression",
+    "modality": [
+      "signal"
+    ],
+    "source_file": "pyhealth/tasks/ptbxl_age_regression.py",
+    "dataset_classes": [
+      "PTBXLDataset"
+    ],
+    "colab_url": null,
+    "docs_url": null,
+    "example_url": null,
+    "inferred": {
+      "output_type": "regression",
+      "modality": [
+        "signal"
+      ]
+    }
+  },
+  {
+    "class_name": "RetinaMNISTGrading",
+    "display_name": "Retina MNIST Grading",
+    "display_class": null,
+    "task_name": "RetinaMNISTGrading",
+    "description": "Grade a fundus image for diabetic retinopathy severity.",
+    "datasets": [],
+    "input_schema": {
+      "image": "image"
+    },
+    "output_schema": {
+      "grade": "multiclass"
+    },
+    "output_type": "multiclass",
+    "modality": [
+      "image"
+    ],
+    "source_file": "pyhealth/tasks/retinamnist_grading.py",
+    "dataset_classes": [
+      "RetinaMNISTDataset"
+    ],
+    "colab_url": null,
+    "docs_url": null,
+    "example_url": null,
+    "inferred": {
+      "output_type": "multiclass",
+      "modality": [
+        "image"
+      ]
+    }
+  },
+  {
+    "class_name": "SleepEDFAgeRegression",
+    "display_name": "Sleep EDF Age Regression",
+    "display_class": null,
+    "task_name": "SleepEDFAgeRegression",
+    "description": "Regress age in years from a 30-second Sleep-EDF EEG window.",
+    "datasets": [],
+    "input_schema": {
+      "signal": "tensor"
+    },
+    "output_schema": {
+      "age": "regression"
+    },
+    "output_type": "regression",
+    "modality": [
+      "signal"
+    ],
+    "source_file": "pyhealth/tasks/sleepedf_age_regression.py",
+    "dataset_classes": [
+      "SleepEDFDataset"
+    ],
+    "colab_url": null,
+    "docs_url": null,
+    "example_url": null,
+    "inferred": {
+      "output_type": "regression",
+      "modality": [
+        "signal"
+      ]
+    }
   }
 ]
