@@ -278,6 +278,30 @@
     "description": "Group deidentified TMED-2 PNG frames by study and patient.",
     "snippet": "from pyhealth.datasets import TMED2Dataset\ndataset = TMED2Dataset(\n    root=\"data/tmed2/\",\n    metadata_dir=\"data/tmed2/\",\n    cache_dir=\"data/tmed2/\",\n)"
   },
+  "MGUS2Dataset": {
+    "label": "MGUS2",
+    "modality": "ehr",
+    "description": "Monoclonal gammopathy of undetermined significance, 1,384 patients of Olmsted County (Kyle et al. 2006), R ``survival::mgus2``.",
+    "snippet": "from pyhealth.datasets import MGUS2Dataset\ndataset = MGUS2Dataset(\n    root=\"data/mgus2/\",\n)"
+  },
+  "NWTCODataset": {
+    "label": "NWTCO",
+    "modality": "ehr",
+    "description": "National Wilms Tumor Study, a case-cohort sample of 4,028 children (D'Angio et al. 1989; Breslow and Chatterjee 1999).",
+    "snippet": "from pyhealth.datasets import NWTCODataset\ndataset = NWTCODataset(\n    root=\"data/nwtco/\",\n)"
+  },
+  "PBCRDataset": {
+    "label": "PBCR",
+    "modality": "ehr",
+    "description": "Mayo Clinic primary biliary cirrhosis trial and registry, 418 patients (Therneau and Grambsch 2000), R ``survival::pbc``.",
+    "snippet": "from pyhealth.datasets import PBCRDataset\ndataset = PBCRDataset(\n    root=\"data/pbcr/\",\n)"
+  },
+  "PooledDataset": {
+    "label": "Pooled",
+    "modality": "ehr",
+    "description": "The events of several datasets, with each patient id prefixed by its site.",
+    "snippet": "from pyhealth.datasets import PooledDataset\ndataset = PooledDataset(\n    sources=\"data/pooled/\",\n)"
+  },
   "CardiologyDataset": {
     "label": "Cardiology",
     "access": "open",
@@ -633,6 +657,15 @@
     "access": "open",
     "access_note": "Licensed CC-BY-SA 4.0"
   },
+  "ACDCDataset": {
+    "label": "ACDC",
+    "modality": "image",
+    "description": "ACDC cardiac cine MRI segmentation dataset.",
+    "snippet": "from pyhealth.datasets import ACDCDataset\ndataset = ACDCDataset(\n    root=\"data/acdc/\",\n)",
+    "source_url": "https://www.creatis.insa-lyon.fr/Challenge/acdc/",
+    "access": "restricted",
+    "access_note": "Registration; the data licence forbids redistribution"
+  },
   "ClinVarDataset": {
     "label": "ClinVar",
     "access": "open",
@@ -861,5 +894,11 @@
     "source_url": "https://zenodo.org/records/10519652",
     "access": "open",
     "access_note": "CC BY 4.0"
+  },
+  "FLChainDataset": {
+    "label": "FLChain",
+    "modality": "other",
+    "description": "Serum free light chain study (Dispenzieri et al. 2012): 7,874 residents of Olmsted County, Minnesota, with death follow-up.",
+    "snippet": "from pyhealth.datasets import FLChainDataset\ndataset = FLChainDataset(\n    root=\"data/flchain/\",\n)"
   }
 }

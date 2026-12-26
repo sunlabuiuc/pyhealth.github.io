@@ -7098,7 +7098,8 @@
     "source_file": "pyhealth/tasks/cross_site_chestxray.py",
     "dataset_classes": [
       "ChestXray14Dataset",
-      "MIMIC4CXRDataset"
+      "MIMIC4CXRDataset",
+      "PooledDataset"
     ],
     "colab_url": null,
     "docs_url": null,
@@ -7479,6 +7480,784 @@
       "output_type": "regression",
       "modality": [
         "signal"
+      ]
+    }
+  },
+  {
+    "class_name": "COVID19CXRClassificationNovelCOVID",
+    "display_name": "COVID19 CXR Classification Novel COVID",
+    "display_class": null,
+    "task_name": "COVID19CXRClassificationNovelCOVID",
+    "description": "COVID19CXRClassification with the class 'COVID' held out as novel (see the module description).",
+    "datasets": [],
+    "input_schema": {
+      "image": "image"
+    },
+    "output_schema": {
+      "disease": "multiclass"
+    },
+    "output_type": "multiclass",
+    "modality": [
+      "image"
+    ],
+    "source_file": "pyhealth/tasks/novelty.py",
+    "dataset_classes": [],
+    "colab_url": null,
+    "docs_url": null,
+    "example_url": null,
+    "inferred": {
+      "output_type": "multiclass",
+      "modality": [
+        "image"
+      ]
+    }
+  },
+  {
+    "class_name": "COVID19CXRClassificationNovelLungOpacity",
+    "display_name": "COVID19 CXR Classification Novel Lung Opacity",
+    "display_class": null,
+    "task_name": "COVID19CXRClassificationNovelLungOpacity",
+    "description": "COVID19CXRClassification with the class 'Lung Opacity' held out as novel (see the module description).",
+    "datasets": [],
+    "input_schema": {
+      "image": "image"
+    },
+    "output_schema": {
+      "disease": "multiclass"
+    },
+    "output_type": "multiclass",
+    "modality": [
+      "image"
+    ],
+    "source_file": "pyhealth/tasks/novelty.py",
+    "dataset_classes": [],
+    "colab_url": null,
+    "docs_url": null,
+    "example_url": null,
+    "inferred": {
+      "output_type": "multiclass",
+      "modality": [
+        "image"
+      ]
+    }
+  },
+  {
+    "class_name": "COVID19CXRClassificationNovelNormal",
+    "display_name": "COVID19 CXR Classification Novel Normal",
+    "display_class": null,
+    "task_name": "COVID19CXRClassificationNovelNormal",
+    "description": "COVID19CXRClassification with the class 'Normal' held out as novel (see the module description).",
+    "datasets": [],
+    "input_schema": {
+      "image": "image"
+    },
+    "output_schema": {
+      "disease": "multiclass"
+    },
+    "output_type": "multiclass",
+    "modality": [
+      "image"
+    ],
+    "source_file": "pyhealth/tasks/novelty.py",
+    "dataset_classes": [],
+    "colab_url": null,
+    "docs_url": null,
+    "example_url": null,
+    "inferred": {
+      "output_type": "multiclass",
+      "modality": [
+        "image"
+      ]
+    }
+  },
+  {
+    "class_name": "COVID19CXRClassificationNovelViralPneumonia",
+    "display_name": "COVID19 CXR Classification Novel Viral Pneumonia",
+    "display_class": null,
+    "task_name": "COVID19CXRClassificationNovelViralPneumonia",
+    "description": "COVID19CXRClassification with the class 'Viral Pneumonia' held out as novel (see the module description).",
+    "datasets": [],
+    "input_schema": {
+      "image": "image"
+    },
+    "output_schema": {
+      "disease": "multiclass"
+    },
+    "output_type": "multiclass",
+    "modality": [
+      "image"
+    ],
+    "source_file": "pyhealth/tasks/novelty.py",
+    "dataset_classes": [],
+    "colab_url": null,
+    "docs_url": null,
+    "example_url": null,
+    "inferred": {
+      "output_type": "multiclass",
+      "modality": [
+        "image"
+      ]
+    }
+  },
+  {
+    "class_name": "CompetingRisksMGUS2",
+    "display_name": "Competing Risks MGUS2",
+    "display_class": null,
+    "task_name": "CompetingRisksMGUS2",
+    "description": "MGUS with progression and death competing: 1 progression to a plasma cell malignancy, 2 death without progression, 0 censored at the last follow-up.",
+    "datasets": [],
+    "input_schema": {
+      "features": "tensor"
+    },
+    "output_schema": {
+      "duration": "tensor",
+      "event": "tensor"
+    },
+    "output_type": null,
+    "modality": [],
+    "source_file": "pyhealth/tasks/survival_tabular.py",
+    "dataset_classes": [],
+    "colab_url": null,
+    "docs_url": null,
+    "example_url": null,
+    "inferred": {
+      "output_type": null,
+      "modality": []
+    }
+  },
+  {
+    "class_name": "CompetingRisksPBCR",
+    "display_name": "Competing Risks PBCR",
+    "display_class": null,
+    "task_name": "CompetingRisksPBCR",
+    "description": "Primary biliary cirrhosis with transplantation and death competing: 1 transplantation, 2 death, 0 censored at the end of follow-up.",
+    "datasets": [],
+    "input_schema": {
+      "features": "tensor"
+    },
+    "output_schema": {
+      "duration": "tensor",
+      "event": "tensor"
+    },
+    "output_type": null,
+    "modality": [],
+    "source_file": "pyhealth/tasks/survival_tabular.py",
+    "dataset_classes": [],
+    "colab_url": null,
+    "docs_url": null,
+    "example_url": null,
+    "inferred": {
+      "output_type": null,
+      "modality": []
+    }
+  },
+  {
+    "class_name": "CompetingRisksRotterdam",
+    "display_name": "Competing Risks Rotterdam",
+    "display_class": null,
+    "task_name": "CompetingRisksRotterdam",
+    "description": "First event of the Rotterdam cohort as a competing-risks outcome: 1 recurrence, 2 death without a recurrence, 0 censored.",
+    "datasets": [],
+    "input_schema": {
+      "features": "tensor"
+    },
+    "output_schema": {
+      "duration": "tensor",
+      "event": "tensor"
+    },
+    "output_type": null,
+    "modality": [],
+    "source_file": "pyhealth/tasks/survival_tabular.py",
+    "dataset_classes": [],
+    "colab_url": null,
+    "docs_url": null,
+    "example_url": null,
+    "inferred": {
+      "output_type": null,
+      "modality": []
+    }
+  },
+  {
+    "class_name": "CrossSiteNextAdmissionMortality",
+    "display_name": "Cross Site Next Admission Mortality",
+    "display_class": null,
+    "task_name": "CrossSiteNextAdmissionMortality",
+    "description": "Will the patient die during the next hospitalization? On MIMIC-IV and eICU.",
+    "datasets": [],
+    "input_schema": {
+      "conditions": "sequence",
+      "demographics": "sequence"
+    },
+    "output_schema": {
+      "mortality": "binary"
+    },
+    "output_type": "binary",
+    "modality": [
+      "ehr"
+    ],
+    "source_file": "pyhealth/tasks/cross_site_mortality.py",
+    "dataset_classes": [
+      "MIMIC4EHRDataset",
+      "PooledDataset",
+      "eICUDataset"
+    ],
+    "colab_url": null,
+    "docs_url": null,
+    "example_url": null,
+    "inferred": {
+      "output_type": "binary",
+      "modality": [
+        "ehr"
+      ]
+    }
+  },
+  {
+    "class_name": "EEGEventsTUEVNovelARTF",
+    "display_name": "EEG Events TUEV Novel ARTF",
+    "display_class": null,
+    "task_name": "EEGEventsTUEVNovelARTF",
+    "description": "EEGEventsTUEV with the class 'ARTF' held out as novel (see the module description).",
+    "datasets": [],
+    "input_schema": {
+      "signal": "tensor",
+      "stft": "tensor"
+    },
+    "output_schema": {
+      "label": "multiclass"
+    },
+    "output_type": "multiclass",
+    "modality": [],
+    "source_file": "pyhealth/tasks/novelty.py",
+    "dataset_classes": [],
+    "colab_url": null,
+    "docs_url": null,
+    "example_url": null,
+    "inferred": {
+      "output_type": "multiclass",
+      "modality": []
+    }
+  },
+  {
+    "class_name": "EEGEventsTUEVNovelBCKG",
+    "display_name": "EEG Events TUEV Novel BCKG",
+    "display_class": null,
+    "task_name": "EEGEventsTUEVNovelBCKG",
+    "description": "EEGEventsTUEV with the class 'BCKG' held out as novel (see the module description).",
+    "datasets": [],
+    "input_schema": {
+      "signal": "tensor",
+      "stft": "tensor"
+    },
+    "output_schema": {
+      "label": "multiclass"
+    },
+    "output_type": "multiclass",
+    "modality": [],
+    "source_file": "pyhealth/tasks/novelty.py",
+    "dataset_classes": [],
+    "colab_url": null,
+    "docs_url": null,
+    "example_url": null,
+    "inferred": {
+      "output_type": "multiclass",
+      "modality": []
+    }
+  },
+  {
+    "class_name": "EEGEventsTUEVNovelEYEM",
+    "display_name": "EEG Events TUEV Novel EYEM",
+    "display_class": null,
+    "task_name": "EEGEventsTUEVNovelEYEM",
+    "description": "EEGEventsTUEV with the class 'EYEM' held out as novel (see the module description).",
+    "datasets": [],
+    "input_schema": {
+      "signal": "tensor",
+      "stft": "tensor"
+    },
+    "output_schema": {
+      "label": "multiclass"
+    },
+    "output_type": "multiclass",
+    "modality": [],
+    "source_file": "pyhealth/tasks/novelty.py",
+    "dataset_classes": [],
+    "colab_url": null,
+    "docs_url": null,
+    "example_url": null,
+    "inferred": {
+      "output_type": "multiclass",
+      "modality": []
+    }
+  },
+  {
+    "class_name": "EEGEventsTUEVNovelGPED",
+    "display_name": "EEG Events TUEV Novel GPED",
+    "display_class": null,
+    "task_name": "EEGEventsTUEVNovelGPED",
+    "description": "EEGEventsTUEV with the class 'GPED' held out as novel (see the module description).",
+    "datasets": [],
+    "input_schema": {
+      "signal": "tensor",
+      "stft": "tensor"
+    },
+    "output_schema": {
+      "label": "multiclass"
+    },
+    "output_type": "multiclass",
+    "modality": [],
+    "source_file": "pyhealth/tasks/novelty.py",
+    "dataset_classes": [],
+    "colab_url": null,
+    "docs_url": null,
+    "example_url": null,
+    "inferred": {
+      "output_type": "multiclass",
+      "modality": []
+    }
+  },
+  {
+    "class_name": "EEGEventsTUEVNovelPLED",
+    "display_name": "EEG Events TUEV Novel PLED",
+    "display_class": null,
+    "task_name": "EEGEventsTUEVNovelPLED",
+    "description": "EEGEventsTUEV with the class 'PLED' held out as novel (see the module description).",
+    "datasets": [],
+    "input_schema": {
+      "signal": "tensor",
+      "stft": "tensor"
+    },
+    "output_schema": {
+      "label": "multiclass"
+    },
+    "output_type": "multiclass",
+    "modality": [],
+    "source_file": "pyhealth/tasks/novelty.py",
+    "dataset_classes": [],
+    "colab_url": null,
+    "docs_url": null,
+    "example_url": null,
+    "inferred": {
+      "output_type": "multiclass",
+      "modality": []
+    }
+  },
+  {
+    "class_name": "EEGEventsTUEVNovelSPSW",
+    "display_name": "EEG Events TUEV Novel SPSW",
+    "display_class": null,
+    "task_name": "EEGEventsTUEVNovelSPSW",
+    "description": "EEGEventsTUEV with the class 'SPSW' held out as novel (see the module description).",
+    "datasets": [],
+    "input_schema": {
+      "signal": "tensor",
+      "stft": "tensor"
+    },
+    "output_schema": {
+      "label": "multiclass"
+    },
+    "output_type": "multiclass",
+    "modality": [],
+    "source_file": "pyhealth/tasks/novelty.py",
+    "dataset_classes": [],
+    "colab_url": null,
+    "docs_url": null,
+    "example_url": null,
+    "inferred": {
+      "output_type": "multiclass",
+      "modality": []
+    }
+  },
+  {
+    "class_name": "ISIC2019ClassificationNovelAK",
+    "display_name": "ISIC2019 Classification Novel AK",
+    "display_class": null,
+    "task_name": "ISIC2019ClassificationNovelAK",
+    "description": "ISIC2019Classification with the class 'AK' held out as novel (see the module description).",
+    "datasets": [],
+    "input_schema": {
+      "image": "image"
+    },
+    "output_schema": {
+      "diagnosis": "multiclass"
+    },
+    "output_type": "multiclass",
+    "modality": [
+      "image"
+    ],
+    "source_file": "pyhealth/tasks/novelty.py",
+    "dataset_classes": [],
+    "colab_url": null,
+    "docs_url": null,
+    "example_url": null,
+    "inferred": {
+      "output_type": "multiclass",
+      "modality": [
+        "image"
+      ]
+    }
+  },
+  {
+    "class_name": "ISIC2019ClassificationNovelBCC",
+    "display_name": "ISIC2019 Classification Novel BCC",
+    "display_class": null,
+    "task_name": "ISIC2019ClassificationNovelBCC",
+    "description": "ISIC2019Classification with the class 'BCC' held out as novel (see the module description).",
+    "datasets": [],
+    "input_schema": {
+      "image": "image"
+    },
+    "output_schema": {
+      "diagnosis": "multiclass"
+    },
+    "output_type": "multiclass",
+    "modality": [
+      "image"
+    ],
+    "source_file": "pyhealth/tasks/novelty.py",
+    "dataset_classes": [],
+    "colab_url": null,
+    "docs_url": null,
+    "example_url": null,
+    "inferred": {
+      "output_type": "multiclass",
+      "modality": [
+        "image"
+      ]
+    }
+  },
+  {
+    "class_name": "ISIC2019ClassificationNovelBKL",
+    "display_name": "ISIC2019 Classification Novel BKL",
+    "display_class": null,
+    "task_name": "ISIC2019ClassificationNovelBKL",
+    "description": "ISIC2019Classification with the class 'BKL' held out as novel (see the module description).",
+    "datasets": [],
+    "input_schema": {
+      "image": "image"
+    },
+    "output_schema": {
+      "diagnosis": "multiclass"
+    },
+    "output_type": "multiclass",
+    "modality": [
+      "image"
+    ],
+    "source_file": "pyhealth/tasks/novelty.py",
+    "dataset_classes": [],
+    "colab_url": null,
+    "docs_url": null,
+    "example_url": null,
+    "inferred": {
+      "output_type": "multiclass",
+      "modality": [
+        "image"
+      ]
+    }
+  },
+  {
+    "class_name": "ISIC2019ClassificationNovelDF",
+    "display_name": "ISIC2019 Classification Novel DF",
+    "display_class": null,
+    "task_name": "ISIC2019ClassificationNovelDF",
+    "description": "ISIC2019Classification with the class 'DF' held out as novel (see the module description).",
+    "datasets": [],
+    "input_schema": {
+      "image": "image"
+    },
+    "output_schema": {
+      "diagnosis": "multiclass"
+    },
+    "output_type": "multiclass",
+    "modality": [
+      "image"
+    ],
+    "source_file": "pyhealth/tasks/novelty.py",
+    "dataset_classes": [],
+    "colab_url": null,
+    "docs_url": null,
+    "example_url": null,
+    "inferred": {
+      "output_type": "multiclass",
+      "modality": [
+        "image"
+      ]
+    }
+  },
+  {
+    "class_name": "ISIC2019ClassificationNovelMEL",
+    "display_name": "ISIC2019 Classification Novel MEL",
+    "display_class": null,
+    "task_name": "ISIC2019ClassificationNovelMEL",
+    "description": "ISIC2019Classification with the class 'MEL' held out as novel (see the module description).",
+    "datasets": [],
+    "input_schema": {
+      "image": "image"
+    },
+    "output_schema": {
+      "diagnosis": "multiclass"
+    },
+    "output_type": "multiclass",
+    "modality": [
+      "image"
+    ],
+    "source_file": "pyhealth/tasks/novelty.py",
+    "dataset_classes": [],
+    "colab_url": null,
+    "docs_url": null,
+    "example_url": null,
+    "inferred": {
+      "output_type": "multiclass",
+      "modality": [
+        "image"
+      ]
+    }
+  },
+  {
+    "class_name": "ISIC2019ClassificationNovelNV",
+    "display_name": "ISIC2019 Classification Novel NV",
+    "display_class": null,
+    "task_name": "ISIC2019ClassificationNovelNV",
+    "description": "ISIC2019Classification with the class 'NV' held out as novel (see the module description).",
+    "datasets": [],
+    "input_schema": {
+      "image": "image"
+    },
+    "output_schema": {
+      "diagnosis": "multiclass"
+    },
+    "output_type": "multiclass",
+    "modality": [
+      "image"
+    ],
+    "source_file": "pyhealth/tasks/novelty.py",
+    "dataset_classes": [],
+    "colab_url": null,
+    "docs_url": null,
+    "example_url": null,
+    "inferred": {
+      "output_type": "multiclass",
+      "modality": [
+        "image"
+      ]
+    }
+  },
+  {
+    "class_name": "ISIC2019ClassificationNovelSCC",
+    "display_name": "ISIC2019 Classification Novel SCC",
+    "display_class": null,
+    "task_name": "ISIC2019ClassificationNovelSCC",
+    "description": "ISIC2019Classification with the class 'SCC' held out as novel (see the module description).",
+    "datasets": [],
+    "input_schema": {
+      "image": "image"
+    },
+    "output_schema": {
+      "diagnosis": "multiclass"
+    },
+    "output_type": "multiclass",
+    "modality": [
+      "image"
+    ],
+    "source_file": "pyhealth/tasks/novelty.py",
+    "dataset_classes": [],
+    "colab_url": null,
+    "docs_url": null,
+    "example_url": null,
+    "inferred": {
+      "output_type": "multiclass",
+      "modality": [
+        "image"
+      ]
+    }
+  },
+  {
+    "class_name": "ISIC2019ClassificationNovelVASC",
+    "display_name": "ISIC2019 Classification Novel VASC",
+    "display_class": null,
+    "task_name": "ISIC2019ClassificationNovelVASC",
+    "description": "ISIC2019Classification with the class 'VASC' held out as novel (see the module description).",
+    "datasets": [],
+    "input_schema": {
+      "image": "image"
+    },
+    "output_schema": {
+      "diagnosis": "multiclass"
+    },
+    "output_type": "multiclass",
+    "modality": [
+      "image"
+    ],
+    "source_file": "pyhealth/tasks/novelty.py",
+    "dataset_classes": [],
+    "colab_url": null,
+    "docs_url": null,
+    "example_url": null,
+    "inferred": {
+      "output_type": "multiclass",
+      "modality": [
+        "image"
+      ]
+    }
+  },
+  {
+    "class_name": "SurvivalTimeToEventFLChain",
+    "display_name": "Survival Time To Event FL Chain",
+    "display_class": null,
+    "task_name": "SurvivalTimeToEventFLChain",
+    "description": "Survival after the serum free light chain measurement (event: death of any cause).",
+    "datasets": [],
+    "input_schema": {
+      "features": "tensor"
+    },
+    "output_schema": {
+      "duration": "tensor",
+      "event": "tensor"
+    },
+    "output_type": null,
+    "modality": [],
+    "source_file": "pyhealth/tasks/survival_tabular.py",
+    "dataset_classes": [],
+    "colab_url": null,
+    "docs_url": null,
+    "example_url": null,
+    "inferred": {
+      "output_type": null,
+      "modality": []
+    }
+  },
+  {
+    "class_name": "SurvivalTimeToEventNWTCO",
+    "display_name": "Survival Time To Event NWTCO",
+    "display_class": null,
+    "task_name": "SurvivalTimeToEventNWTCO",
+    "description": "Time to relapse in the National Wilms Tumor Study (a case-cohort sample); age is in months.",
+    "datasets": [],
+    "input_schema": {
+      "features": "tensor"
+    },
+    "output_schema": {
+      "duration": "tensor",
+      "event": "tensor"
+    },
+    "output_type": null,
+    "modality": [],
+    "source_file": "pyhealth/tasks/survival_tabular.py",
+    "dataset_classes": [],
+    "colab_url": null,
+    "docs_url": null,
+    "example_url": null,
+    "inferred": {
+      "output_type": null,
+      "modality": []
+    }
+  },
+  {
+    "class_name": "SurvivalTimeToEventPBCR",
+    "display_name": "Survival Time To Event PBCR",
+    "display_class": null,
+    "task_name": "SurvivalTimeToEventPBCR",
+    "description": "Survival of primary biliary cirrhosis patients (event: death; transplantation and the end of follow-up censor).",
+    "datasets": [],
+    "input_schema": {
+      "features": "tensor"
+    },
+    "output_schema": {
+      "duration": "tensor",
+      "event": "tensor"
+    },
+    "output_type": null,
+    "modality": [],
+    "source_file": "pyhealth/tasks/survival_tabular.py",
+    "dataset_classes": [],
+    "colab_url": null,
+    "docs_url": null,
+    "example_url": null,
+    "inferred": {
+      "output_type": null,
+      "modality": []
+    }
+  },
+  {
+    "class_name": "SurvivalTimeToEventRotterdamOS",
+    "display_name": "Survival Time To Event Rotterdam OS",
+    "display_class": null,
+    "task_name": "SurvivalTimeToEventRotterdamOS",
+    "description": "Overall survival of the Rotterdam breast cancer cohort (event: death).",
+    "datasets": [],
+    "input_schema": {
+      "features": "tensor"
+    },
+    "output_schema": {
+      "duration": "tensor",
+      "event": "tensor"
+    },
+    "output_type": null,
+    "modality": [],
+    "source_file": "pyhealth/tasks/survival_tabular.py",
+    "dataset_classes": [],
+    "colab_url": null,
+    "docs_url": null,
+    "example_url": null,
+    "inferred": {
+      "output_type": null,
+      "modality": []
+    }
+  },
+  {
+    "class_name": "SurvivalTimeToEventRotterdamRFS",
+    "display_name": "Survival Time To Event Rotterdam RFS",
+    "display_class": null,
+    "task_name": "SurvivalTimeToEventRotterdamRFS",
+    "description": "Recurrence-free survival of the Rotterdam cohort (event: recurrence or death, whichever is first).",
+    "datasets": [],
+    "input_schema": {
+      "features": "tensor"
+    },
+    "output_schema": {
+      "duration": "tensor",
+      "event": "tensor"
+    },
+    "output_type": null,
+    "modality": [],
+    "source_file": "pyhealth/tasks/survival_tabular.py",
+    "dataset_classes": [],
+    "colab_url": null,
+    "docs_url": null,
+    "example_url": null,
+    "inferred": {
+      "output_type": null,
+      "modality": []
+    }
+  },
+  {
+    "class_name": "SurvivalTimeToEventTCGA",
+    "display_name": "Survival Time To Event TCGA",
+    "display_class": null,
+    "task_name": "SurvivalTimeToEventTCGA",
+    "description": "Overall survival of 10,400 TCGA patients from a 256-dimensional bulk RNA-seq embedding (event: death).",
+    "datasets": [],
+    "input_schema": {
+      "features": "tensor"
+    },
+    "output_schema": {
+      "duration": "tensor",
+      "event": "tensor"
+    },
+    "output_type": null,
+    "modality": [
+      "ehr"
+    ],
+    "source_file": "pyhealth/tasks/survival_tabular.py",
+    "dataset_classes": [
+      "TCGARNASeqDataset"
+    ],
+    "colab_url": null,
+    "docs_url": null,
+    "example_url": null,
+    "inferred": {
+      "output_type": null,
+      "modality": [
+        "ehr"
       ]
     }
   }

@@ -788,7 +788,7 @@
   ],
   "counts": {
     "open": 81,
-    "claimed": 46,
+    "claimed": 47,
     "completed": 43,
     "partial": 25,
     "contributors": 33
@@ -1815,8 +1815,12 @@
           }
         ]
       },
-      "claimed_by": [],
-      "prs": []
+      "claimed_by": [
+        "DerekJiu"
+      ],
+      "prs": [
+        1999
+      ]
     },
     {
       "id": 66,
