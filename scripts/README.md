@@ -70,7 +70,8 @@ carry `[BTY-<id>]` or `[Bounty-<id>]`. The rules match PyHealth's
 `bounty.yaml`, and its credit is that text. A bounty with a `remaining` list is
 partly done: it stays open with that list, and the authors of its merged PRs
 are credited for the part they delivered. A bounty whose PR merged but whose
-status isn't recorded yet stays claimed. PyHealth's Bounty Status workflow
+status isn't recorded yet stays claimed. A claim whose PRs are all open and
+untouched for 21 days lapses, so the bounty is open again. PyHealth's Bounty Status workflow
 records it through a PR a maintainer merges. Email addresses are never
 written.
 

@@ -10,6 +10,7 @@ Usage (from the pyhealth.github.io repo root, PyHealth checked out beside it):
 The rules match PyHealth's tools/update_bounty_board.py:
   - A PR claims a bounty when its title carries [BTY-<id>] or [Bounty-<id>].
     PRs closed without merging are ignored.
+  - A claim lapses when all its PRs are open and none was updated in 21 days.
   - A bounty is complete once a claiming PR merges, or when bounty.yaml sets
     its `complete` field.
   - Credit is the `complete` text ("@login (#PR, ...), @other"), or else the
@@ -30,6 +31,7 @@ bounty.yaml alone.
 """
 
 import argparse
+from datetime import datetime, timedelta, timezone
 import json
 import os
 import re
@@ -51,6 +53,10 @@ RQ_SUB_RE = re.compile(r"^RQ\s*(\d+)\s*:\s*(.+)$", re.IGNORECASE)
 RQ_QUESTION_RE = re.compile(r"^RQ:\s*(.+?\?)", re.DOTALL)
 RQ_OWNER = "John Wu"
 CARD_RE = re.compile(r"\s*\[RQ\s*\d+ card\]\((https?://[^)\s]+)\)\s*$", re.IGNORECASE)
+# How PyHealth's tools/accept_bounties.py links a bounty to the issue it came from
+ISSUE_RE = re.compile(r"\s*\[brief and discussion\]\("
+                      r"(https://github\.com/[\w.-]+/[\w.-]+/issues/\d+)\)", re.IGNORECASE)
+CLAIM_LAPSE_DAYS = 21
 PARTIAL_RE = re.compile(r"\s*—\s*Merged in (?P<prs>#[^:]+):\s*(?P<done>.*?)\s*"
                         r"Remaining:\s*(?P<left>.+?)\s*$", re.DOTALL)
 
@@ -80,7 +86,8 @@ def fetch_prs():
                 merged = (it.get("pull_request") or {}).get("merged_at")
                 state = "MERGED" if merged else it["state"].upper()
                 prs.append({"number": it["number"], "title": it["title"],
-                            "state": state, "author": it["user"]["login"]})
+                            "state": state, "author": it["user"]["login"],
+                            "updated_at": it.get("updated_at")})
             if len(items) < 100:
                 break
             page += 1
@@ -108,7 +115,18 @@ def split_partial(description):
         "done": m["done"].strip(), "remaining": m["left"].strip()}
 
 
-def build(bounties, prs):
+def lapsed(prs, now):
+    """Whether these claiming PRs no longer hold their bounty."""
+    def stale(pr):
+        updated = pr.get("updated_at")
+        return (pr["state"] == "OPEN" and updated
+                and now - datetime.fromisoformat(updated.replace("Z", "+00:00"))
+                > timedelta(days=CLAIM_LAPSE_DAYS))
+    return bool(prs) and all(stale(pr) for pr in prs)
+
+
+def build(bounties, prs, now=None):
+    now = now or datetime.now(timezone.utc)
     claims = defaultdict(list)
     for pr in sorted(prs, key=lambda p: p["number"]):
         if pr["state"] not in ("OPEN", "MERGED"):
@@ -116,6 +134,8 @@ def build(bounties, prs):
         for bid in {int(m) for m in TITLE_TAG_RE.findall(pr["title"])}:
             if bid in bounties:
                 claims[bid].append(pr)
+    for bid in [b for b, held in claims.items() if lapsed(held, now)]:
+        del claims[bid]
 
     open_, completed, to_record = [], [], []
     for bid, b in sorted(bounties.items()):
@@ -126,6 +146,10 @@ def build(bounties, prs):
         item = {"id": bid, "title": b["title"].strip(), "category": b["category"],
                 "priority": b.get("priority")}
         text, partial = split_partial(b["description"].strip())
+        issue = ISSUE_RE.search(text)
+        if issue:
+            item["issue"] = issue.group(1)
+            text = ISSUE_RE.sub("", text).strip()
         remaining = [r.strip() for r in b.get("remaining") or [] if str(r).strip()]
         if remaining and not b.get("complete"):
             # bounty.yaml's `remaining` list: partly delivered by the merged PRs
@@ -155,13 +179,13 @@ def build(bounties, prs):
             # bounty.yaml yet (PyHealth's Bounty Status PR): still claimed,
             # as on the bounty board
             authors = list(dict.fromkeys(p["author"] for p in claims[bid]))
-            open_.append({**item, "description": b["description"].strip(),
+            open_.append({**item, "description": text,
                           "claimed_by": authors, "awaiting_status": True,
                           "prs": [p["number"] for p in claims[bid]]})
             to_record.append(bid)
         else:
             authors = list(dict.fromkeys(p["author"] for p in claims[bid]))
-            open_.append({**item, "description": b["description"].strip(),
+            open_.append({**item, "description": text,
                           "claimed_by": authors,
                           "prs": [p["number"] for p in claims[bid]]})
     open_.sort(key=lambda b: (b["priority"] or 9, b["id"]))
