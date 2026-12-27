@@ -29,9 +29,13 @@
           "title": "RQ1 lead, step 2 of 3: task grid YAMLs that run end to end",
           "priority": 2,
           "description": "Add leaderboard task YAMLs for the RQ1 grid (YAIB on MIMIC-III, MIMIC-IV and eICU; mortality, readmission and length of stay; EHRSHOT) with every model arm, and show the grid runs in dev mode on demo or synthetic data. Main bounty (path to first authorship). Done when the PR merges and you post a write-up on Discord; claims lapse after 21 days. Authorship and sign-off rules:",
-          "status": "open",
-          "claimed_by": [],
-          "prs": [],
+          "status": "claimed",
+          "claimed_by": [
+            "DerekJiu"
+          ],
+          "prs": [
+            2033
+          ],
           "role": "lead",
           "step": 2,
           "steps": 3,
@@ -42,9 +46,13 @@
           "title": "RQ1 lead, step 3 of 3: main analysis",
           "priority": 2,
           "description": "Add one command that builds the paper's main table and figure from result.json files: AUROC and AUPRC with bootstrap CIs, ECE, and paired win/loss tests between arms. Main bounty (path to first authorship). Done when the PR merges and you post a write-up on Discord; claims lapse after 21 days. Authorship and sign-off rules:",
-          "status": "open",
-          "claimed_by": [],
-          "prs": [],
+          "status": "claimed",
+          "claimed_by": [
+            "DerekJiu"
+          ],
+          "prs": [
+            2032
+          ],
           "role": "lead",
           "step": 3,
           "steps": 3,
@@ -261,9 +269,13 @@
           "title": "RQ3 lead, step 3 of 3: main analysis",
           "priority": 2,
           "description": "Add one command that builds the paper's main table (in-distribution vs. shifted AUROC, AUPRC and ECE per model family, with bootstrap CIs). Main bounty (path to first authorship). Done when the PR merges and you post a write-up on Discord; claims lapse after 21 days. Authorship and sign-off rules:",
-          "status": "open",
-          "claimed_by": [],
-          "prs": [],
+          "status": "claimed",
+          "claimed_by": [
+            "AnasBedr"
+          ],
+          "prs": [
+            2027
+          ],
           "role": "lead",
           "step": 3,
           "steps": 3,
@@ -699,9 +711,13 @@
           "title": "RQ7 lead, step 3 of 3: translation analysis",
           "priority": 2,
           "description": "Add one command that builds the paper's main table and figure from result.json files: AUROC, AUPRC, calibration and sensitivity at fixed alert rates (pyhealth.metrics.clinical.alert_rate_metrics) per model family on existing and new tasks, with bootstrap CIs, and Kendall tau between the model rankings on existing tasks and on each new task. Main bounty (path to first authorship). Done when the PR merges and you post a write-up on Discord; claims lapse after 21 days. Authorship and sign-off rules:",
-          "status": "open",
-          "claimed_by": [],
-          "prs": [],
+          "status": "claimed",
+          "claimed_by": [
+            "thekavishshah"
+          ],
+          "prs": [
+            2037
+          ],
           "role": "lead",
           "step": 3,
           "steps": 3,
@@ -788,7 +804,7 @@
   ],
   "counts": {
     "open": 81,
-    "claimed": 47,
+    "claimed": 54,
     "completed": 43,
     "partial": 25,
     "contributors": 33
@@ -920,8 +936,12 @@
           }
         ]
       },
-      "claimed_by": [],
-      "prs": []
+      "claimed_by": [
+        "VedanshShuklaa"
+      ],
+      "prs": [
+        2040
+      ]
     },
     {
       "id": 35,
@@ -1219,8 +1239,12 @@
         ],
         "credit": []
       },
-      "claimed_by": [],
-      "prs": []
+      "claimed_by": [
+        "thekavishshah"
+      ],
+      "prs": [
+        2039
+      ]
     },
     {
       "id": 55,
@@ -1358,8 +1382,12 @@
         ],
         "credit": []
       },
-      "claimed_by": [],
-      "prs": []
+      "claimed_by": [
+        "thekavishshah"
+      ],
+      "prs": [
+        2038
+      ]
     },
     {
       "id": 61,
@@ -1429,8 +1457,12 @@
       "category": "research",
       "priority": 2,
       "description": "Add leaderboard task YAMLs for the RQ1 grid (YAIB on MIMIC-III, MIMIC-IV and eICU; mortality, readmission and length of stay; EHRSHOT) with every model arm, and show the grid runs in dev mode on demo or synthetic data. Main bounty (path to first authorship). Done when the PR merges and you post a write-up on Discord; claims lapse after 21 days. Authorship and sign-off rules: [RQ1 card](https://pyhealth.readthedocs.io/en/latest/research/rq1_foundation_models.html)",
-      "claimed_by": [],
-      "prs": []
+      "claimed_by": [
+        "DerekJiu"
+      ],
+      "prs": [
+        2033
+      ]
     },
     {
       "id": 79,
@@ -1438,8 +1470,12 @@
       "category": "research",
       "priority": 2,
       "description": "Add one command that builds the paper's main table and figure from result.json files: AUROC and AUPRC with bootstrap CIs, ECE, and paired win/loss tests between arms. Main bounty (path to first authorship). Done when the PR merges and you post a write-up on Discord; claims lapse after 21 days. Authorship and sign-off rules: [RQ1 card](https://pyhealth.readthedocs.io/en/latest/research/rq1_foundation_models.html)",
-      "claimed_by": [],
-      "prs": []
+      "claimed_by": [
+        "DerekJiu"
+      ],
+      "prs": [
+        2032
+      ]
     },
     {
       "id": 80,
@@ -1537,8 +1573,12 @@
       "category": "research",
       "priority": 2,
       "description": "Add one command that builds the paper's main table (in-distribution vs. shifted AUROC, AUPRC and ECE per model family, with bootstrap CIs). Main bounty (path to first authorship). Done when the PR merges and you post a write-up on Discord; claims lapse after 21 days. Authorship and sign-off rules: [RQ3 card](https://pyhealth.readthedocs.io/en/latest/research/rq3_shift_transfer.html)",
-      "claimed_by": [],
-      "prs": []
+      "claimed_by": [
+        "AnasBedr"
+      ],
+      "prs": [
+        2027
+      ]
     },
     {
       "id": 93,
@@ -1788,8 +1828,12 @@
       "category": "research",
       "priority": 2,
       "description": "Add one command that builds the paper's main table and figure from result.json files: AUROC, AUPRC, calibration and sensitivity at fixed alert rates (pyhealth.metrics.clinical.alert_rate_metrics) per model family on existing and new tasks, with bootstrap CIs, and Kendall tau between the model rankings on existing tasks and on each new task. Main bounty (path to first authorship). Done when the PR merges and you post a write-up on Discord; claims lapse after 21 days. Authorship and sign-off rules: [RQ7 card](https://pyhealth.readthedocs.io/en/latest/research/rq7_clinical_tasks.html)",
-      "claimed_by": [],
-      "prs": []
+      "claimed_by": [
+        "thekavishshah"
+      ],
+      "prs": [
+        2037
+      ]
     },
     {
       "id": 65,
