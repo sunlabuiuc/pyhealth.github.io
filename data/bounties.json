@@ -256,9 +256,13 @@
           "title": "RQ3 lead, step 2 of 3: results across model families",
           "priority": 2,
           "description": "Run each model family under every shift protocol and commit the result.json files, starting with PhysioNet 2019. Main bounty (path to first authorship). Done when the PR merges and you post a write-up on Discord; claims lapse after 21 days. Authorship and sign-off rules:",
-          "status": "open",
-          "claimed_by": [],
-          "prs": [],
+          "status": "claimed",
+          "claimed_by": [
+            "xinmeiyang"
+          ],
+          "prs": [
+            2046
+          ],
           "role": "lead",
           "step": 2,
           "steps": 3,
@@ -482,7 +486,9 @@
             "lee-leonardo"
           ],
           "prs": [
-            1898
+            1898,
+            2044,
+            2050
           ],
           "role": "lead",
           "step": 1,
@@ -558,9 +564,13 @@
           "title": "RQ5: reproduce imaging and multimodal ports",
           "priority": 3,
           "description": "Run the protocol for merged imaging and multimodal ports (e.g. MedPatch, MIU-VL, MultimodalMIMIC, JointSeqImage). Earns co-authorship. Done when the PR merges and you post a write-up on Discord; claims lapse after 21 days. Authorship and sign-off rules:",
-          "status": "open",
-          "claimed_by": [],
-          "prs": [],
+          "status": "claimed",
+          "claimed_by": [
+            "sravan7"
+          ],
+          "prs": [
+            2053
+          ],
           "role": "sub",
           "work": "reproduce imaging and multimodal ports"
         }
@@ -683,10 +693,10 @@
           "description": "RQ: do model comparisons from existing clinical benchmark tasks (in-hospital mortality, readmission, length of stay, the YAIB tasks) translate to newer, clinically relevant tasks (diabetic ketoacidosis, catheter-associated urinary tract infection, in-hospital cardiac arrest and unplanned intubation, asthma exacerbations, antibiotic susceptibility, retinopathy of prematurity), and how best do we predict each? This step: a shared task pattern for 'predict event X within window W from data up to index time t', built on task views (#1590) so one task definition serves every model family, with leakage tests (patients with the event before t excluded, patient-level splits). Revamp the existing DKAPredictionMIMIC4 task onto it and run it end to end. Depends on #1590. Credentialed data (MIMIC, eICU and other PhysioNet datasets) never goes to a third-party API; tests use demo or synthetic data. Main bounty (path to first authorship). Done when the PR merges and you post a write-up on Discord; claims lapse after 21 days. Authorship and sign-off rules:",
           "status": "claimed",
           "claimed_by": [
-            "Ishan-Karpe"
+            "KrysT4L75"
           ],
           "prs": [
-            1946
+            2054
           ],
           "role": "lead",
           "step": 1,
@@ -756,9 +766,13 @@
           "title": "RQ7: in-hospital cardiac arrest and unplanned intubation",
           "priority": 3,
           "description": "Build it as a revamped PyHealth task on task views (#1590): one task definition, with a view per model family (code sequences, dense time series, notes or images), on the RQ7 prediction-window pattern. MIMIC-IV: predict in-hospital cardiac arrest and unplanned intubation hours ahead from vitals, labs and notes, with event definitions documented and checked on a sample of records. Credentialed data (MIMIC, eICU and other PhysioNet datasets) never goes to a third-party API; tests use demo or synthetic data. Earns co-authorship. Done when the PR merges and you post a write-up on Discord; claims lapse after 21 days. Authorship and sign-off rules:",
-          "status": "open",
-          "claimed_by": [],
-          "prs": [],
+          "status": "claimed",
+          "claimed_by": [
+            "KrysT4L75"
+          ],
+          "prs": [
+            2054
+          ],
           "role": "sub",
           "work": "in-hospital cardiac arrest and unplanned intubation"
         },
@@ -767,9 +781,13 @@
           "title": "RQ7: asthma exacerbations",
           "priority": 3,
           "description": "Build it as a revamped PyHealth task on task views (#1590): one task definition, with a view per model family (code sequences, dense time series, notes or images), on the RQ7 prediction-window pattern. MIMIC-IV hospital and ED modules: among patients with asthma, predict an emergency visit or admission for an exacerbation within 90 days, using prescription history as a proxy for medication adherence and documenting what it misses. Credentialed data (MIMIC, eICU and other PhysioNet datasets) never goes to a third-party API; tests use demo or synthetic data. Earns co-authorship. Done when the PR merges and you post a write-up on Discord; claims lapse after 21 days. Authorship and sign-off rules:",
-          "status": "open",
-          "claimed_by": [],
-          "prs": [],
+          "status": "claimed",
+          "claimed_by": [
+            "AnasBedr"
+          ],
+          "prs": [
+            2045
+          ],
           "role": "sub",
           "work": "asthma exacerbations"
         },
@@ -778,9 +796,13 @@
           "title": "RQ7: antibiotic susceptibility from the EHR",
           "priority": 3,
           "description": "Build it as a revamped PyHealth task on task views (#1590): one task definition, with a view per model family (code sequences, dense time series, notes or images), on the RQ7 prediction-window pattern. MIMIC-IV microbiologyevents: predict, before results return, whether a respiratory culture's organism is susceptible to each common empirical antibiotic, from prior cultures, antibiotic exposure and patient features. Report results per antibiotic. Credentialed data (MIMIC, eICU and other PhysioNet datasets) never goes to a third-party API; tests use demo or synthetic data. Earns co-authorship. Done when the PR merges and you post a write-up on Discord; claims lapse after 21 days. Authorship and sign-off rules:",
-          "status": "open",
-          "claimed_by": [],
-          "prs": [],
+          "status": "claimed",
+          "claimed_by": [
+            "imhaojie"
+          ],
+          "prs": [
+            2056
+          ],
           "role": "sub",
           "work": "antibiotic susceptibility from the EHR"
         },
@@ -804,10 +826,10 @@
   ],
   "counts": {
     "open": 81,
-    "claimed": 54,
+    "claimed": 58,
     "completed": 43,
     "partial": 25,
-    "contributors": 33
+    "contributors": 35
   },
   "open": [
     {
@@ -919,7 +941,8 @@
       "description": "Port the Delphi generative transformer for multi-disease next-event and time-to-event prediction with a MIMIC-IV/MEDS port alongside the credentialed UK Biobank setup. [code](https://github.com/gerstung-lab/Delphi), [paper](https://doi.org/10.1038/s41586-025-09529-3)",
       "partial": {
         "prs": [
-          1587
+          1587,
+          2040
         ],
         "done": "",
         "remaining": [
@@ -933,6 +956,12 @@
             "prs": [
               1587
             ]
+          },
+          {
+            "login": "VedanshShuklaa",
+            "prs": [
+              2040
+            ]
           }
         ]
       },
@@ -940,7 +969,7 @@
         "VedanshShuklaa"
       ],
       "prs": [
-        2040
+        2063
       ]
     },
     {
@@ -1326,7 +1355,9 @@
         "lee-leonardo"
       ],
       "prs": [
-        1898
+        1898,
+        2044,
+        2050
       ]
     },
     {
@@ -1349,10 +1380,10 @@
       "priority": 1,
       "description": "RQ: do model comparisons from existing clinical benchmark tasks (in-hospital mortality, readmission, length of stay, the YAIB tasks) translate to newer, clinically relevant tasks (diabetic ketoacidosis, catheter-associated urinary tract infection, in-hospital cardiac arrest and unplanned intubation, asthma exacerbations, antibiotic susceptibility, retinopathy of prematurity), and how best do we predict each? This step: a shared task pattern for 'predict event X within window W from data up to index time t', built on task views (#1590) so one task definition serves every model family, with leakage tests (patients with the event before t excluded, patient-level splits). Revamp the existing DKAPredictionMIMIC4 task onto it and run it end to end. Depends on #1590. Credentialed data (MIMIC, eICU and other PhysioNet datasets) never goes to a third-party API; tests use demo or synthetic data. Main bounty (path to first authorship). Done when the PR merges and you post a write-up on Discord; claims lapse after 21 days. Authorship and sign-off rules: [RQ7 card](https://pyhealth.readthedocs.io/en/latest/research/rq7_clinical_tasks.html)",
       "claimed_by": [
-        "Ishan-Karpe"
+        "KrysT4L75"
       ],
       "prs": [
-        1946
+        2054
       ]
     },
     {
@@ -1564,8 +1595,12 @@
       "category": "research",
       "priority": 2,
       "description": "Run each model family under every shift protocol and commit the result.json files, starting with PhysioNet 2019. Main bounty (path to first authorship). Done when the PR merges and you post a write-up on Discord; claims lapse after 21 days. Authorship and sign-off rules: [RQ3 card](https://pyhealth.readthedocs.io/en/latest/research/rq3_shift_transfer.html)",
-      "claimed_by": [],
-      "prs": []
+      "claimed_by": [
+        "xinmeiyang"
+      ],
+      "prs": [
+        2046
+      ]
     },
     {
       "id": 92,
@@ -1708,6 +1743,7 @@
       "claimed_by": [
         "nahatav"
       ],
+      "awaiting_status": true,
       "prs": [
         1950
       ]
@@ -1843,7 +1879,8 @@
       "description": "Implement CHET (transition functions over dynamic disease graphs) for diagnosis and heart-failure prediction on MIMIC-III and MIMIC-IV. [code](https://github.com/luchang-cs/chet)",
       "partial": {
         "prs": [
-          1550
+          1550,
+          1999
         ],
         "done": "",
         "remaining": [
@@ -1856,15 +1893,17 @@
             "prs": [
               1550
             ]
+          },
+          {
+            "login": "DerekJiu",
+            "prs": [
+              1999
+            ]
           }
         ]
       },
-      "claimed_by": [
-        "DerekJiu"
-      ],
-      "prs": [
-        1999
-      ]
+      "claimed_by": [],
+      "prs": []
     },
     {
       "id": 66,
@@ -1975,8 +2014,12 @@
       "category": "research",
       "priority": 3,
       "description": "Run the protocol for merged imaging and multimodal ports (e.g. MedPatch, MIU-VL, MultimodalMIMIC, JointSeqImage). Earns co-authorship. Done when the PR merges and you post a write-up on Discord; claims lapse after 21 days. Authorship and sign-off rules: [RQ5 card](https://pyhealth.readthedocs.io/en/latest/research/rq5_port_reproducibility.html)",
-      "claimed_by": [],
-      "prs": []
+      "claimed_by": [
+        "sravan7"
+      ],
+      "prs": [
+        2053
+      ]
     },
     {
       "id": 113,
@@ -2000,6 +2043,7 @@
       "claimed_by": [
         "ZhaojieC"
       ],
+      "awaiting_status": true,
       "prs": [
         1945
       ]
@@ -2010,8 +2054,12 @@
       "category": "research",
       "priority": 3,
       "description": "Build it as a revamped PyHealth task on task views (#1590): one task definition, with a view per model family (code sequences, dense time series, notes or images), on the RQ7 prediction-window pattern. MIMIC-IV: predict in-hospital cardiac arrest and unplanned intubation hours ahead from vitals, labs and notes, with event definitions documented and checked on a sample of records. Credentialed data (MIMIC, eICU and other PhysioNet datasets) never goes to a third-party API; tests use demo or synthetic data. Earns co-authorship. Done when the PR merges and you post a write-up on Discord; claims lapse after 21 days. Authorship and sign-off rules: [RQ7 card](https://pyhealth.readthedocs.io/en/latest/research/rq7_clinical_tasks.html)",
-      "claimed_by": [],
-      "prs": []
+      "claimed_by": [
+        "KrysT4L75"
+      ],
+      "prs": [
+        2054
+      ]
     },
     {
       "id": 121,
@@ -2019,8 +2067,12 @@
       "category": "research",
       "priority": 3,
       "description": "Build it as a revamped PyHealth task on task views (#1590): one task definition, with a view per model family (code sequences, dense time series, notes or images), on the RQ7 prediction-window pattern. MIMIC-IV hospital and ED modules: among patients with asthma, predict an emergency visit or admission for an exacerbation within 90 days, using prescription history as a proxy for medication adherence and documenting what it misses. Credentialed data (MIMIC, eICU and other PhysioNet datasets) never goes to a third-party API; tests use demo or synthetic data. Earns co-authorship. Done when the PR merges and you post a write-up on Discord; claims lapse after 21 days. Authorship and sign-off rules: [RQ7 card](https://pyhealth.readthedocs.io/en/latest/research/rq7_clinical_tasks.html)",
-      "claimed_by": [],
-      "prs": []
+      "claimed_by": [
+        "AnasBedr"
+      ],
+      "prs": [
+        2045
+      ]
     },
     {
       "id": 122,
@@ -2028,8 +2080,12 @@
       "category": "research",
       "priority": 3,
       "description": "Build it as a revamped PyHealth task on task views (#1590): one task definition, with a view per model family (code sequences, dense time series, notes or images), on the RQ7 prediction-window pattern. MIMIC-IV microbiologyevents: predict, before results return, whether a respiratory culture's organism is susceptible to each common empirical antibiotic, from prior cultures, antibiotic exposure and patient features. Report results per antibiotic. Credentialed data (MIMIC, eICU and other PhysioNet datasets) never goes to a third-party API; tests use demo or synthetic data. Earns co-authorship. Done when the PR merges and you post a write-up on Discord; claims lapse after 21 days. Authorship and sign-off rules: [RQ7 card](https://pyhealth.readthedocs.io/en/latest/research/rq7_clinical_tasks.html)",
-      "claimed_by": [],
-      "prs": []
+      "claimed_by": [
+        "imhaojie"
+      ],
+      "prs": [
+        2056
+      ]
     },
     {
       "id": 123,
@@ -3097,6 +3153,13 @@
       ]
     },
     {
+      "login": "DerekJiu",
+      "bounties": [],
+      "partial": [
+        65
+      ]
+    },
+    {
       "login": "etikhonov-dev",
       "bounties": [],
       "partial": [
@@ -3115,6 +3178,13 @@
       "bounties": [],
       "partial": [
         72
+      ]
+    },
+    {
+      "login": "VedanshShuklaa",
+      "bounties": [],
+      "partial": [
+        34
       ]
     }
   ]

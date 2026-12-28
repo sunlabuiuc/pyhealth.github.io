@@ -8260,5 +8260,67 @@
         "ehr"
       ]
     }
+  },
+  {
+    "class_name": "NextVisitHeartFailurePredictionMIMIC3",
+    "display_name": "Next Visit Heart Failure Prediction MIMIC3",
+    "display_class": null,
+    "task_name": "NextVisitHeartFailurePredictionMIMIC3",
+    "description": "Next-visit heart failure prediction on MIMIC-III (ICD-9 codes).",
+    "datasets": [],
+    "input_schema": {
+      "conditions": "nested_sequence"
+    },
+    "output_schema": {
+      "heart_failure": "binary"
+    },
+    "output_type": "binary",
+    "modality": [
+      "ehr"
+    ],
+    "source_file": "pyhealth/tasks/next_visit_diagnosis_prediction.py",
+    "dataset_classes": [
+      "MIMIC3Dataset"
+    ],
+    "colab_url": null,
+    "docs_url": null,
+    "example_url": null,
+    "inferred": {
+      "output_type": "binary",
+      "modality": [
+        "ehr"
+      ]
+    }
+  },
+  {
+    "class_name": "NextVisitHeartFailurePredictionMIMIC4",
+    "display_name": "Next Visit Heart Failure Prediction MIMIC4",
+    "display_class": null,
+    "task_name": "NextVisitHeartFailurePredictionMIMIC4",
+    "description": "Next-visit heart failure prediction on MIMIC-IV (ICD-9 and ICD-10 codes).",
+    "datasets": [],
+    "input_schema": {
+      "conditions": "nested_sequence"
+    },
+    "output_schema": {
+      "heart_failure": "binary"
+    },
+    "output_type": "binary",
+    "modality": [
+      "ehr"
+    ],
+    "source_file": "pyhealth/tasks/next_visit_diagnosis_prediction.py",
+    "dataset_classes": [
+      "MIMIC4EHRDataset"
+    ],
+    "colab_url": null,
+    "docs_url": null,
+    "example_url": null,
+    "inferred": {
+      "output_type": "binary",
+      "modality": [
+        "ehr"
+      ]
+    }
   }
 ]
