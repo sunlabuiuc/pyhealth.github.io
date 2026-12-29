@@ -505,7 +505,8 @@
             "nahatav"
           ],
           "prs": [
-            1950
+            1950,
+            2064
           ],
           "role": "lead",
           "step": 2,
@@ -551,10 +552,12 @@
           "description": "Run the protocol for merged ECG, EEG and sleep ports (e.g. HeartLang, ProtoECGNet, SleepKD) on public data where possible. Earns co-authorship. Done when the PR merges and you post a write-up on Discord; claims lapse after 21 days. Authorship and sign-off rules:",
           "status": "claimed",
           "claimed_by": [
-            "yupengtang"
+            "yupengtang",
+            "dengzhe-hou"
           ],
           "prs": [
-            1942
+            1942,
+            2071
           ],
           "role": "sub",
           "work": "reproduce signal ports"
@@ -755,9 +758,13 @@
           "title": "RQ7: catheter-associated urinary tract infection",
           "priority": 2,
           "description": "Build it as a revamped PyHealth task on task views (#1590): one task definition, with a view per model family (code sequences, dense time series, notes or images), on the RQ7 prediction-window pattern. MIMIC-IV patients with an indwelling urinary catheter: label CAUTI from catheter days, urine cultures and diagnosis codes, predict it days ahead, and document how the proxy differs from the NHSN surveillance definition. Credentialed data (MIMIC, eICU and other PhysioNet datasets) never goes to a third-party API; tests use demo or synthetic data. Earns co-authorship. Done when the PR merges and you post a write-up on Discord; claims lapse after 21 days. Authorship and sign-off rules:",
-          "status": "open",
-          "claimed_by": [],
-          "prs": [],
+          "status": "claimed",
+          "claimed_by": [
+            "2018cx"
+          ],
+          "prs": [
+            2070
+          ],
           "role": "sub",
           "work": "catheter-associated urinary tract infection"
         },
@@ -826,7 +833,7 @@
   ],
   "counts": {
     "open": 81,
-    "claimed": 58,
+    "claimed": 57,
     "completed": 43,
     "partial": 25,
     "contributors": 35
@@ -969,7 +976,8 @@
         "VedanshShuklaa"
       ],
       "prs": [
-        2063
+        2063,
+        2074
       ]
     },
     {
@@ -1261,19 +1269,24 @@
       "priority": 1,
       "description": "Implement the APRICOT-M state-space model and real-time ICU acuity and therapy-requirement prediction tasks on eICU and MIMIC-IV. [code](https://github.com/iheallab/apricotM), [paper](https://doi.org/10.1038/s41467-025-62121-1)",
       "partial": {
-        "prs": [],
+        "prs": [
+          2039
+        ],
         "done": "",
         "remaining": [
           "Real-time ICU acuity and therapy-requirement task on eICU, with an example (#1383 delivered APRICOT-M and the MIMIC-IV task)"
         ],
-        "credit": []
+        "credit": [
+          {
+            "login": "thekavishshah",
+            "prs": [
+              2039
+            ]
+          }
+        ]
       },
-      "claimed_by": [
-        "thekavishshah"
-      ],
-      "prs": [
-        2039
-      ]
+      "claimed_by": [],
+      "prs": []
     },
     {
       "id": 55,
@@ -1406,19 +1419,24 @@
       "priority": 2,
       "description": "Implement the TrajSurv continuous-trajectory survival model and survival prediction tasks on MIMIC-III and eICU. [code](https://github.com/zengsihang/TrajSurv), [paper](https://arxiv.org/abs/2508.00657)",
       "partial": {
-        "prs": [],
+        "prs": [
+          2038
+        ],
         "done": "",
         "remaining": [
           "Survival tasks on MIMIC-III (MetaVision stays) and eICU, as in the paper, with an example (#1368 delivered TrajSurv and the same setting on MIMIC-IV)"
         ],
-        "credit": []
+        "credit": [
+          {
+            "login": "thekavishshah",
+            "prs": [
+              2038
+            ]
+          }
+        ]
       },
-      "claimed_by": [
-        "thekavishshah"
-      ],
-      "prs": [
-        2038
-      ]
+      "claimed_by": [],
+      "prs": []
     },
     {
       "id": 61,
@@ -1745,7 +1763,8 @@
       ],
       "awaiting_status": true,
       "prs": [
-        1950
+        1950,
+        2064
       ]
     },
     {
@@ -1781,10 +1800,12 @@
       "priority": 2,
       "description": "Run the protocol for merged ECG, EEG and sleep ports (e.g. HeartLang, ProtoECGNet, SleepKD) on public data where possible. Earns co-authorship. Done when the PR merges and you post a write-up on Discord; claims lapse after 21 days. Authorship and sign-off rules: [RQ5 card](https://pyhealth.readthedocs.io/en/latest/research/rq5_port_reproducibility.html)",
       "claimed_by": [
-        "yupengtang"
+        "yupengtang",
+        "dengzhe-hou"
       ],
       "prs": [
-        1942
+        1942,
+        2071
       ]
     },
     {
@@ -1855,8 +1876,12 @@
       "category": "research",
       "priority": 2,
       "description": "Build it as a revamped PyHealth task on task views (#1590): one task definition, with a view per model family (code sequences, dense time series, notes or images), on the RQ7 prediction-window pattern. MIMIC-IV patients with an indwelling urinary catheter: label CAUTI from catheter days, urine cultures and diagnosis codes, predict it days ahead, and document how the proxy differs from the NHSN surveillance definition. Credentialed data (MIMIC, eICU and other PhysioNet datasets) never goes to a third-party API; tests use demo or synthetic data. Earns co-authorship. Done when the PR merges and you post a write-up on Discord; claims lapse after 21 days. Authorship and sign-off rules: [RQ7 card](https://pyhealth.readthedocs.io/en/latest/research/rq7_clinical_tasks.html)",
-      "claimed_by": [],
-      "prs": []
+      "claimed_by": [
+        "2018cx"
+      ],
+      "prs": [
+        2070
+      ]
     },
     {
       "id": 124,
@@ -1867,6 +1892,7 @@
       "claimed_by": [
         "thekavishshah"
       ],
+      "awaiting_status": true,
       "prs": [
         2037
       ]
@@ -2981,6 +3007,17 @@
       ]
     },
     {
+      "login": "thekavishshah",
+      "bounties": [
+        44,
+        28
+      ],
+      "partial": [
+        52,
+        60
+      ]
+    },
+    {
       "login": "EricSchrock",
       "bounties": [
         19,
@@ -3001,14 +3038,6 @@
       "bounties": [
         64,
         22
-      ],
-      "partial": []
-    },
-    {
-      "login": "thekavishshah",
-      "bounties": [
-        44,
-        28
       ],
       "partial": []
     },

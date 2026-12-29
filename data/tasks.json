@@ -8322,5 +8322,105 @@
         "ehr"
       ]
     }
+  },
+  {
+    "class_name": "ICUAcuityEICU",
+    "display_name": "ICU Acuity EICU",
+    "display_class": null,
+    "task_name": "ICUAcuityEICU",
+    "description": "Next-4-hour ICU acuity, acuity transitions and therapy changes (eICU).",
+    "datasets": [],
+    "input_schema": {
+      "events": "sequence_v2",
+      "static": "tensor"
+    },
+    "output_schema": {
+      "acuity": "tensor"
+    },
+    "output_type": null,
+    "modality": [
+      "ehr"
+    ],
+    "source_file": "pyhealth/tasks/acuity_eicu.py",
+    "dataset_classes": [
+      "eICUDataset"
+    ],
+    "colab_url": null,
+    "docs_url": null,
+    "example_url": null,
+    "inferred": {
+      "output_type": null,
+      "modality": [
+        "ehr"
+      ]
+    }
+  },
+  {
+    "class_name": "InHospitalSurvivalEICU",
+    "display_name": "In Hospital Survival EICU",
+    "display_class": null,
+    "task_name": "InHospitalSurvivalEICU",
+    "description": "Time to in-hospital death from the first 36 hospital hours, eICU-CRD.",
+    "datasets": [],
+    "input_schema": {
+      "dynamic": "jagged",
+      "static": "tensor",
+      "summary": "tensor"
+    },
+    "output_schema": {
+      "duration": "tensor",
+      "event": "tensor"
+    },
+    "output_type": null,
+    "modality": [
+      "ehr"
+    ],
+    "source_file": "pyhealth/tasks/survival_eicu.py",
+    "dataset_classes": [
+      "eICUDataset"
+    ],
+    "colab_url": null,
+    "docs_url": null,
+    "example_url": null,
+    "inferred": {
+      "output_type": null,
+      "modality": [
+        "ehr"
+      ]
+    }
+  },
+  {
+    "class_name": "InHospitalSurvivalMIMIC3",
+    "display_name": "In Hospital Survival MIMIC3",
+    "display_class": null,
+    "task_name": "InHospitalSurvivalMIMIC3",
+    "description": "Time to in-hospital death from the first 36 hospital hours, MIMIC-III.",
+    "datasets": [],
+    "input_schema": {
+      "dynamic": "jagged",
+      "static": "tensor",
+      "summary": "tensor"
+    },
+    "output_schema": {
+      "duration": "tensor",
+      "event": "tensor"
+    },
+    "output_type": null,
+    "modality": [
+      "ehr"
+    ],
+    "source_file": "pyhealth/tasks/survival_mimic3.py",
+    "dataset_classes": [
+      "MIMIC3Dataset"
+    ],
+    "colab_url": null,
+    "docs_url": null,
+    "example_url": null,
+    "inferred": {
+      "output_type": null,
+      "modality": [
+        "ehr"
+      ]
+    }
   }
 ]
