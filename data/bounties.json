@@ -711,9 +711,13 @@
           "title": "RQ7 lead, step 2 of 3: benchmark suite and results",
           "priority": 2,
           "description": "Register the new tasks and the existing benchmark tasks (YAIB on MIMIC-IV, MIMIC-IV mortality and readmission) as one benchmark suite in pyhealth.benchmarks with leaderboard YAMLs, and run the RQ1 model families on both: logistic regression and gradient boosting, RNN, Transformer and StageNet, and an EHR foundation model, each on its own task view. Main bounty (path to first authorship). Done when the PR merges and you post a write-up on Discord; claims lapse after 21 days. Authorship and sign-off rules:",
-          "status": "open",
-          "claimed_by": [],
-          "prs": [],
+          "status": "claimed",
+          "claimed_by": [
+            "yisuanwang"
+          ],
+          "prs": [
+            2076
+          ],
           "role": "lead",
           "step": 2,
           "steps": 3,
@@ -833,7 +837,7 @@
   ],
   "counts": {
     "open": 81,
-    "claimed": 57,
+    "claimed": 59,
     "completed": 43,
     "partial": 25,
     "contributors": 35
@@ -949,7 +953,9 @@
       "partial": {
         "prs": [
           1587,
-          2040
+          2040,
+          2063,
+          2074
         ],
         "done": "",
         "remaining": [
@@ -967,18 +973,15 @@
           {
             "login": "VedanshShuklaa",
             "prs": [
-              2040
+              2040,
+              2063,
+              2074
             ]
           }
         ]
       },
-      "claimed_by": [
-        "VedanshShuklaa"
-      ],
-      "prs": [
-        2063,
-        2074
-      ]
+      "claimed_by": [],
+      "prs": []
     },
     {
       "id": 35,
@@ -1015,8 +1018,12 @@
           }
         ]
       },
-      "claimed_by": [],
-      "prs": []
+      "claimed_by": [
+        "kanika-rawat"
+      ],
+      "prs": [
+        2083
+      ]
     },
     {
       "id": 37,
@@ -1776,6 +1783,7 @@
       "claimed_by": [
         "ZhaojieC"
       ],
+      "awaiting_status": true,
       "prs": [
         1944
       ]
@@ -1854,8 +1862,12 @@
       "category": "research",
       "priority": 2,
       "description": "Register the new tasks and the existing benchmark tasks (YAIB on MIMIC-IV, MIMIC-IV mortality and readmission) as one benchmark suite in pyhealth.benchmarks with leaderboard YAMLs, and run the RQ1 model families on both: logistic regression and gradient boosting, RNN, Transformer and StageNet, and an EHR foundation model, each on its own task view. Main bounty (path to first authorship). Done when the PR merges and you post a write-up on Discord; claims lapse after 21 days. Authorship and sign-off rules: [RQ7 card](https://pyhealth.readthedocs.io/en/latest/research/rq7_clinical_tasks.html)",
-      "claimed_by": [],
-      "prs": []
+      "claimed_by": [
+        "yisuanwang"
+      ],
+      "prs": [
+        2076
+      ]
     },
     {
       "id": 118,
@@ -1866,6 +1878,7 @@
       "claimed_by": [
         "ZhaojieC"
       ],
+      "awaiting_status": true,
       "prs": [
         1943
       ]
@@ -2132,8 +2145,12 @@
       "category": "model",
       "priority": 4,
       "description": "Add the multimodal (genetics and clinical) Parkinson's disease classifier in PyHealth, noting that PPMI data access and a loader are required. [code](https://github.com/GenoML/GenoML_multimodal_PD)",
-      "claimed_by": [],
-      "prs": []
+      "claimed_by": [
+        "yisuanwang"
+      ],
+      "prs": [
+        2077
+      ]
     },
     {
       "id": 71,

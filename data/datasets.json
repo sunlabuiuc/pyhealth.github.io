@@ -900,5 +900,11 @@
     "modality": "other",
     "description": "Serum free light chain study (Dispenzieri et al. 2012): 7,874 residents of Olmsted County, Minnesota, with death follow-up.",
     "snippet": "from pyhealth.datasets import FLChainDataset\ndataset = FLChainDataset(\n    root=\"data/flchain/\",\n)"
+  },
+  "UKBiobankDataset": {
+    "label": "UKBiobank",
+    "modality": "other",
+    "description": "UK Biobank diagnoses, cancers, deaths and lifestyle as dated events.",
+    "snippet": "from pyhealth.datasets import UKBiobankDataset\ndataset = UKBiobankDataset(\n    root=\"data/ukbiobank/\",\n)"
   }
 }

@@ -4717,7 +4717,9 @@
       "ehr"
     ],
     "source_file": "pyhealth/tasks/delphi_trajectory.py",
-    "dataset_classes": [],
+    "dataset_classes": [
+      "UKBiobankDataset"
+    ],
     "colab_url": null,
     "docs_url": null,
     "example_url": null,
