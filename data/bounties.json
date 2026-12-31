@@ -837,7 +837,7 @@
   ],
   "counts": {
     "open": 81,
-    "claimed": 59,
+    "claimed": 61,
     "completed": 43,
     "partial": 25,
     "contributors": 35
@@ -980,8 +980,12 @@
           }
         ]
       },
-      "claimed_by": [],
-      "prs": []
+      "claimed_by": [
+        "VedanshShuklaa"
+      ],
+      "prs": [
+        2084
+      ]
     },
     {
       "id": 35,
@@ -1163,8 +1167,12 @@
           }
         ]
       },
-      "claimed_by": [],
-      "prs": []
+      "claimed_by": [
+        "kanika-rawat"
+      ],
+      "prs": [
+        2086
+      ]
     },
     {
       "id": 47,
