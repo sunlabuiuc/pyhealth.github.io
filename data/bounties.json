@@ -839,10 +839,10 @@
   ],
   "counts": {
     "open": 81,
-    "claimed": 63,
+    "claimed": 60,
     "completed": 43,
     "partial": 25,
-    "contributors": 35
+    "contributors": 36
   },
   "open": [
     {
@@ -855,6 +855,7 @@
         "ptsoumaki",
         "kheper1970"
       ],
+      "awaiting_status": true,
       "prs": [
         1500,
         1785
@@ -868,7 +869,8 @@
       "description": "Add LLM-embedding transfer of EHR predictors across coding systems (such as OMOP/ICD to other vocabularies) for cross-coding-system clinical prediction. [code](https://github.com/mkirchler/grasp), [paper](https://doi.org/10.1038/s41746-026-02363-5)",
       "partial": {
         "prs": [
-          1754
+          1754,
+          2095
         ],
         "done": "",
         "remaining": [
@@ -883,6 +885,12 @@
             "login": "tkumar007",
             "prs": [
               1754
+            ]
+          },
+          {
+            "login": "kanika-rawat",
+            "prs": [
+              2095
             ]
           }
         ]
@@ -1004,7 +1012,8 @@
       "description": "Implement MAESTRO, an adaptive sparse-attention multimodal time-series model, for PyHealth's MIMIC-III multimodal tasks. [code](https://github.com/payalmohapatra/MAESTRO), [paper](https://arxiv.org/abs/2509.25278)",
       "partial": {
         "prs": [
-          1549
+          1549,
+          2083
         ],
         "done": "",
         "remaining": [
@@ -1019,15 +1028,17 @@
             "prs": [
               1549
             ]
+          },
+          {
+            "login": "kanika-rawat",
+            "prs": [
+              2083
+            ]
           }
         ]
       },
-      "claimed_by": [
-        "kanika-rawat"
-      ],
-      "prs": [
-        2083
-      ]
+      "claimed_by": [],
+      "prs": []
     },
     {
       "id": 37,
@@ -1151,7 +1162,8 @@
       "description": "Add GAME harmonized medical code embeddings as a drop-in embedding initializer for PyHealth models on MIMIC-IV and OMOP. [code](https://github.com/celehs/GAME), [paper](https://arxiv.org/abs/2502.08547)",
       "partial": {
         "prs": [
-          1582
+          1582,
+          2086
         ],
         "done": "",
         "remaining": [
@@ -1168,15 +1180,17 @@
             "prs": [
               1582
             ]
+          },
+          {
+            "login": "kanika-rawat",
+            "prs": [
+              2086
+            ]
           }
         ]
       },
-      "claimed_by": [
-        "kanika-rawat"
-      ],
-      "prs": [
-        2086
-      ]
+      "claimed_by": [],
+      "prs": []
     },
     {
       "id": 47,
@@ -1200,7 +1214,8 @@
       "description": "Add the ICU underfeeding prediction task for ventilated patients on MIMIC-IV and AmsterdamUMCdb along with the NutriSighT transformer baseline. [code](https://github.com/mjangda3/NutriSighT), [paper](https://doi.org/10.1038/s41467-025-66200-1)",
       "partial": {
         "prs": [
-          1784
+          1784,
+          2090
         ],
         "done": "",
         "remaining": [
@@ -1217,15 +1232,17 @@
             "prs": [
               1784
             ]
+          },
+          {
+            "login": "kanika-rawat",
+            "prs": [
+              2090
+            ]
           }
         ]
       },
-      "claimed_by": [
-        "kanika-rawat"
-      ],
-      "prs": [
-        2090
-      ]
+      "claimed_by": [],
+      "prs": []
     },
     {
       "id": 50,
@@ -1390,6 +1407,7 @@
       "claimed_by": [
         "lee-leonardo"
       ],
+      "awaiting_status": true,
       "prs": [
         1898,
         2044,
@@ -1828,6 +1846,7 @@
         "dengzhe-hou",
         "hansontang"
       ],
+      "awaiting_status": true,
       "prs": [
         1942,
         2071,
@@ -3196,6 +3215,16 @@
         68,
         74,
         75
+      ]
+    },
+    {
+      "login": "kanika-rawat",
+      "bounties": [],
+      "partial": [
+        30,
+        36,
+        46,
+        48
       ]
     },
     {

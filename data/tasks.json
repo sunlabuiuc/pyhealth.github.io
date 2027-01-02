@@ -8424,5 +8424,216 @@
         "ehr"
       ]
     }
+  },
+  {
+    "class_name": "MMASHSleepEfficiency",
+    "display_name": "MMASH Sleep Efficiency",
+    "display_class": null,
+    "task_name": "MMASHSleepEfficiency",
+    "description": "Predicts sleep efficiency from wearable data before sleep onset.",
+    "datasets": [],
+    "input_schema": {
+      "features": "tensor"
+    },
+    "output_schema": {
+      "efficiency": "regression"
+    },
+    "output_type": "regression",
+    "modality": [],
+    "source_file": "pyhealth/tasks/mmash_sleep_efficiency.py",
+    "dataset_classes": [],
+    "colab_url": null,
+    "docs_url": null,
+    "example_url": null,
+    "inferred": {
+      "output_type": "regression",
+      "modality": []
+    }
+  },
+  {
+    "class_name": "RareDiseaseDiagnosisEICU",
+    "display_name": "Rare Disease Diagnosis EICU",
+    "display_class": null,
+    "task_name": "RareDiseaseDiagnosisEICU",
+    "description": "Next-stay rare-disease diagnosis prediction on eICU (UDC, WWW 2025).",
+    "datasets": [],
+    "input_schema": {
+      "conditions": "sequence",
+      "procedures": "sequence",
+      "drugs": "sequence"
+    },
+    "output_schema": {
+      "labels": "multilabel"
+    },
+    "output_type": "multilabel",
+    "modality": [
+      "ehr"
+    ],
+    "source_file": "pyhealth/tasks/rare_disease_prediction.py",
+    "dataset_classes": [],
+    "colab_url": null,
+    "docs_url": null,
+    "example_url": null,
+    "inferred": {
+      "output_type": "multilabel",
+      "modality": [
+        "ehr"
+      ]
+    }
+  },
+  {
+    "class_name": "RareDiseaseDiagnosisMIMIC3",
+    "display_name": "Rare Disease Diagnosis MIMIC3",
+    "display_class": null,
+    "task_name": "RareDiseaseDiagnosisMIMIC3",
+    "description": "Next-visit rare-disease diagnosis prediction on MIMIC-III (UDC, WWW 2025).",
+    "datasets": [],
+    "input_schema": {
+      "conditions": "sequence",
+      "procedures": "sequence",
+      "drugs": "sequence"
+    },
+    "output_schema": {
+      "labels": "multilabel"
+    },
+    "output_type": "multilabel",
+    "modality": [
+      "ehr"
+    ],
+    "source_file": "pyhealth/tasks/rare_disease_prediction.py",
+    "dataset_classes": [],
+    "colab_url": null,
+    "docs_url": null,
+    "example_url": null,
+    "inferred": {
+      "output_type": "multilabel",
+      "modality": [
+        "ehr"
+      ]
+    }
+  },
+  {
+    "class_name": "RareDiseaseDiagnosisMIMIC4",
+    "display_name": "Rare Disease Diagnosis MIMIC4",
+    "display_class": null,
+    "task_name": "RareDiseaseDiagnosisMIMIC4",
+    "description": "Next-visit rare-disease diagnosis prediction on MIMIC-IV (UDC, WWW 2025).",
+    "datasets": [],
+    "input_schema": {
+      "conditions": "sequence",
+      "procedures": "sequence",
+      "drugs": "sequence"
+    },
+    "output_schema": {
+      "labels": "multilabel"
+    },
+    "output_type": "multilabel",
+    "modality": [
+      "ehr"
+    ],
+    "source_file": "pyhealth/tasks/rare_disease_prediction.py",
+    "dataset_classes": [],
+    "colab_url": null,
+    "docs_url": null,
+    "example_url": null,
+    "inferred": {
+      "output_type": "multilabel",
+      "modality": [
+        "ehr"
+      ]
+    }
+  },
+  {
+    "class_name": "RareDiseaseDrugRecommendationEICU",
+    "display_name": "Rare Disease Drug Recommendation EICU",
+    "display_class": null,
+    "task_name": "RareDiseaseDrugRecommendationEICU",
+    "description": "Rare-disease medication recommendation on eICU with ``eta = 20%`` split.",
+    "datasets": [],
+    "input_schema": {
+      "conditions": "nested_sequence",
+      "procedures": "nested_sequence",
+      "drugs_hist": "nested_sequence"
+    },
+    "output_schema": {
+      "drugs": "multilabel"
+    },
+    "output_type": "multilabel",
+    "modality": [
+      "ehr"
+    ],
+    "source_file": "pyhealth/tasks/rare_disease_prediction.py",
+    "dataset_classes": [],
+    "colab_url": null,
+    "docs_url": null,
+    "example_url": null,
+    "inferred": {
+      "output_type": "multilabel",
+      "modality": [
+        "ehr"
+      ]
+    }
+  },
+  {
+    "class_name": "RareDiseaseDrugRecommendationMIMIC3",
+    "display_name": "Rare Disease Drug Recommendation MIMIC3",
+    "display_class": null,
+    "task_name": "RareDiseaseDrugRecommendationMIMIC3",
+    "description": "Rare-disease medication recommendation on MIMIC-III with ``eta = 20%`` split.",
+    "datasets": [],
+    "input_schema": {
+      "conditions": "nested_sequence",
+      "procedures": "nested_sequence",
+      "drugs_hist": "nested_sequence"
+    },
+    "output_schema": {
+      "drugs": "multilabel"
+    },
+    "output_type": "multilabel",
+    "modality": [
+      "ehr"
+    ],
+    "source_file": "pyhealth/tasks/rare_disease_prediction.py",
+    "dataset_classes": [],
+    "colab_url": null,
+    "docs_url": null,
+    "example_url": null,
+    "inferred": {
+      "output_type": "multilabel",
+      "modality": [
+        "ehr"
+      ]
+    }
+  },
+  {
+    "class_name": "RareDiseaseDrugRecommendationMIMIC4",
+    "display_name": "Rare Disease Drug Recommendation MIMIC4",
+    "display_class": null,
+    "task_name": "RareDiseaseDrugRecommendationMIMIC4",
+    "description": "Rare-disease medication recommendation on MIMIC-IV with ``eta = 20%`` split.",
+    "datasets": [],
+    "input_schema": {
+      "conditions": "nested_sequence",
+      "procedures": "nested_sequence",
+      "drugs_hist": "nested_sequence"
+    },
+    "output_schema": {
+      "drugs": "multilabel"
+    },
+    "output_type": "multilabel",
+    "modality": [
+      "ehr"
+    ],
+    "source_file": "pyhealth/tasks/rare_disease_prediction.py",
+    "dataset_classes": [],
+    "colab_url": null,
+    "docs_url": null,
+    "example_url": null,
+    "inferred": {
+      "output_type": "multilabel",
+      "modality": [
+        "ehr"
+      ]
+    }
   }
 ]

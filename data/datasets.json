@@ -906,5 +906,11 @@
     "modality": "other",
     "description": "UK Biobank diagnoses, cancers, deaths and lifestyle as dated events.",
     "snippet": "from pyhealth.datasets import UKBiobankDataset\ndataset = UKBiobankDataset(\n    root=\"data/ukbiobank/\",\n)"
+  },
+  "MMASHDataset": {
+    "label": "MMASH",
+    "modality": "other",
+    "description": "MMASH: 24 hours of wearable data for 22 healthy young men.",
+    "snippet": "from pyhealth.datasets import MMASHDataset\ndataset = MMASHDataset(\n    root=\"data/mmash/\",\n)"
   }
 }
